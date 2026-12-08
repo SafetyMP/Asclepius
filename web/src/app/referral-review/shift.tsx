@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, type ReactNode } from 'react';
+import { filing } from '@/lib/filing.generated';
 import { referralExamples } from '@/lib/referral-examples';
 import { recordKey } from '@/lib/journeys';
 
@@ -46,25 +47,29 @@ export const mail = [
       'Cedar and the person match, but this letter cites an earlier referral. Maya’s current request still needs its own evidence of receipt.',
   },
 ] as const;
+function filingRule(document: (typeof mail)[number], target: string) {
+  return filing[document.consultant ? 'consultant' : 'handoff'][
+    document.reference === target ? 'current' : 'other'
+  ];
+}
+
 export function receiptSupported(document: (typeof mail)[number], target: string) {
-  return document.consultant && document.reference === target;
+  return filingRule(document, target).receipt;
 }
 export type Decision = 'track' | 'received';
 
 // The queue records the learner's action, including an unsupported filing.
 // It never changes the underlying FHIR records.
 export function queueOutcome(document: (typeof mail)[number], decision: Decision) {
-  const hasReceipt = receiptSupported(document, currentRef);
-  const received = decision === 'received';
-  const supported = received === hasReceipt;
-  const queue = received ? 'Report received' : 'Still tracking';
-  const next = received
-    ? hasReceipt
-      ? 'Willow’s clinician, Sam Rivera, reviews Cedar’s letter and decides how to follow up with Maya.'
-      : 'Willow’s coordinator needs to reopen this item and ask Cedar for the report tied to this request. Until then, the next shift could miss it.'
-    : hasReceipt
-      ? 'Willow’s coordinator would keep chasing a letter already on file. Record its receipt and pass it to Sam for review.'
-      : 'Willow’s coordinator keeps this request on the next shift’s list and follows up with Cedar. Cedar is responsible for returning its report.';
+  const outcome = filingRule(document, currentRef)[decision];
+  const supported = outcome === 'review' || outcome === 'track';
+  const queue = decision === 'received' ? 'Report received' : 'Still tracking';
+  const next = {
+    review: 'Willow’s clinician, Sam Rivera, reviews Cedar’s letter and decides how to follow up with Maya.',
+    reopen: 'Willow’s coordinator needs to reopen this item and ask Cedar for the report tied to this request. Until then, the next shift could miss it.',
+    file: 'Willow’s coordinator would keep chasing a letter already on file. Record its receipt and pass it to Sam for review.',
+    track: 'Willow’s coordinator keeps this request on the next shift’s list and follows up with Cedar. Cedar is responsible for returning its report.',
+  }[outcome];
   return { supported, queue, next, rationale: document.response };
 }
 

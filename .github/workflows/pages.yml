@@ -24,6 +24,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Install Lean toolchain manager
+        run: sudo apt-get update -qq && sudo apt-get install -y elan
       - name: Set up Node.js 22
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -33,6 +35,8 @@ jobs:
             package-lock.json
             web/package-lock.json
 
+      - name: Check Lean rules used by the browser
+        run: lean -DwarningAsError=true --run web/formal/Filing.lean | diff - web/src/lib/filing.generated.ts
       - name: Install teaching-kit dependencies
         run: npm ci
 
