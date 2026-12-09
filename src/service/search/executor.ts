@@ -1,6 +1,6 @@
 import type { ResourceType } from '@/domain/fhir';
-import type { ResourceRepository, StoredResource } from '@/port/repository';
-import type { SearchResult } from '@/port/search';
+import type { StoredResource } from '@/port/repository';
+import type { SearchRepository, SearchResult } from '@/port/search';
 import { compareDate, dateInterval, type Interval } from './date';
 import { getParamDefinition } from './params';
 import type { LeafExpr, PlanExpr, Prefix, SearchPlan } from './types';
@@ -251,7 +251,7 @@ export function matchLeaf(leaf: LeafExpr, candidates: unknown[]): boolean {
 // Filter-tree evaluation
 // ─────────────────────────────────────────────────────────────────────────────
 
-function evalExpr(expr: PlanExpr, resource: StoredResource, repo: ResourceRepository): boolean {
+function evalExpr(expr: PlanExpr, resource: StoredResource, repo: SearchRepository): boolean {
   switch (expr.op) {
     case 'and':
       // empty AND = match all (every() on [] is true)
@@ -263,7 +263,7 @@ function evalExpr(expr: PlanExpr, resource: StoredResource, repo: ResourceReposi
   }
 }
 
-function evalLeaf(leaf: LeafExpr, resource: StoredResource, repo: ResourceRepository): boolean {
+function evalLeaf(leaf: LeafExpr, resource: StoredResource, repo: SearchRepository): boolean {
   if (leaf.modifier === 'missing') {
     const present = leaf.definition.paths.some((p) => extractValues(resource, p).some(isPresent));
     const wantMissing = (leaf.values[0] ?? 'true') !== 'false';
@@ -300,7 +300,7 @@ function parseReference(ref: string): ResolvedRef | undefined {
 }
 
 function resolveTarget(
-  repo: ResourceRepository,
+  repo: SearchRepository,
   type: string,
   id: string,
 ): StoredResource | undefined {
@@ -313,7 +313,7 @@ function resolveTarget(
   }
 }
 
-function evalChain(leaf: LeafExpr, resource: StoredResource, repo: ResourceRepository): boolean {
+function evalChain(leaf: LeafExpr, resource: StoredResource, repo: SearchRepository): boolean {
   const refs = leaf.definition.paths.flatMap((p) => extractValues(resource, p)).filter(isString);
   const chain = leaf.chain ?? [];
   return refs.some((ref) => {
@@ -332,7 +332,7 @@ function evalChainAt(
   currentType: ResourceType,
   currentResource: StoredResource,
   leaf: LeafExpr,
-  repo: ResourceRepository,
+  repo: SearchRepository,
 ): boolean {
   const step = chain[index];
   if (!step) return false;
@@ -431,7 +431,7 @@ function applyPagination(
  * (sorted + paginated) resources and the total match count (before pagination,
  * for `Bundle.total`).
  */
-export function executeSearch(plan: SearchPlan, repo: ResourceRepository): SearchResult {
+export function executeSearch(plan: SearchPlan, repo: SearchRepository): SearchResult {
   const all = repo.list(plan.resourceType);
   const matched = all.filter((r) => evalExpr(plan.filter, r, repo));
   const total = matched.length;

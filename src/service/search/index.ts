@@ -1,5 +1,5 @@
 import type { ResourceType } from '@/domain/fhir';
-import type { ResourceRepository } from '@/port/repository';
+import type { SearchRepository } from '@/port/search';
 import { executeSearch, type SearchResult } from './executor';
 import { parseSearchQuery } from './parser';
 import { compilePlan } from './plan';
@@ -28,7 +28,7 @@ export function compileSearch(resourceType: ResourceType, query: string): Search
 export function search(
   resourceType: ResourceType,
   query: string,
-  repo: ResourceRepository,
+  repo: SearchRepository,
 ): SearchResult {
   return executeSearch(compileSearch(resourceType, query), repo);
 }

@@ -19,9 +19,12 @@ export interface SearchResult {
   readonly total: number;
 }
 
-/** Execute a FHIR search query string against a repository. */
+/** Read operations available to a search, including chained-reference lookups. */
+export type SearchRepository = Pick<ResourceRepository, 'read' | 'list'>;
+
+/** Execute a FHIR search query string against its visible records. */
 export type SearchFn = (
   resourceType: ResourceType,
   query: string,
-  repo: ResourceRepository,
+  repo: SearchRepository,
 ) => SearchResult;
