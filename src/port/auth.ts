@@ -24,10 +24,9 @@ export interface ParsedScope {
 /**
  * The authenticated principal extracted from a verified access token.
  *
- * `patientId` is carried for future patient-compartment enforcement (SMART
- * patient-scoped access). It is NOT enforced by the MVP policy: `patient/*.read`
- * grants read of the resource type but does not filter results to the bound
- * patient. This is a documented limitation.
+ * A patient scope and patientId bind explicitly targeted Patient requests,
+ * CDS Hooks and medication interaction checks to that FHIR patient ID.
+ * Collection searches do not apply a general patient-compartment filter.
  */
 export interface AuthContext {
   readonly sub: string;

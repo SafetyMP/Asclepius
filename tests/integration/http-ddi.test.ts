@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createHttpApp } from '@/adapter/http/app';
 import { InMemoryResourceRepository } from '@/adapter/storage/memory/in-memory-repository';
 import type { FhirResource } from '@/domain/fhir';
@@ -53,6 +53,19 @@ describe('DDI HTTP endpoint', () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { interactions: unknown[] };
     expect(body.interactions).toHaveLength(0);
+  });
+
+  it('passes a single encoded patient value to medication search', async () => {
+    const repo = new InMemoryResourceRepository();
+    const lookup = vi.fn(search);
+    const app = createHttpApp({ repo, search: lookup, ddi: createDdiChecker() });
+    const patientId = 'teaching case + A';
+    await app.request('/MedicationRequest/$check-interactions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ patientId }),
+    });
+    expect(lookup).toHaveBeenCalledWith('MedicationRequest', 'patient=teaching+case+%2B+A', repo);
   });
 
   it('returns 400 when patientId is missing', async () => {

@@ -32,13 +32,22 @@ export class JwtAccessTokenVerifier implements AccessTokenVerifier {
     if (sub === undefined) throw new UnauthorizedError('Token missing required sub claim');
 
     const scopeClaim = typeof payload.scope === 'string' ? payload.scope : '';
+    const scopes = parseScopes(scopeClaim);
     const role = typeof payload.role === 'string' ? payload.role : 'unknown';
     const patientId = typeof payload.patient_id === 'string' ? payload.patient_id : undefined;
+
+    if (
+      payload.patient_id !== undefined &&
+      patientId === undefined &&
+      scopes.some((scope) => scope.context === 'patient')
+    ) {
+      throw new UnauthorizedError('Invalid patient_id claim');
+    }
 
     const ctx: AuthContext = {
       sub,
       role,
-      scopes: parseScopes(scopeClaim),
+      scopes,
       ...(patientId !== undefined ? { patientId } : {}),
     };
     return ctx;

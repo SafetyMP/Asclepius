@@ -31,6 +31,23 @@ describe('JwtAccessTokenVerifier', () => {
     expect(ctx.scopes).toHaveLength(1);
   });
 
+  it.each([{ id: null }, { id: 7 }, { id: ['p1'] }])(
+    'rejects a non-string patient binding on a patient scope',
+    async ({ id }) => {
+      const token = await mint({ scope: 'patient/Patient.read user/*.read', patient_id: id });
+      await expect(new JwtAccessTokenVerifier(config()).verify(token)).rejects.toBeInstanceOf(
+        UnauthorizedError,
+      );
+    },
+  );
+
+  it('keeps a patient scope with an omitted optional binding', async () => {
+    const token = await mint({ scope: 'patient/Patient.read' });
+    const ctx = await new JwtAccessTokenVerifier(config()).verify(token);
+    expect(ctx.patientId).toBeUndefined();
+    expect(ctx.scopes[0]?.context).toBe('patient');
+  });
+
   it('rejects an empty token', async () => {
     await expect(new JwtAccessTokenVerifier(config()).verify('')).rejects.toBeInstanceOf(
       UnauthorizedError,

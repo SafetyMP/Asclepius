@@ -28,6 +28,7 @@ security, regulatory compliance, or production readiness.
 | [0012](0012-in-memory-ddi.md) | In-memory DDI sample behind a port | Intentionally incomplete, never a treatment-safety judgment |
 | [0013](0013-browser-teaching-demo.md) | Browser teaching workspace and GitHub Pages | Current stakeholder experience and static deployment decision |
 | [0014](0014-referral-filing-rule.md) | Lean-generated referral handoff table | Shared by the case and the evidence inspector |
+| [0015](0015-patient-operation-authorization.md) | Patient-bound operations | Individual Patient requests, CDS and medication interaction checks |
 
 All records are accepted within the scope shown above. Add new decisions when a
 material architecture choice changes; do not silently rewrite older reasoning.
