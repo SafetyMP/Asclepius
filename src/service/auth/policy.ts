@@ -1,15 +1,15 @@
-import type { ResourceType } from '@/domain/fhir';
+import { id as fhirId, type ResourceType } from '@/domain/fhir';
 import type { AuthContext, ParsedScope } from '@/port/auth';
+import { patientAccess } from './patient-access.generated';
 
 /**
  * Authorization policy — pure functions over the `AuthContext` port type and
- * `ResourceType` (domain). The HTTP middleware calls `can()` (injected via
- * `AuthDeps`), so the adapter never imports this service module directly.
+ * `ResourceType` (domain). The HTTP middleware receives `can()` through
+ * `AuthDeps`. Patient-specific operations also call `canAccessPatient()`.
  *
- * MVP: ALL scope contexts (patient/user/system) are treated equivalently for
- * the decision; `patient/X.read` grants read of X without compartment filtering
- * (documented limitation). `role` is carried for future RBAC overrides but does
- * not affect the MVP decision — scopes drive everything.
+ * Roles are informational. Scopes cover resource/action pairs. A patient-scoped
+ * principal with a patient ID is also bound on explicitly targeted patient
+ * operations; collection searches have separate semantics.
  */
 
 export type FhirAction = 'read' | 'write';
@@ -34,28 +34,17 @@ export function can(
 ): boolean {
   const scopeOk = ctx.scopes.some((s) => scopeMatches(s, resourceType, action));
   if (!scopeOk) return false;
-  return passesPatientCompartment(ctx, resourceType, resourceId);
-}
-
-/** Enforce SMART patient compartment when token carries patientId. */
-function passesPatientCompartment(
-  ctx: AuthContext,
-  resourceType: ResourceType,
-  resourceId?: string,
-): boolean {
-  if (ctx.patientId === undefined) return true;
-  const patientBound = ctx.scopes.some((s) => s.context === 'patient');
-  if (!patientBound) return true;
   if (resourceType === 'Patient' && resourceId !== undefined) {
-    return resourceId === ctx.patientId;
+    return canAccessPatient(ctx, resourceId);
   }
   return true;
 }
 
-/** Returns true when a patient-bound token may access the given patient id. */
+/** Apply the Lean decision table to the verified scope and patient identity. */
 export function canAccessPatient(ctx: AuthContext, patientId: string): boolean {
-  if (ctx.patientId === undefined) return true;
-  const patientBound = ctx.scopes.some((s) => s.context === 'patient');
-  if (!patientBound) return true;
-  return ctx.patientId === patientId;
+  const scope = ctx.scopes.some((s) => s.context === 'patient') ? 'patientScope' : 'otherScopes';
+  const rules = patientAccess[scope];
+  if (ctx.patientId === undefined) return rules.absent;
+  if (!fhirId.safeParse(ctx.patientId).success) return rules.invalid;
+  return ctx.patientId === patientId ? rules.same : rules.different;
 }

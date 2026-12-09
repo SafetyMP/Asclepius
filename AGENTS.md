@@ -82,8 +82,8 @@ npm run verify --prefix web      # typecheck, static build, browser smoke + axe
 npm run test:e2e --prefix web     # full browser suite against that build
 ```
 
-`./scripts/verify.sh` installs root dependencies and runs the root gate. It does
-not replace the web checks. The [web guide](web/README.md) documents verification
+With Elan installed, `./scripts/verify.sh` checks the Lean patient-access table,
+installs root dependencies, and runs the root gate. Run the separate web checks for UI changes. The [web guide](web/README.md) documents verification
 at the actual Pages subpath. Regenerate changed lockfiles with npm 10.9.2; do not
 regenerate them for documentation-only changes. Do not claim green without
 observed command output.

@@ -28,6 +28,8 @@ The [fixture guide](docs/JOURNEYS.md) documents the authored records. The [web g
 
 The browser uses the filing and handoff table generated from the [Lean receipt rule](web/formal/Filing.lean). The [filing decision record](docs/adr/0014-referral-filing-rule.md) gives the scope, regeneration command and Pages check.
 
+The local teaching API also uses a Lean-generated authorization rule for requests that target an individual patient, including CDS Hooks and medication interaction checks. The [patient access decision](docs/adr/0015-patient-operation-authorization.md) describes the signed-token tests and coverage limits.
+
 ## Run the browser demo locally
 
 Use **Node.js 22**, **npm 10.9.2**, and **Python 3** for the web workflow. The root

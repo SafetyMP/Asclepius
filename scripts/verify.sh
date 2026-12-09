@@ -16,6 +16,8 @@ fi
 echo "==> npm ci (expect packageManager npm@10.9.2)"
 npm ci
 
+./scripts/check-patient-access.sh
+
 echo "==> gate"
 npm run gate
 
