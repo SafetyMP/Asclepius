@@ -45,3 +45,10 @@ a compliance-grade audit system.
 - Tampering is detectable via a single verification pass.
 - Append-only enforced at the adapter (no update/delete API).
 - Migration to a SIEM/WORM sink is a new audit adapter behind the same port.
+
+
+## Sequence and linkage verification
+
+Both the in-memory and SQLite adapters use the [shared verifier](../../src/port/audit.ts). It recomputes each row's SHA-256 digest and checks its predecessor against the last accepted digest (the genesis sentinel for the first row). Every sequence number must equal its one-based position. A mismatch returns the first invalid position and the supplied row count.
+
+The [Lean model](../../formal/AuditChain.lean) proves that an accepted sequence is contiguous and emits the row requirements used by TypeScript. Run `./scripts/check-audit-chain.sh` with Elan installed and `npm run gate` to reproduce the source comparison and both adapter regressions. The verifier establishes internal consistency for the supplied records. Detecting removal of a suffix or replacement of an entire history requires a trusted external checkpoint.

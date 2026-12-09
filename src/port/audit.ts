@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { auditRowRequirements } from './audit-rules.generated';
 
 /**
  * Audit port — append-only, hash-chained, tamper-evident log (ADR 0009).
@@ -45,7 +46,7 @@ export interface AuditInput {
   readonly status: number;
 }
 
-/** Result of chain verification. `brokenAt` identifies the first broken sequence. */
+/** Result of chain verification. `brokenAt` identifies the first invalid one-based log position. */
 export interface AuditVerification {
   readonly ok: boolean;
   readonly totalEntries: number;
@@ -96,40 +97,21 @@ export function computeHash(entry: Omit<AuditEntry, 'hash'>): string {
     .digest('hex');
 }
 
-/**
- * Walk a hash chain (ordered by sequence) and verify integrity.
- * Checks: (1) the first entry's `prevHash` is the genesis sentinel;
- * (2) every entry's `hash` matches a recomputed `computeHash`;
- * (3) every entry's `prevHash` matches the previous entry's `hash`.
- */
+/** Verify every row against the append sequence, predecessor and recomputed digest. */
 export function verifyChain(entries: readonly AuditEntry[]): AuditVerification {
-  if (entries.length === 0) {
-    return { ok: true, totalEntries: 0 };
-  }
-  const first = entries[0];
-  if (first === undefined) {
-    return { ok: true, totalEntries: 0 };
-  }
-  if (first.prevHash !== GENESIS_HASH || first.hash !== computeHash(first)) {
-    return {
-      ok: false,
-      totalEntries: entries.length,
-      brokenAt: first.sequence,
+  let previous = GENESIS_HASH;
+  for (const [index, entry] of entries.entries()) {
+    const expected = index + 1;
+    if (entry === undefined) return { ok: false, totalEntries: entries.length, brokenAt: expected };
+    const facts = {
+      sequence: entry.sequence === expected,
+      link: entry.prevHash === previous,
+      digest: entry.hash === computeHash(entry),
     };
-  }
-  for (let i = 1; i < entries.length; i++) {
-    const entry = entries[i];
-    const prev = entries[i - 1];
-    if (entry === undefined || prev === undefined) {
-      return { ok: false, totalEntries: entries.length, brokenAt: i + 1 };
+    if (!auditRowRequirements.every((required) => facts[required])) {
+      return { ok: false, totalEntries: entries.length, brokenAt: expected };
     }
-    if (entry.prevHash !== prev.hash || entry.hash !== computeHash(entry)) {
-      return {
-        ok: false,
-        totalEntries: entries.length,
-        brokenAt: entry.sequence,
-      };
-    }
+    previous = entry.hash;
   }
   return { ok: true, totalEntries: entries.length };
 }
