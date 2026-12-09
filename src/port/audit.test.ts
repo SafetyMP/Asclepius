@@ -51,6 +51,28 @@ describe('verifyChain', () => {
     expect(verifyChain([e1, e2])).toEqual({ ok: true, totalEntries: 2 });
   });
 
+  it.each([[2], [1, 3], [1, 1], [1, 2, 1]])('rejects an unexpected sequence in %j', (...seqs) => {
+    let previous = GENESIS_HASH;
+    const entries = seqs.map((sequence) => {
+      const entry = withHash(partial({ sequence, prevHash: previous }));
+      previous = entry.hash;
+      return entry;
+    });
+    expect(verifyChain(entries)).toEqual({
+      ok: false,
+      totalEntries: seqs.length,
+      brokenAt: seqs.findIndex((seq, i) => seq !== i + 1) + 1,
+    });
+  });
+
+  it('reports the first missing array slot', () => {
+    expect(verifyChain(new Array<AuditEntry>(1))).toEqual({
+      ok: false,
+      totalEntries: 1,
+      brokenAt: 1,
+    });
+  });
+
   it('detects a tampered entry (content mismatch)', () => {
     const e1 = withHash(partial({ sequence: 1 }));
     const e2 = withHash(partial({ sequence: 2, prevHash: e1.hash }));

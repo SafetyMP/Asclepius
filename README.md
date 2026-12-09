@@ -72,7 +72,7 @@ to code instead of presenting unavailable API controls.
 | HTTP | Hono routes for resource operations, history, search, and validation |
 | Rule examples | Composable CDS rules and an intentionally incomplete six-interaction DDI knowledge base |
 | Authentication | JWT verification and SMART-style scopes; development-only token issuer |
-| Audit | Hash-chained append-only log with in-memory and SQLite adapters |
+| Audit | Hash-chained append-only log with [Lean-checked sequence and link requirements](docs/adr/0009-hash-chained-audit.md) shared by the in-memory and SQLite adapters |
 
 From the repository root:
 
