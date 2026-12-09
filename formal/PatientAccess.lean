@@ -19,6 +19,12 @@ theorem bound_iff (id requested : String) (valid : String → Bool) :
     cases v : valid id <;> simp [allow, relation, v] <;> decide
   · cases v : valid id <;> simp [allow, relation, v, h] <;> decide
 
+/-- Patient collections keep only candidates admitted by the same identity rule as direct reads. -/
+theorem visible_member (ids : List String) (id candidate : String) (valid : String → Bool) :
+    candidate ∈ ids.filter (fun row => allow true (relation (some id) row valid)) ↔
+      candidate ∈ ids ∧ valid id = true ∧ id = candidate := by
+  simp [bound_iff]
+
 theorem unscoped (b : Binding) : allow false b = true := rfl
 theorem no_binding (s : Bool) : allow s .absent = true := by cases s <;> decide
 

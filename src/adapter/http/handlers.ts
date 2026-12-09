@@ -1,9 +1,15 @@
 import type { Context } from 'hono';
 import type { FhirResource, ResourceType } from '@/domain/fhir';
 import { type BundleLink, historyBundle, searchsetBundle } from '@/domain/fhir';
-import { BadRequestError, UnprocessableEntityError } from '@/errors';
+import {
+  BadRequestError,
+  NotFoundError,
+  UnauthorizedError,
+  UnprocessableEntityError,
+} from '@/errors';
 import type { StoredResource } from '@/port/repository';
-import type { HttpDeps } from './app';
+import type { SearchRepository } from '@/port/search';
+import type { AppVariables, HttpDeps } from './app';
 import { createHeaders, versionHeaders } from './headers';
 import { fhirResponse } from './json';
 import {
@@ -159,20 +165,41 @@ export async function handleTypeHistory(c: Context, deps: HttpDeps): Promise<Res
   return fhirResponse(historyBundle(versions));
 }
 
-// GET /{Type}?{params} — search → searchset Bundle.
-export async function handleSearch(c: Context, deps: HttpDeps): Promise<Response> {
+// Both search transports apply patient binding before filters, counts and pages.
+function searchResponse(
+  c: Context<{ Variables: AppVariables }>,
+  deps: HttpDeps,
+  query: string,
+): Response {
   const type = requireResourceType(c.req.param('type'));
-  const query = new URL(c.req.url).search.slice(1);
-  const result = deps.search(type, query, deps.repo);
+  const auth = deps.auth;
+  const ctx = c.get('authCtx');
+  if (auth && !ctx) throw new UnauthorizedError();
+  let repository: SearchRepository = deps.repo;
+  if (auth && ctx) {
+    const visible = (id: string) => auth.can(ctx, 'Patient', 'read', id);
+    repository = {
+      list(kind) {
+        const rows = deps.repo.list(kind);
+        return kind === 'Patient' ? rows.filter((row) => visible(row.id)) : rows;
+      },
+      read(kind, id) {
+        if (kind === 'Patient' && !visible(id)) throw new NotFoundError('Patient not found');
+        return deps.repo.read(kind, id);
+      },
+    };
+  }
+  const result = deps.search(type, query, repository);
   const links = paginationLinks(type, query, result.total);
   return fhirResponse(searchsetBundle([...result.resources], result.total, links));
 }
 
-// POST /{Type}/_search — search with application/x-www-form-urlencoded body params.
+// GET /{Type}?{params}
+export async function handleSearch(c: Context, deps: HttpDeps): Promise<Response> {
+  return searchResponse(c, deps, new URL(c.req.url).search.slice(1));
+}
+
+// POST /{Type}/_search
 export async function handleSearchPost(c: Context, deps: HttpDeps): Promise<Response> {
-  const type = requireResourceType(c.req.param('type'));
-  const query = await c.req.text();
-  const result = deps.search(type, query, deps.repo);
-  const links = paginationLinks(type, query, result.total);
-  return fhirResponse(searchsetBundle([...result.resources], result.total, links));
+  return searchResponse(c, deps, await c.req.text());
 }

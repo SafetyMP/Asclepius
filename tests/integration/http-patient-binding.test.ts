@@ -84,3 +84,76 @@ describe('explicitly targeted patient operations', () => {
     }
   });
 });
+
+describe('patient collection binding', () => {
+  it.each(['GET', 'POST'])(
+    'uses admitted rows for entries, counts, and links with %s search',
+    async (method) => {
+      const repo = new InMemoryResourceRepository();
+      for (const id of ['first', 'mine', 'third']) {
+        repo.create({ resourceType: 'Patient', id, name: [{ family: id }] });
+        repo.create({
+          resourceType: 'Observation',
+          id: 'obs-' + id,
+          status: 'final',
+          code: { text: 'Fixture' },
+          subject: { reference: 'Patient/' + id },
+        });
+      }
+      const app = createHttpApp({
+        repo,
+        search,
+        auth: {
+          verifier: new JwtAccessTokenVerifier(config),
+          can,
+          isDev: false,
+          accessTtlSeconds: 300,
+        },
+      });
+      const issuer = new JwtAccessTokenIssuer(config);
+      async function collect(
+        scopes: string,
+        claim: string | undefined,
+        query: string,
+        type = 'Patient',
+      ) {
+        const token = await issuer.issue({
+          sub: 'synthetic-reviewer',
+          role: 'tester',
+          scopes: parseScopes(scopes),
+          ...(claim === undefined ? {} : { patientId: claim }),
+        });
+        const headers = {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/x-www-form-urlencoded',
+        };
+        const res =
+          method === 'POST'
+            ? await app.request(`/${type}/_search`, { method, headers, body: query })
+            : await app.request(`/${type}?${query}`, { method, headers });
+        expect(res.status).toBe(200);
+        return (await res.json()) as {
+          entry?: { resource: { id: string } }[];
+          total: number;
+          link: { relation: string }[];
+        };
+      }
+      const scopes = 'patient/Patient.read user/Patient.read';
+      const mine = await collect(scopes, 'mine', '_count=1');
+      expect(mine.entry?.map((row) => row.resource.id)).toEqual(['mine']);
+      expect(mine.total).toBe(1);
+      expect(mine.link.some((row) => row.relation === 'next')).toBe(false);
+      expect((await collect(scopes, 'mine', '_id=third')).total).toBe(0);
+      const chained = 'patient/*.read';
+      expect((await collect(chained, 'mine', 'subject.name=mine', 'Observation')).total).toBe(1);
+      expect((await collect(chained, 'mine', 'subject.name=third', 'Observation')).total).toBe(0);
+      expect(
+        (await collect('user/Observation.read', undefined, 'subject.name=mine', 'Observation'))
+          .total,
+      ).toBe(0);
+      expect((await collect(scopes, 'bad id', '')).total).toBe(0);
+      expect((await collect(scopes, undefined, '')).total).toBe(3);
+      expect((await collect('user/Patient.read', 'mine', '')).total).toBe(3);
+    },
+  );
+});

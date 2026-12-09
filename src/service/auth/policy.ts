@@ -9,7 +9,7 @@ import { patientAccess } from './patient-access.generated';
  *
  * Roles are informational. Scopes cover resource/action pairs. A patient-scoped
  * principal with a patient ID is also bound on explicitly targeted patient
- * operations; collection searches have separate semantics.
+ * operations and each candidate in Patient collection searches.
  */
 
 export type FhirAction = 'read' | 'write';
