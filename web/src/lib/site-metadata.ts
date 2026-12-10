@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const siteUrl = 'https://safetymp.github.io/Asclepius/';
 export const repositoryUrl = 'https://github.com/SafetyMP/Asclepius';
 export const siteDescription = 'Match a consultant report to a fictional referral, choose an onboarding pilot and trace the selected evidence through a teaching subset of FHIR. Not for clinical use.';
-export const publicRoutes = ['', 'workspace/'] as const;
+export const publicRoutes = ['', 'workspace/', 'referral-training/'] as const;
 
 export function pageMetadata(
   path: string,

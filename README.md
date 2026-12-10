@@ -10,6 +10,8 @@ Asclepius gives coordinators a safe place to practice that judgment. It compares
 
 ![Maya’s story and the referral handoff between Willow and Cedar](docs/assets/referral-study.jpg)
 
+**Practice on new records after Maya’s walkthrough.** The [referral transfer exercise](docs/REFERRAL_TRANSFER.md) tests what to do with a matched question, a report from a previous route, or an already-filed document. The browser and local scorer use the same synthetic rubric for the queue decision, decisive record and next owner. This does not operate or score a real referral system.
+
 ## Work through the case
 
 1. Compare the open request with one of two letters about Maya. Try marking a report received or keeping it on the work queue. Read the evidence and the next owner, then try the other letter against the same request.

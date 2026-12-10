@@ -307,6 +307,10 @@ export default function ReferralReview() {
           </div>
         </details>
       </section>
+      <p className={styles.guidance}>
+        <Link className="text-link" href="/referral-training">Try a fresh referral packet set</Link>{' '}
+        to practice without feedback from the worked example.
+      </p>
       <EducatorWorksheet />
       <details className={styles.sources}>
         <summary className={styles.disclosure}>What shaped the exercise</summary>

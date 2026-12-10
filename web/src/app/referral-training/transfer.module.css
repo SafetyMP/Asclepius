@@ -1,0 +1,16 @@
+.exercise { max-width: 63rem; margin-inline: auto; color: #183e32; }
+.packet { margin: 1.35rem 0; padding: 1rem; border: 1px solid #a5baad; min-width: 0; }
+.packet legend { font-weight: 650; padding: 0 .25rem; }
+.packet ul, .result ul, .result ol { padding-left: 1.3rem; }
+.packet ul, .result ul { list-style: disc; }
+.result ol { list-style: decimal; }
+.choices { margin-top: .8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.choices label { display: grid; align-content: start; gap: .25rem; min-width: 0; }
+.choices select { width: 100%; max-width: 100%; min-height: 44px; padding: .35rem; border: 1px solid #5b7868; border-radius: .3rem; color: #183e32; background: #fff; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+.actions button { min-height: 44px; border: 1px solid #245f4e; border-radius: .3rem; padding: .5rem .8rem; }
+.actions button:not(:disabled) { color: #fff; background: #245f4e; cursor: pointer; }
+.actions button:disabled { opacity: .65; }
+.result { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #a5baad; }
+.result h2 { font: 600 1.45rem Georgia, serif; }
+.result li { margin: .4rem 0; }

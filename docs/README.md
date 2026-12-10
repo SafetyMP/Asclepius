@@ -10,6 +10,7 @@ deeper development exercises. **NOT_FOR_CLINICAL_USE. Synthetic data only.**
 | Reader | Guide |
 | --- | --- |
 | Healthcare stakeholder | [Live demo](https://safetymp.github.io/Asclepius/) and [written care journeys](JOURNEYS.md) |
+| Education lead | [Referral transfer exercise and evaluator](REFERRAL_TRANSFER.md) |
 | Product or design contributor | [Project vision and priorities](PROJECT.md), then [design rationale](DESIGN-PIVOT.md) |
 | Developer | [Root setup](../README.md#run-the-browser-demo-locally), [web guide](../web/README.md), and [architecture decisions](adr/README.md) |
 | Contributor or coding agent | [Contributing](../CONTRIBUTING.md), [repository instructions](../AGENTS.md), and the source map below |
