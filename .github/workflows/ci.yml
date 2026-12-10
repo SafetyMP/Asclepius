@@ -28,10 +28,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Install pinned Lean toolchain manager
+        if: matrix.node == '22.x'
+        run: bash scripts/install-ci-lean.sh
+
       - name: Verify the auth and audit rules consumed by the API
         if: matrix.node == '22.x'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y elan
           ./scripts/check-patient-access.sh
           ./scripts/check-audit-chain.sh
 
