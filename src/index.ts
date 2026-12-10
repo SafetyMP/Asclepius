@@ -28,6 +28,12 @@ export type {
   OperationOutcome,
   OperationOutcomeIssue,
 } from '@/domain/fhir/operation-outcome';
+// Synthetic education only; no clinical or operational workflow is performed.
+export {
+  REFERRAL_TRANSFER_VERSION,
+  referralCases,
+  scoreReferralTransfer,
+} from '@/domain/referral-training/transfer';
 export { NOT_FOR_CLINICAL_USE, SAFETY_BANNER } from '@/domain/safety';
 export {
   BadRequestError,

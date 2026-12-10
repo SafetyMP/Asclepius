@@ -104,3 +104,23 @@ test('source inspection resolves the selected fixture and the shared validator t
   await expect(page.getByText('planned', { exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveCount(0);
 });
+
+test('the entry makes evidence first and separates the learner queue from the supported queue', async ({
+  page,
+}) => {
+  await page.goto(`${base}/`);
+  await page.getByRole('link', { name: 'Read the letter before choosing' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Keep tracking', exact: true })).toBeDisabled();
+  await page.getByText('Read Cedar’s report', { exact: true }).click();
+  await page.getByRole('button', { name: 'Keep tracking', exact: true }).click();
+  const result = page.getByRole('region', {
+    name: 'What Willow’s queue would show',
+  });
+  await expect(result).toContainText('Your queue entry');
+  await expect(result).toContainText('Supported queue entry');
+  await expect(result).toContainText('Sam Rivera');
+  await expect(result).toContainText('Still tracking');
+  await expect(result).toContainText('Report received');
+  await result.getByRole('link', { name: 'Try one new practice letter' }).click();
+  await expect(page.getByRole('heading', { name: 'One practice letter' })).toBeFocused();
+});

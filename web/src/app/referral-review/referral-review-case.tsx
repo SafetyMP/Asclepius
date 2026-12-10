@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { CalendarDays, ClipboardList, FileText } from 'lucide-react';
-import { currentRef, mail, queueOutcome, useStudy, type Decision } from './shift';
+import { currentRef, mail, queueOutcome, receiptSupported, useStudy, type Decision } from './shift';
 import { EducatorWorksheet } from './educator-worksheet';
 import { recordKey } from '@/lib/journeys';
 import { referralExamples } from '@/lib/referral-examples';
@@ -114,6 +114,9 @@ export default function ReferralReview() {
     setRecord,
   } = useStudy();
   const result = decision && graded ? queueOutcome(inbox, decision) : null;
+  const supportedQueue = result
+    ? queueOutcome(inbox, receiptSupported(inbox, currentRef) ? 'received' : 'track')
+    : null;
   function selectReport(next: (typeof mail)[number]) {
     if (next === inbox) return;
     if (graded && decision) setOtherReview({ document: inbox, decision });
@@ -134,8 +137,12 @@ export default function ReferralReview() {
             <p>
               At her November 13 visit, Maya Chen met with Sam Rivera at Willow. Sam asked Cedar’s
               specialist team to review Maya and write back. That request is a{' '}
-              <strong>referral</strong>. Maya is waiting for Willow to tell her what happens next.
+              <strong>referral</strong>. As Willow’s coordinator, decide what the next shift should
+              still follow up.
             </p>
+            <a className="text-link" href="#desk-title">
+              Read the letter before choosing
+            </a>
           </div>
           <ReferralPath />
         </header>
@@ -157,7 +164,9 @@ export default function ReferralReview() {
 
       <section className={styles.sheet} aria-labelledby="desk-title">
         <p className={styles.documentLabel}>Willow’s referral desk</p>
-        <h2 id="desk-title">A letter arrives from Cedar</h2>
+        <h2 id="desk-title" tabIndex={-1}>
+          A letter arrives from Cedar
+        </h2>
         <p>
           Read Willow’s request alongside one incoming document. Each version begins with the same
           open queue entry for Maya.
@@ -229,25 +238,39 @@ export default function ReferralReview() {
           </div>
         </fieldset>
         <div aria-live="polite">
-          {result && (
+          {result && supportedQueue && (
             <section className={styles.assessment} aria-labelledby="queue-result">
               <h3 id="queue-result">What Willow’s queue would show</h3>
               <dl>
-                <dt>Queue entry</dt>
+                <dt>Your queue entry</dt>
                 <dd>
                   <strong>{result.queue}</strong> ·{' '}
                   {result.supported ? 'Supported by this document' : 'Needs correction'}
+                </dd>
+                <dt>Supported queue entry</dt>
+                <dd>
+                  <strong>{supportedQueue.queue}</strong>
                 </dd>
                 <dt>Evidence</dt>
                 <dd>
                   {inbox.id} cites <code>{inbox.reference}</code>. {result.rationale}
                 </dd>
                 <dt>Next owner</dt>
-                <dd>{result.next}</dd>
+                <dd>{supportedQueue.next}</dd>
               </dl>
+              {!result.supported && (
+                <p>
+                  <strong>What your choice changes:</strong> {result.next}
+                </p>
+              )}
               <p className={styles.boundary}>
                 This entry tracks correspondence. Sam still owns clinical review and communication
                 with Maya.
+              </p>
+              <p>
+                <Link className="text-link" href="/referral-training#practice-letter">
+                  Try one new practice letter
+                </Link>
               </p>
               {otherReview && otherReview.document !== inbox && decision ? (
                 <div className={styles.comparison}>
@@ -307,6 +330,12 @@ export default function ReferralReview() {
           </div>
         </details>
       </section>
+      <p className={styles.guidance}>
+        <Link className="text-link" href="/referral-training">
+          Try a fresh referral packet set
+        </Link>{' '}
+        to practice without feedback from the worked example.
+      </p>
       <EducatorWorksheet />
       <details className={styles.sources}>
         <summary className={styles.disclosure}>What shaped the exercise</summary>
