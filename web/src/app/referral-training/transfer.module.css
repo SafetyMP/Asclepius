@@ -14,3 +14,8 @@
 .result { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #a5baad; }
 .result h2 { font: 600 1.45rem Georgia, serif; }
 .result li { margin: .4rem 0; }
+
+.packet summary { cursor: pointer; font-weight: 650; min-height: 44px; padding-block: .45rem; }
+.packet section h2 { font: 600 1.3rem Georgia, serif; }
+.packet dl { margin-block: .7rem; }
+.packet dt { font-weight: 650; }

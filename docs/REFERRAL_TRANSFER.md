@@ -13,7 +13,7 @@
 
 ## What the implementation measures
 
-The app presents seven cases separate from Maya’s walkthrough. The learner chooses the queue disposition, the next owner, and the decisive record. There is no feedback until the full set is submitted. The rubric counts unsupported report receipts, missed supported receipts, wrong next owners and wrong evidence separately. For example, a correct owner does not excuse incorrectly recording receipt. Recording an actual report never asserts that care occurred; one positive-control letter explicitly says the visit did not happen.
+The app presents seven cases separate from Maya’s walkthrough. The learner chooses the queue disposition, the next owner, and the decisive record. A separate practice letter gives feedback without scoring; the seven-packet set gives no feedback until submission. The browser can export an aggregate educator summary without names, packet IDs or selected answers, separately from the choices file. The rubric counts unsupported report receipts, missed supported receipts, wrong next owners and wrong evidence separately. For example, a correct owner does not excuse incorrectly recording receipt. Recording an actual report never asserts that care occurred; one positive-control letter explicitly says the visit did not happen.
 
 The browser and CLI use the same scorer. No logins, personal data, free-text answers, uploads, external system calls, or clinical decisions. Download only the versioned case IDs and enum choices. A static website is transparent by design: someone who reads the source or has already submitted can know the targets. This is a practice exercise and a portable rubric, **not a secure or credentialing exam**.
 
