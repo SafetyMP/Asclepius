@@ -41,9 +41,10 @@ repository root for local synthetic experiments on port 8787.
 | --- | --- |
 | `/` | Maya’s referral handoff, two letters, queue decision and optional educator worksheet |
 | `/workspace/` | Selected-case trace, four filing replays and the shared validator with intact and missing-status trials |
+| `/referral-training/` | Seven synthetic intake cases and a [scoring rubric](../docs/REFERRAL_TRANSFER.md) |
 | `/referral-review/` | Alternate bookmark for the public case |
 
-Former technical bookmarks open the same compact implementation trace. Only the case and technical trace appear in the sitemap. Navigation between the two retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
+Former technical bookmarks open the same compact implementation trace. The sitemap lists the case, technical trace and training exercise. Navigation between the two retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
 
 ## Verification
 
