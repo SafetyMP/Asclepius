@@ -142,6 +142,76 @@ describe('FHIR REST — search (Phase 3)', () => {
     expect(body.link?.[1]?.url).toContain('_page=1');
   });
 
+  it.each(['GET', 'POST'])(
+    'preserves OR separators and literal commas across %s pages',
+    async (method) => {
+      const ids = await seed(app);
+      const query = 'name=Smith,Jones,Smythe%2CX&_sort=birthdate&_count=1';
+      const res =
+        method === 'GET'
+          ? await app.request(`/Patient?${query}`)
+          : await app.request('/Patient/_search', { method, headers: FORM, body: query });
+      const first = asSearchset(await res.json());
+      expect(first.total).toBe(2);
+      expect(first.entry?.[0]?.resource.id).toBe(ids.smith);
+      const next = first.link?.find((link) => link.relation === 'next');
+      expect(next).toBeDefined();
+      const second = asSearchset(await (await app.request(`/${next?.url}`)).json());
+      expect(second.total).toBe(2);
+      expect(second.entry?.[0]?.resource.id).toBe(ids.jones);
+      const previous = second.link?.find((link) => link.relation === 'previous');
+      expect(previous).toBeDefined();
+      const back = asSearchset(await (await app.request(`/${previous?.url}`)).json());
+      expect(back.entry).toEqual(first.entry);
+    },
+  );
+
+  it('builds links from the last pagination operators, including percent-encoded keys', async () => {
+    await seed(app);
+    const res = await app.request('/Patient?_count=0&%5Fcount=1&_page=1&%5Fpage=2');
+    const body = asSearchset(await res.json());
+    expect(body.entry).toHaveLength(1);
+    expect(body.link?.map((link) => link.relation)).toEqual(['self', 'next', 'previous']);
+    expect(
+      body.link
+        ?.slice(1)
+        .map((link) => new URL(link.url, 'http://localhost').searchParams.getAll('_page')),
+    ).toEqual([['3'], ['1']]);
+  });
+
+  it('round-trips a POST filter with a literal percent sequence, space and hash', async () => {
+    for (const number of [1, 2]) {
+      await post(app, { resourceType: 'Patient', name: [{ family: `A%2CB #${number}` }] });
+    }
+    const res = await app.request('/Patient/_search', {
+      method: 'POST',
+      headers: FORM,
+      body: '?name=A%252CB #&_count=1',
+    });
+    const first = asSearchset(await res.json());
+    expect(first.total).toBe(2);
+    expect(first.link?.map((link) => link.relation)).toEqual(['self', 'next']);
+    for (const link of first.link ?? []) {
+      const page = asSearchset(await (await app.request(`/${link.url}`)).json());
+      expect(page.total).toBe(2);
+      expect(page.entry).toHaveLength(1);
+    }
+  });
+
+  it.each(['name=synthetic%', '_count=synthetic', '_page=9007199254740992'])(
+    'rejects malformed or unsafe input without reflecting its value (%s)',
+    async (query) => {
+      const res = await app.request(`/Patient?${query}`);
+      expect(res.status).toBe(400);
+      const body = await res.text();
+      expect(JSON.parse(body)).toMatchObject({
+        resourceType: 'OperationOutcome',
+        issue: [{ code: 'invalid' }],
+      });
+      expect(body).not.toContain(query.slice(query.indexOf('=') + 1));
+    },
+  );
+
   it('a non-paginated search carries only a self link', async () => {
     await seed(app);
     const res = await app.request('/Patient?name=smith', { method: 'GET' });

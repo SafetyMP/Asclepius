@@ -60,6 +60,29 @@ describe('parser', () => {
     expect(() => parseSearchQuery('Patient', '_count=-1')).toThrow(BadRequestError);
   });
 
+  it('keeps encoded commas in a value and decodes result operators once', () => {
+    const r = parseSearchQuery('Patient', 'name=A%2CB,C&_sort=-name%2Cbirthdate');
+    expect(r.params[0]?.values).toEqual(['A,B', 'C']);
+    expect(r.result.sort).toEqual([
+      { param: 'name', descending: true },
+      { param: 'birthdate', descending: false },
+    ]);
+  });
+
+  it.each(['_count', '_page'])('rejects imprecise and nonfinite %s', (key) => {
+    const max = Number.MAX_SAFE_INTEGER;
+    expect(() => parseSearchQuery('Patient', `${key}=${max}`)).not.toThrow();
+    expect(() => parseSearchQuery('Patient', `${key}=${max + 1}`)).toThrow(BadRequestError);
+    expect(() => parseSearchQuery('Patient', `${key}=${'9'.repeat(400)}`)).toThrow(BadRequestError);
+  });
+
+  it('does not echo malformed query values in diagnostics', () => {
+    for (const query of ['name=synthetic%', '_count=synthetic']) {
+      expect(() => parseSearchQuery('Patient', query)).toThrow(BadRequestError);
+      expect(() => parseSearchQuery('Patient', query)).not.toThrow(/synthetic/);
+    }
+  });
+
   it('rejects _page < 1 with BadRequestError', () => {
     expect(() => parseSearchQuery('Patient', '_page=0')).toThrow(BadRequestError);
     expect(() => parseSearchQuery('Patient', '_page=abc')).toThrow(BadRequestError);

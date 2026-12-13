@@ -17,6 +17,8 @@ export interface SearchResult {
   readonly resources: readonly StoredResource[];
   /** Total matches BEFORE pagination (for `Bundle.total`). */
   readonly total: number;
+  /** Applied operators for building links without reinterpreting the query. */
+  readonly pagination?: { readonly count: number; readonly page: number };
 }
 
 /** Read operations available to a search, including chained-reference lookups. */

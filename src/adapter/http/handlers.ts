@@ -8,7 +8,7 @@ import {
   UnprocessableEntityError,
 } from '@/errors';
 import type { StoredResource } from '@/port/repository';
-import type { SearchRepository } from '@/port/search';
+import type { SearchRepository, SearchResult } from '@/port/search';
 import type { AppVariables, HttpDeps } from './app';
 import { createHeaders, versionHeaders } from './headers';
 import { fhirResponse } from './json';
@@ -60,21 +60,23 @@ function enforceProfileRules(deps: HttpDeps, resource: FhirResource): void {
  * clients resolve them against the service base). No next/previous when
  * pagination is off (`_count` absent) or `_count` is 0 (return-no-resources mode).
  */
-function paginationLinks(type: string, query: string, total: number): BundleLink[] {
-  const params = new URLSearchParams(query);
-  const links: BundleLink[] = [{ relation: 'self', url: query ? `${type}?${query}` : type }];
-  const count = Number(params.get('_count') ?? Number.NaN);
-  if (!Number.isFinite(count) || count <= 0) return links;
-  const page = Number(params.get('_page') ?? '1') || 1;
-  const lastPage = Math.ceil(total / count);
-  if (page < lastPage) {
-    params.set('_page', String(page + 1));
-    links.push({ relation: 'next', url: `${type}?${params.toString()}` });
-  }
-  if (page > 1) {
-    params.set('_page', String(page - 1));
-    links.push({ relation: 'previous', url: `${type}?${params.toString()}` });
-  }
+function paginationLinks(type: string, query: string, result: SearchResult): BundleLink[] {
+  // A POST body can contain a leading '?' and raw fragment or whitespace characters.
+  const raw = query.replace(/^\?/, '').replace(/[#\s]/g, encodeURIComponent);
+  const links: BundleLink[] = [{ relation: 'self', url: raw ? `${type}?${raw}` : type }];
+  if (!result.pagination || result.pagination.count === 0) return links;
+  const { count, page } = result.pagination;
+
+  // URLSearchParams would serialize OR separators as %2C (a literal comma).
+  // Keep the validated fields intact and replace only the page operators.
+  const fields = raw.split('&').filter((field) => {
+    const key = field.split('=', 1)[0] ?? '';
+    return field && decodeURIComponent(key).split(/[.:]/, 1)[0] !== '_page';
+  });
+  const pageUrl = (n: number) => `${type}?${[...fields, `_page=${n}`].join('&')}`;
+  if (page < Math.ceil(result.total / count))
+    links.push({ relation: 'next', url: pageUrl(page + 1) });
+  if (page > 1) links.push({ relation: 'previous', url: pageUrl(page - 1) });
   return links;
 }
 
@@ -190,7 +192,7 @@ function searchResponse(
     };
   }
   const result = deps.search(type, query, repository);
-  const links = paginationLinks(type, query, result.total);
+  const links = paginationLinks(type, query, result);
   return fhirResponse(searchsetBundle([...result.resources], result.total, links));
 }
 

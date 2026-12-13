@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { JwtAccessTokenIssuer } from '@/adapter/auth/jwt-issuer';
 import { JwtAccessTokenVerifier } from '@/adapter/auth/jwt-verifier';
@@ -10,7 +11,7 @@ import { search } from '@/service/search';
 
 const config = loadConfig({
   NODE_ENV: 'test',
-  JWT_SECRET: 'synthetic-test-key-32-characters-long',
+  JWT_SECRET: randomBytes(32).toString('hex'),
 });
 
 describe('explicitly targeted patient operations', () => {

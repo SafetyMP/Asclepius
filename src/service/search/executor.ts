@@ -412,14 +412,14 @@ function applySort(
 function applyPagination(
   resources: readonly StoredResource[],
   count: number | undefined,
-  page: number | undefined,
-): StoredResource[] {
-  if (count === undefined) return [...resources];
-  if (count === 0) return []; // FHIR: return no resources, but total is still reported
-  const p = page ?? 1;
-  const start = (p - 1) * count;
-  if (start < 0) return [...resources];
-  return resources.slice(start, start + count);
+  page = 1,
+): SearchResult {
+  const total = resources.length;
+  if (count === undefined) return { resources, total };
+  const start = (page - 1) * count;
+  if (start < 0) return { resources, total };
+  // A zero count produces an empty slice while preserving the full total.
+  return { resources: resources.slice(start, start + count), total, pagination: { count, page } };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -434,8 +434,6 @@ function applyPagination(
 export function executeSearch(plan: SearchPlan, repo: SearchRepository): SearchResult {
   const all = repo.list(plan.resourceType);
   const matched = all.filter((r) => evalExpr(plan.filter, r, repo));
-  const total = matched.length;
   const sorted = plan.sort ? applySort(matched, plan.sort) : matched;
-  const resources = applyPagination(sorted, plan.count, plan.page);
-  return { resources, total };
+  return applyPagination(sorted, plan.count, plan.page);
 }

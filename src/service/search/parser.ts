@@ -21,7 +21,7 @@ function decode(s: string): string {
     return decodeURIComponent(s.replace(/\+/g, ' '));
   } catch {
     // malformed %XX — surface as a 400 rather than crashing
-    throw new BadRequestError(`malformed URL-encoded query component: ${s}`);
+    throw new BadRequestError('malformed URL-encoded query component');
   }
 }
 
@@ -62,12 +62,13 @@ function parseSort(value: string): SortKey[] {
  * (FHIR: return no resources but report total); `_page` is 1-based.
  */
 function parseResultInt(value: string, name: string, min: number): number {
-  if (!/^\d+$/.test(value.trim())) {
-    throw new BadRequestError(`${name} must be an integer, got: ${value}`);
+  const digits = value.trim();
+  const n = Number(digits);
+  if (!/^\d+$/.test(digits) || !Number.isSafeInteger(n)) {
+    throw new BadRequestError(`${name} must be an integer within the safe range`);
   }
-  const n = Number.parseInt(value, 10);
   if (n < min) {
-    throw new BadRequestError(`${name} must be >= ${min}, got: ${value}`);
+    throw new BadRequestError(`${name} must be >= ${min}`);
   }
   return n;
 }
@@ -86,15 +87,14 @@ export function parseSearchQuery(resourceType: ResourceType, query: string): Sea
       const rawValue = eq === -1 ? '' : segment.slice(eq + 1);
 
       const { name, modifier, chain } = parseKey(rawKey);
-      const values = rawValue.length > 0 ? rawValue.split(',').map(decode) : [''];
-
       if (RESULT_PARAM_NAMES.has(name)) {
         result = mergeResult(result, name, rawValue);
         continue;
       }
+      // Split before decoding so an encoded comma stays inside one OR value.
       params.push({
         name,
-        values,
+        values: rawValue.split(',').map(decode),
         ...(modifier ? { modifier } : {}),
         ...(chain ? { chain } : {}),
       });
