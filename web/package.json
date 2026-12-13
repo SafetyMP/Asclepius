@@ -49,7 +49,7 @@
     "sharp": "0.35.5",
     "source-map-js": "1.2.2",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.13"
     }
   },
   "description": "Browser-only synthetic care journeys and referral handoffs for healthcare stakeholders. NOT FOR CLINICAL USE.",
