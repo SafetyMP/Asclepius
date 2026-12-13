@@ -124,3 +124,27 @@ test('the entry makes evidence first and separates the learner queue from the su
   await result.getByRole('link', { name: 'Try one new practice letter' }).click();
   await expect(page.getByRole('heading', { name: 'One practice letter' })).toBeFocused();
 });
+
+test('the coordinator can start both cases from the opening screen by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const opening = page.locator('[data-case-opening="asclepius"]');
+  for (const path of ['/', '/referral-review/']) {
+    await page.goto(base + path);
+    await expect(opening).toContainText('Two letters from Cedar');
+    await expect(opening).toContainText('November 13 request');
+    const start = opening.getByRole('link', { name: 'Read the letter before choosing' });
+    await expect(start).toBeInViewport({ ratio: 1 });
+    await start.press('Enter');
+    await expect(page.locator('#desk-title')).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Mark report received' })).toBeDisabled();
+  }
+  await page.goto(base + '/referral-training/');
+  await expect(opening).toContainText('referral coordinator at shift change');
+  const first = opening.getByRole('link', { name: 'Start with Packet 1' });
+  await expect(first).toBeInViewport({ ratio: 1 });
+  await first.press('Enter');
+  await expect(page.getByRole('group', { name: 'Packet 1' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Queue decision').first()).toBeFocused();
+  await expect(page.getByRole('status')).toContainText('0 of 7 packets answered');
+});

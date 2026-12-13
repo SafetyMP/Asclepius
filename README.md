@@ -4,9 +4,15 @@
 [![CodeQL](https://github.com/SafetyMP/Asclepius/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Asclepius/actions/workflows/codeql.yml)
 [![License: Apache-2.0](https://img.shields.io/github/license/SafetyMP/Asclepius)](LICENSE)
 
-Asclepius is a browser exercise for referral coordinators. Two letters arrive for
-Maya, who has two referrals to the same clinic. Which letter answers the open
-request, and who needs to follow up?
+**Should the next shift call Cedar for a report?** You coordinate referrals at
+Willow Teaching Clinic. Two letters from Cedar name Maya Chen, who has been
+referred there twice. Filing the wrong letter could take an unanswered request
+off the list. Missing a reply means both clinics spend time chasing it.
+
+In this browser exercise, compare each letter with Willow’s November 13 request.
+Decide whether to record receipt or keep tracking the report, then see who
+inherits the follow-up. Educators can use seven fresh cases to check whether
+trainees can make the same distinction on their own.
 
 **[Work Maya’s referral](https://safetymp.github.io/Asclepius/)** ·
 [Practice on seven new cases](https://safetymp.github.io/Asclepius/referral-training/) ·

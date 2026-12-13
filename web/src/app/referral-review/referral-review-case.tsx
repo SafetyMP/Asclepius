@@ -130,17 +130,20 @@ export default function ReferralReview() {
   return (
     <article className={`workspace-page ${styles.casePage}`}>
       <section className={styles.sheet} aria-labelledby="decision-title">
-        <header className={styles.sheetHeader}>
+        <header className={styles.sheetHeader} data-case-opening="asclepius">
           <div>
             <p className={styles.documentLabel}>Willow Teaching Clinic · Fictional case</p>
             <h1 id="decision-title">Maya is waiting to hear from Willow</h1>
             <p>
-              At her November 13 visit, Maya Chen met with Sam Rivera at Willow. Sam asked Cedar’s
-              specialist team to review Maya and write back. That request is a{' '}
-              <strong>referral</strong>. As Willow’s coordinator, decide what the next shift should
-              still follow up.
+              You coordinate referrals at Willow. Two letters from Cedar name Maya Chen, but
+              Willow referred her there twice. File the wrong letter and the next shift could stop
+              looking for a report that never arrived.
             </p>
-            <a className="text-link" href="#desk-title">
+            <p className={styles.decision}>
+              <strong>Does this letter answer the November 13 request,</strong> or should the next
+              shift follow up with Cedar?
+            </p>
+            <a className={styles.start} href="#desk-title">
               Read the letter before choosing
             </a>
           </div>
@@ -149,15 +152,14 @@ export default function ReferralReview() {
         <section className={styles.shiftBrief} aria-labelledby="why-open">
           <h2 id="why-open">Why is Maya still on the list?</h2>
           <p>
-            Cedar has recorded the handoff and put a visit on its calendar. Sam still needs the
-            specialist’s written reply, the <strong>consultant report</strong>. Willow’s coordinator
-            keeps a <strong>work queue</strong>, a list of requests the next shift needs to follow
-            up.
+            On November 13, Sam Rivera asked Cedar’s specialist team to review Maya and write back.
+            That request is a <strong>referral</strong>. Cedar scheduled a visit. Sam still needs
+            the written reply, called a <strong>consultant report</strong>.
           </p>
           <p>
-            Maya has an earlier referral to Cedar, too. If Willow files a letter against the wrong
-            request, the next shift could stop checking before Sam hears back. If staff overlook a
-            reply already here, both clinics spend time chasing it while Maya waits for an update.
+            Willow’s coordinator keeps unanswered requests on a <strong>work queue</strong> for
+            the next shift. Overlook a reply already on file and both clinics spend time chasing
+            it while Maya waits for an update.
           </p>
         </section>
       </section>
