@@ -198,3 +198,115 @@ export function scoreReferralTransfer(input: unknown) {
   });
   return { version: REFERRAL_TRANSFER_VERSION, totals, rows };
 }
+
+function fileResponses(file: unknown) {
+  if (
+    !file ||
+    typeof file !== 'object' ||
+    Array.isArray(file) ||
+    Object.keys(file).sort().join(',') !== 'responses,version' ||
+    !('version' in file) ||
+    file.version !== REFERRAL_TRANSFER_VERSION ||
+    !('responses' in file)
+  ) {
+    throw new Error('Exercise version does not match.');
+  }
+  return file.responses;
+}
+
+export function scoreReferralFile(file: unknown) {
+  return scoreReferralTransfer(fileResponses(file));
+}
+
+function attempts(files: readonly unknown[]) {
+  if (!Array.isArray(files) || files.length < 1 || files.length > 50) {
+    throw new Error('Use 1 to 50 attempts per group.');
+  }
+  return Array.from(files, (file: unknown) => {
+    const responses = fileResponses(file);
+    // Validate every row before selecting shared cases, including rows that will be excluded.
+    scoreReferralTransfer(responses);
+    return responses as ReferralSelection[];
+  });
+}
+
+function groupCounts(group: ReferralSelection[][], common: ReadonlySet<string>) {
+  const reports = packets.filter(
+    (p) => common.has(p.id) && p.expected.disposition === 'record-report',
+  ).length;
+  const counts = {
+    attempts: group.length,
+    answered: 0,
+    assigned: packets.length * group.length,
+    included: group.length * common.size,
+    correct: 0,
+    unsupportedReceipts: 0,
+    nonReportOpportunities: group.length * (common.size - reports),
+    missedReceipts: 0,
+    reportOpportunities: group.length * reports,
+    incorrectDispositions: 0,
+    incorrectOwners: 0,
+    incorrectEvidence: 0,
+  };
+  for (const attempt of group) {
+    counts.answered += attempt.length;
+    const { totals } = scoreReferralTransfer(attempt.filter((row) => common.has(row.id)));
+    counts.correct += totals.correct;
+    counts.unsupportedReceipts += totals.unsupportedReceipts;
+    counts.missedReceipts += totals.missedReceipts;
+    counts.incorrectDispositions += totals.incorrectDispositions;
+    counts.incorrectOwners += totals.incorrectOwners;
+    counts.incorrectEvidence += totals.incorrectEvidence;
+  }
+  return counts;
+}
+
+/** Every included packet is answered by every attempt in both groups. */
+export function compareReferralGroups(
+  guideFiles: readonly unknown[],
+  walkthroughFiles: readonly unknown[],
+) {
+  const guide = attempts(guideFiles);
+  const walkthrough = attempts(walkthroughFiles);
+  const all = [...guide, ...walkthrough];
+  const common = new Set(
+    packets
+      .filter((packet) => all.every((rows) => rows.some((row) => row.id === packet.id)))
+      .map((packet) => String(packet.id)),
+  );
+  return {
+    version: REFERRAL_TRANSFER_VERSION,
+    coverage: common.size === 0 ? 'none' : common.size === packets.length ? 'complete' : 'partial',
+    sharedPackets: common.size,
+    totalPackets: packets.length,
+    guide: groupCounts(guide, common),
+    walkthrough: groupCounts(walkthrough, common),
+  };
+}
+
+/** Authored examples exercise the real rubric. None of these attempts represent learners. */
+export function comparisonExample(example: 'same' | 'missing' | 'unequal') {
+  function response(change: 'early' | 'missed' | 'missing' | 'clean') {
+    const responses = packets
+      .filter((packet) => change !== 'missing' || packet.id !== 'v1-report')
+      .map(({ id, expected }) => {
+        if (change === 'early' && id === 'v1-question')
+          return {
+            id,
+            disposition: 'record-report',
+            owner: 'referring-clinician',
+            evidence: 'current-report',
+          };
+        if (change === 'missed' && id === 'v1-report')
+          return { id, disposition: 'keep-open', owner: 'coordinator', evidence: 'task-only' };
+        return { id, ...expected };
+      });
+    return { version: REFERRAL_TRANSFER_VERSION, responses };
+  }
+  const early = response('early');
+  const missed = response(example === 'missing' ? 'missing' : 'missed');
+  return {
+    guide: [early, early],
+    walkthrough: example === 'unequal' ? [missed, missed, response('clean')] : [missed, missed],
+  };
+}

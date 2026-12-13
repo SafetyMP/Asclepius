@@ -161,6 +161,11 @@ export function TransferExercise() {
           <Link className="text-link" href="/referral-review">
             Return to Maya’s worked example
           </Link>
+          <p>
+            <Link className="text-link" href="/referral-training/compare">
+              Compare two training groups
+            </Link>
+          </p>
         </div>
       </header>
       <PracticeLetter />

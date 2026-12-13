@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Referral study
             </Link>
             {study && <a href="#pilot-title">Educator worksheet</a>}
-            <Link href="/workspace" aria-current={study ? undefined : 'page'}>
+            <Link href="/workspace" aria-current={path === '/workspace' ? 'page' : undefined}>
               Technical evidence
             </Link>
           </nav>

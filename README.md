@@ -16,6 +16,7 @@ trainees can make the same distinction on their own.
 
 **[Work Maya’s referral](https://safetymp.github.io/Asclepius/)** ·
 [Practice on seven new cases](https://safetymp.github.io/Asclepius/referral-training/) ·
+[Compare two training groups](https://safetymp.github.io/Asclepius/referral-training/compare/) ·
 [Run locally](#run-the-browser-demo-locally) · [Documentation](docs/README.md)
 
 > **NOT_FOR_CLINICAL_USE — NOT FOR CLINICAL USE.** Use fictional data only.
@@ -30,7 +31,10 @@ trainees can make the same distinction on their own.
    Choose whether to mark a report received. Check the next shift’s queue and owner.
 2. **Educator.** Try the [transfer exercise](docs/REFERRAL_TRANSFER.md) after the
    walkthrough. Use the shared browser and CLI rubric to review filing, evidence
-   and ownership errors. The public cases are for practice only.
+   and ownership errors. Two groups can both score 12 of 14 while one
+   group files too early and the other overlooks reports. [Compare choices
+   files offline](docs/REFERRAL_TRANSFER.md#compare-two-groups) to inspect
+   only the packets everyone answered. The public cases are for practice only.
 3. **Interface analyst.** Open the [technical trace](https://safetymp.github.io/Asclepius/workspace/)
    to replay a filing decision and compare a valid fixture with a copy missing a
    required status. See the [written journeys](docs/JOURNEYS.md) for the records.

@@ -24,6 +24,34 @@ node --experimental-strip-types scripts/referral-transfer.ts --score asclepius-r
 
 The first command exports the cases and standardized choice labels, without target fields. The second accepts a local answer file with the same version and a `responses` array. Missing responses remain unobserved. Duplicate, unknown, malformed and free-text response rows fail validation; nothing is uploaded. The bundled choices can be captured independently of the browser, which makes a desk-guide arm possible without building another product interface.
 
+## Compare two groups
+
+An education lead has one session to coach the intake team. [Compare three fictional examples](https://safetymp.github.io/Asclepius/referral-training/compare/) and decide what to rehearse.
+
+- **Same score.** Each group gets all three choices right on 12 of 14 attempts at individual packets. The desk guide group records two unsupported receipts in 12 chances. The walkthrough group misses both packets that call for recording receipt.
+- **Missing reports.** Remove the report packet from the walkthrough responses. Only six packets remain shared. The missed-report row has no opportunities in either group. Recover missing choices before comparing that outcome.
+- **Unequal groups.** A third walkthrough attempt gets all seven right. Two misses now occur in three report opportunities. Counts alone hide this difference.
+
+Download the aggregate to check the arithmetic. These examples are constructed to expose differences in coverage. Their results say nothing about which method works better. A [Moodle responses report](https://docs.moodle.org/501/en/Quiz_results) plus a worksheet can answer the same question if the worksheet matches packets across groups and separates the two error types.
+
+### Run a local comparison
+
+Use Node.js 22.23 or later. For each independent synthetic practice attempt, use **Download choices** in the [seven-packet exercise](https://safetymp.github.io/Asclepius/referral-training/). Keep the JSON files in a private directory outside the checkout. Use generic file names. Never add names, identifiers or clinical data. From the checkout, replace the paths below with your local choices files.
+
+```sh
+node --experimental-strip-types scripts/referral-transfer.ts \
+  --compare ../practice/guide-1.json ../practice/guide-2.json \
+  --against ../practice/walkthrough-1.json ../practice/walkthrough-2.json
+```
+
+The command takes 1–50 files per group, each up to 16,000 bytes. It accepts only the supported exercise version, re-scores every row and rejects duplicate file references in one run. It cannot tell whether separate copies represent the same person or attempt. The educator must check independence and group assignment. Incomplete responses can come from the desk guide arm. Use an empty response list to record a completely missing attempt. A file left out entirely is invisible to this calculation.
+
+The output contains counts, version and shared coverage. It omits paths, packet IDs, choices and feedback. A small group can still reveal individual performance. Keep results private.
+
+1. Compare `answered` with `assigned` for original coverage. Every attempt must have answered a packet for it to count for either group. `coverage` is `complete`, `partial` or `none`. Even one incomplete attempt can remove an entire packet.
+2. Divide `unsupportedReceipts` by `nonReportOpportunities`, and `missedReceipts` by `reportOpportunities`. A repeated delivery already recorded is an opportunity to avoid a new filing. A zero denominator means unobserved. Do not report a zero error rate.
+3. Divide each remaining measure by `included`, the number of attempts times the shared packet count. An error in one packet can affect several measures. Counts are descriptive and never select a winner.
+
 ## Credible baseline: a one-page desk guide
 
 Use this as a **synthetic exercise guide**, not hospital policy:
