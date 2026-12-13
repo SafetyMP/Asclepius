@@ -1,18 +1,19 @@
 # Asclepius documentation
 
-**Connected care, explained.** Asclepius helps healthcare stakeholders explore
-how a fictional visit or referral becomes connected FHIR records. The public
-experience is a static browser demo; the local TypeScript teaching core supports
-deeper development exercises. **NOT_FOR_CLINICAL_USE. Synthetic data only.**
+**NOT_FOR_CLINICAL_USE. Synthetic data only.** Start with the
+[referral walkthrough](https://safetymp.github.io/Asclepius/) to decide which
+letter belongs to the open request. The [local teaching API](teaching-api.md)
+is a separate development exercise.
 
 ## Choose a starting point
 
 | Reader | Guide |
 | --- | --- |
 | Healthcare stakeholder | [Live demo](https://safetymp.github.io/Asclepius/) and [written care journeys](JOURNEYS.md) |
-| Education lead | [Referral transfer exercise and evaluator](REFERRAL_TRANSFER.md) |
+| Education lead | [Seven practice cases](https://safetymp.github.io/Asclepius/referral-training/) and [scoring rubric](REFERRAL_TRANSFER.md) |
 | Product or design contributor | [Project vision and priorities](PROJECT.md), then [design rationale](DESIGN-PIVOT.md) |
-| Developer | [Root setup](../README.md#run-the-browser-demo-locally), [web guide](../web/README.md), and [architecture decisions](adr/README.md) |
+| Browser developer | [Root setup](../README.md#run-the-browser-demo-locally), [web guide](../web/README.md), and [architecture decisions](adr/README.md) |
+| API developer | [Local FHIR kit](teaching-api.md), [patient access](adr/0015-patient-operation-authorization.md) and [audit chain](adr/0009-hash-chained-audit.md) |
 | Contributor or coding agent | [Contributing](../CONTRIBUTING.md), [repository instructions](../AGENTS.md), and the source map below |
 | Maintainer improving discovery | [Discoverability and metadata](DISCOVERABILITY.md) |
 
@@ -20,6 +21,8 @@ deeper development exercises. **NOT_FOR_CLINICAL_USE. Synthetic data only.**
 
 | Path | Responsibility |
 | --- | --- |
+| [Filing decisions](../web/src/app/referral-review/shift.tsx) | Request matching, queue outcomes and next owners |
+| [Training app](../web/src/app/referral-training/) and [CLI](../scripts/referral-transfer.ts) | Independent practice cases and scoring |
 | [`web/src/lib/journeys.ts`](../web/src/lib/journeys.ts) | Journey labels, stages, owners, statuses, and record ordering |
 | [`web/src/lib/examples.ts`](../web/src/lib/examples.ts) | Alex’s nine fictional routine follow-up records |
 | [`web/src/lib/referral-examples.ts`](../web/src/lib/referral-examples.ts) | Maya’s nine fictional referral and handoff records |

@@ -9,7 +9,11 @@ All captures use synthetic examples. **NOT_FOR_CLINICAL_USE.**
 | [referral-study.jpg](referral-study.jpg) | Maya’s opening story and the Willow–Cedar handoff |
 | [referral-trace.jpg](referral-trace.jpg) | Selected letter and the queue entry carried into the technical guide |
 
-The prior desk and journey images are historical captures. These synthetic images document interface state only.
+## Historical journey and desk captures
+
+The [care journey](historical/care-journey.jpg), [referral handoff](historical/referral-handoff.jpg)
+and [referral desk](historical/referral-desk.png) show earlier versions of the exercise.
+All [historical captures](historical/) use synthetic examples.
 
 ## Historical console assets
 
@@ -18,12 +22,12 @@ screenshots of the current interface and are no longer displayed as its demo.
 
 | File | Historical content |
 | --- | --- |
-| [`demo.gif`](demo.gif) | Former overview, patients, interactions, and CDS sequence |
-| [`overview.png`](overview.png) | Former dashboard and workflow index |
-| [`patients.png`](patients.png) | Former Patient search controls |
-| [`interactions.png`](interactions.png) | Former drug-interaction API controls |
-| [`cds.png`](cds.png) | Former CDS API controls |
-| [`validate.png`](validate.png) | Former validation page |
+| [`demo.gif`](historical/demo.gif) | Former overview, patients, interactions, and CDS sequence |
+| [`overview.png`](historical/overview.png) | Former dashboard and workflow index |
+| [`patients.png`](historical/patients.png) | Former Patient search controls |
+| [`interactions.png`](historical/interactions.png) | Former drug-interaction API controls |
+| [`cds.png`](historical/cds.png) | Former CDS API controls |
+| [`validate.png`](historical/validate.png) | Former validation page |
 
 ## Refresh current screenshots
 
