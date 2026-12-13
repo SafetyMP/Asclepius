@@ -137,20 +137,31 @@ export function TransferExercise() {
 
   return (
     <article className={`${caseStyle.sheet} ${styles.exercise}`}>
-      <header className={caseStyle.sheetHeader}>
-        <p className={caseStyle.documentLabel}>Referral intake · Practice after the walkthrough</p>
-        <h1>What belongs on the next shift’s list?</h1>
-        <p>
-          Read seven new packets. Decide what the current follow-up queue should show, which record
-          supports your choice, and who should act next. Review your reasoning after all seven.
-        </p>
-        <p>
-          <strong>Not for clinical use.</strong> Every record is fictional. This exercise does not
-          send, file, close, or change a referral.
-        </p>
-        <Link className="text-link" href="/referral-review">
-          Return to Maya’s worked example
-        </Link>
+      <header className={caseStyle.sheetHeader} data-case-opening="asclepius">
+        <div>
+          <p className={caseStyle.documentLabel}>Referral intake · Seven practice cases</p>
+          <h1>What belongs on the next shift’s list?</h1>
+          <p>
+            You’re the referral coordinator at shift change. Seven packets have arrived. A filing
+            mistake could make a colleague chase a report twice or miss one that’s still due.
+          </p>
+          <p className={caseStyle.decision}>
+            Choose the next action, who owns it and which record supports your decision.
+            Review your choices after all seven.
+          </p>
+          <a className={caseStyle.start} href="#packet-1">
+            Start with Packet 1
+          </a>
+        </div>
+        <div className={styles.notice}>
+          <p>
+            <strong>Not for clinical use.</strong> Every record is fictional. This exercise does
+            not send, file, close, or change a referral.
+          </p>
+          <Link className="text-link" href="/referral-review">
+            Return to Maya’s worked example
+          </Link>
+        </div>
       </header>
       <PracticeLetter />
       <form
@@ -163,6 +174,7 @@ export function TransferExercise() {
           <fieldset
             className={styles.packet}
             key={packet.id}
+            id={`packet-${index + 1}`}
             disabled={result !== null}
             ref={index === 0 ? firstPacket : undefined}
             tabIndex={index === 0 ? -1 : undefined}
