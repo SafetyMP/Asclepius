@@ -336,7 +336,11 @@ export default function ReferralReview() {
         <Link className="text-link" href="/referral-training">
           Try a fresh referral packet set
         </Link>{' '}
-        to practice without feedback from the worked example.
+        to practice without feedback from the worked example.{' '}
+        <Link className="text-link" href="/referral-training/compare">
+          Compare two training groups
+        </Link>{' '}
+        to plan the next coaching session.
       </p>
       <EducatorWorksheet />
       <details className={styles.sources}>

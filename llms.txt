@@ -12,6 +12,8 @@ clinical correctness. The drug-interaction knowledge base is incomplete.
 
 ## Start here
 
+- [Educator comparison](https://safetymp.github.io/Asclepius/referral-training/compare/) · Compare fictional group attempts, error types and shared cases.
+
 - [Referral transfer exercise](https://safetymp.github.io/Asclepius/referral-training/): practice routing, filing and follow-up on fictional records; no clinical use.
 
 - [Live demo](https://safetymp.github.io/Asclepius/): review a consultant report, choose a training pilot and inspect selected technical evidence

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { REFERRAL_TRANSFER_VERSION } from './transfer';
+import { comparisonExample, REFERRAL_TRANSFER_VERSION } from './transfer';
 
 const script = fileURLToPath(new URL('../../../scripts/referral-transfer.ts', import.meta.url));
 const cli = (...args: string[]) =>
@@ -46,6 +46,30 @@ describe('referral transfer CLI', () => {
       expect(cli('--score', file).stderr).toContain('Invalid exercise JSON');
     } finally {
       rmSync(dir, { recursive: true });
+    }
+  });
+  it('rescores both groups without disclosing answer rows or file names', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'asclepius-transfer-'));
+    try {
+      const { guide, walkthrough } = comparisonExample('missing');
+      const left = join(dir, 'left.json');
+      const right = join(dir, 'right.json');
+      writeFileSync(left, JSON.stringify(guide[0]));
+      writeFileSync(right, JSON.stringify(walkthrough[0]));
+      const result = cli('--compare', left, '--against', right);
+      expect(result.status, result.stderr).toBe(0);
+      expect(JSON.parse(result.stdout)).toMatchObject({
+        coverage: 'partial',
+        sharedPackets: 6,
+        guide: { included: 6, answered: 7 },
+        walkthrough: { reportOpportunities: 0 },
+      });
+      expect(result.stdout).not.toMatch(/left.json|right.json|v1-report|feedback|disposition"/);
+      expect(cli('--compare', left, '--against', left).status).toBe(2);
+      writeFileSync(right, JSON.stringify({ ...walkthrough[0], version: 'old' }));
+      expect(cli('--compare', left, '--against', right).status).toBe(2);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });

@@ -6,6 +6,7 @@ const routes = [
   ['', 'Referral review · Asclepius'],
   ['workspace/', 'Technical evidence · Asclepius'],
   ['referral-training/', 'Referral transfer exercise · Asclepius'],
+  ['referral-training/compare/', 'Educator comparison · Asclepius'],
 ] as const;
 
 // Inspect the response itself: crawlers must not need hydration to find these fields.
