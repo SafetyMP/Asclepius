@@ -6,7 +6,7 @@ All captures use synthetic examples. **NOT_FOR_CLINICAL_USE.**
 
 | File | Purpose |
 | --- | --- |
-| [shift-practice.jpg](shift-practice.jpg) | Three-message shift at the call desk |
+| [shift-practice.jpg](shift-practice.jpg) | Call desk conversation and clock before the first decision |
 | [referral-study.jpg](referral-study.jpg) | Letter comparison and the Willow–Cedar handoff |
 | [referral-trace.jpg](referral-trace.jpg) | Selected letter and the queue entry carried into the technical guide |
 

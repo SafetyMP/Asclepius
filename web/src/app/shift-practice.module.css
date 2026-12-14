@@ -1,133 +1,210 @@
 .session {
-  font-size: 1rem;
   color: var(--foreground);
-  line-height: 1.45;
-  --desk-blue: #cfe5ff;
-  --paper: white;
+  line-height: 1.4;
+  font-size: 1rem;
+  max-width: 56rem;
+  margin: auto;
 }
 .intro {
-  margin: 1rem 0 1.8rem;
+  text-align: center;
 }
 .label {
-  font: 700 0.74rem / 1.4 var(--font-geist-sans);
+  font-weight: 750;
+  font-size: 0.73rem;
   color: var(--clinic-blue);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .intro h1,
-.session h2 {
-  font: 680 clamp(1.95rem, 4.5vw, 3.9rem) / 1.08 var(--font-geist-sans);
+.results h2 {
+  font-size: clamp(1.9rem, 3.7vw, 2.8rem);
+  line-height: 1.08;
   letter-spacing: -0.04em;
-  margin: 0.55rem 0 0.7rem;
+  font-weight: 680;
+  margin: 0.4rem 0;
 }
 .intro p:last-child {
   color: var(--clinic-slate);
-  max-width: 74ch;
-  font-size: 1.12rem;
+  max-width: 77ch;
+  margin: auto;
+  font-size: 1.04rem;
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+}
+.timeline > svg {
+  width: 4.85rem;
+  height: 4.85rem;
+}
+.timeline ol {
+  display: flex;
+  flex: 1;
+  color: var(--clinic-slate);
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.timeline li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  gap: 0.3rem;
+}
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  top: 0.9rem;
+  left: 50%;
+  background: #bdceeb;
+}
+.timeline li[data-complete="true"]::after {
+  background: var(--clinic-blue);
+}
+.timeline li span {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.95rem;
+  height: 1.95rem;
+  border: 1px solid var(--clinic-line);
+  border-radius: 50%;
+  background: white;
+}
+.timeline li[aria-current] span,
+.timeline li[data-complete="true"] span {
+  color: white;
+  background: var(--clinic-blue);
+  border-color: var(--clinic-blue);
+}
+.timeline li[aria-current] {
+  font-weight: 750;
+  color: var(--foreground);
+}
+.timeline li[aria-current] span {
+  box-shadow: 0 0 0 4px #ffd4cc;
 }
 .desk,
 .results {
-  background: var(--paper);
-  border-radius: 1.25rem;
-  box-shadow: 0 4px 15px #29578620;
+  background: white;
+  box-shadow: 0 4px 20px #3560991c;
+  border-radius: 1.5rem;
+  overflow: hidden;
 }
-.desk {
-  display: grid;
-  grid-template-columns: minmax(19rem, 36%) 1fr;
-}
-.log,
-.inbox,
 .results {
-  padding: clamp(1.4rem, 3vw, 2.6rem);
-  min-width: 0;
+  padding: 1.7rem;
 }
-.log {
-  background: var(--desk-blue);
-  border-radius: 1.25rem 0 0 1.25rem;
-  color: var(--foreground);
+.thread {
+  padding: 1rem 1.75rem 1.35rem;
+  background: #e1edff;
+  background-image: radial-gradient(#bfd5f5 1px, transparent 1px);
+  background-size: 1.15rem 1.15rem;
 }
-.log .label {
-  color: var(--clinic-blue);
-}
-.face,
-.meta,
-.actions,
-.session button,
-.log li {
+.identity {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-}
-.face {
-  gap: 1rem;
-}
-.face strong {
-  font: 550 clamp(2.6rem, 4vw, 3.45rem) / 1.1 var(--font-geist-sans);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.045em;
-}
-.log ol {
-  display: flex;
   justify-content: space-between;
-  margin: 1.5rem 0;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid #93b3de;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #335581;
 }
-.log li {
-  font: 0.87rem var(--font-geist-mono);
-  color: var(--clinic-slate);
-  gap: 0.3rem;
+.sent,
+.received {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
 }
-.log li[aria-current] {
-  color: var(--foreground);
-  font-weight: 700;
-}
-.log li span {
-  border: 1px solid;
+.sent > svg,
+.received > svg {
   border-radius: 50%;
-  width: 1.5rem;
-  text-align: center;
-  line-height: 1.4rem;
+  padding: 0.55rem;
+  width: 2.6rem;
+  height: 2.6rem;
 }
-.log li[aria-current] span {
+.sent {
+  flex-direction: row-reverse;
+}
+.sent > div,
+.received > div {
+  width: fit-content;
+  max-width: min(78%, 35rem);
+  border-radius: 1.25rem;
+  padding: 0.8rem 1.25rem;
+  box-shadow: 0 2px 4px #3253930a;
+}
+.sent > div,
+.sent > svg {
   background: var(--clinic-blue);
-  border-color: var(--clinic-blue);
   color: white;
 }
-.session h2 {
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+.sent > div {
+  border-bottom-right-radius: 0.2rem;
 }
-.session code {
+.received > svg {
+  background: #ffe0d9;
+  color: #9a352d;
+}
+.received > div {
+  background: white;
+  border-bottom-left-radius: 0.2rem;
+}
+.received h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  margin: 0.15rem 0;
+}
+.sent strong,
+.received strong {
+  font-size: 0.875rem;
+}
+.received strong {
+  color: #a0342c;
+}
+.received b {
   display: block;
-  font: 600 0.95rem / 1.4 var(--font-geist-mono);
-  overflow-wrap: anywhere;
-  margin-top: 0.35rem;
-}
-.log code {
-  color: var(--foreground);
-  margin-top: 0.7rem;
-}
-.meta {
+  font-size: 0.92rem;
   color: var(--clinic-blue);
-  font-weight: 600;
-  font-size: 0.94rem;
-  margin-bottom: 1rem;
+  padding-top: 0.35rem;
 }
-.meta svg {
-  color: #c4453e;
+.history {
+  margin: 0.6rem 0;
+  font-size: 0.88rem;
+  text-align: center;
 }
-.meta span {
+.history summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.inbox {
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+.feedback {
+  text-align: left;
+}
+.feedback button {
   margin-left: auto;
 }
-.reference {
-  padding: 0.8rem 1.1rem;
-  margin: 1rem 0 1.35rem;
-  background: #fff3f0;
-  border-left: 4px solid var(--clinic-coral);
-  font-size: 0.89rem;
+.actions,
+.session button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
 }
-.session h3 {
-  font-size: 1.15rem;
+.inbox h3 {
+  font-size: 1.05rem;
+}
+.inbox .small {
+  margin: auto;
 }
 .session button {
   min-height: 3rem;
@@ -140,7 +217,7 @@
   font-weight: 600;
 }
 .actions {
-  margin: 0.9rem 0;
+  margin: 0.65rem 0;
   flex-wrap: wrap;
 }
 .actions button:nth-child(2) {
@@ -209,7 +286,7 @@
 }
 .note {
   display: grid;
-  grid-template-columns: 8rem 1fr;
+  grid-template-columns: 14rem 1fr;
   border-top: 1px solid var(--clinic-line);
   margin: 0.5rem 0;
   padding: 0.7rem 0;
@@ -217,61 +294,69 @@
 .session [tabindex] {
   scroll-margin-top: 4rem;
 }
-@media (max-width: 810px) {
-  .desk {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .log {
-    border-radius: 1rem 1rem 0 0;
-  }
-  .log,
-  .inbox,
-  .results {
-    padding: 1rem;
-  }
-  .intro {
-    margin: 0 0 1rem;
+@media (max-width: 660px) {
+  .session {
+    font-size: 0.92rem;
   }
   .intro p:last-child {
     font-size: 0.94rem;
   }
-  .face {
-    position: absolute;
-    right: 1rem;
-    top: 3.65rem;
+  .timeline {
+    padding: 0.8rem 0;
+    gap: 0.15rem;
   }
-  .face svg {
-    width: 3rem;
-    height: 3rem;
+  .timeline > svg {
+    width: 3.15rem;
+    height: 3.15rem;
   }
-  .face > div {
-    display: none;
+  .timeline ol {
+    font-size: 0.78rem;
   }
-  .log {
-    position: relative;
+  .timeline li {
+    gap: 0.2rem;
+    line-height: 1.18;
   }
-
-  .log ol {
-    margin: 0 0 0.5rem;
-    padding-bottom: 0.5rem;
+  .timeline li span {
+    width: 1.55rem;
+    height: 1.55rem;
   }
-  .log h2 {
-    font-size: 1.45rem;
-    padding-right: 3rem;
-    margin: 0.25rem 0;
+  .timeline li:not(:last-child)::after {
+    top: 0.7rem;
   }
-  .session {
-    font-size: 0.96rem;
+  .thread,
+  .inbox,
+  .results {
+    padding: 0.8rem;
   }
-  .inbox h2 {
-    font-size: 1.65rem;
+  .sent,
+  .received {
+    margin-top: 0.7rem;
+    gap: 0.45rem;
   }
-  .meta,
-  .reference {
-    margin-bottom: 0.75rem;
+  .sent > div,
+  .received > div {
+    padding: 0.6rem 0.8rem;
+    max-width: calc(100% - 2.35rem);
   }
-  .session code {
-    font-size: 0.85rem;
+  .sent > svg,
+  .received > svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0.4rem;
+  }
+  .identity,
+  .sent strong,
+  .received strong {
+    font-size: 0.77rem;
+  }
+  .received b {
+    font-size: 0.83rem;
+  }
+  .received h2 {
+    font-size: 1rem;
+  }
+  .inbox h3 {
+    font-size: 0.95rem;
   }
   .actions button {
     flex: 1 1 0;
@@ -298,6 +383,7 @@
 }
 @media print {
   .intro,
+  .timeline,
   .next,
   .actions {
     display: none;

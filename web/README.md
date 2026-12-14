@@ -39,7 +39,7 @@ repository root for local synthetic experiments on port 8787.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Three shift decisions, coaching prompts and filing comparisons |
+| `/` | A three-message shift conversation, prior choices, coaching prompts and filing comparisons |
 | `/workspace/` | Selected-case trace, four filing replays and the shared validator with intact and missing-status trials |
 | `/referral-training/` | Seven synthetic intake cases and a [scoring rubric](../docs/training/REFERRAL_TRANSFER.md) |
 | `/referral-review/` | Side-by-side letter exercise and staff time worksheet |

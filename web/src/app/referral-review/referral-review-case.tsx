@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { CalendarDays, ClipboardList, FileText } from 'lucide-react';
-import { currentRef, mail, queueOutcome, receiptSupported, useStudy, type Decision } from './shift';
+import { currentRef, mail, queueOutcome, receiptSupported, requestName, useStudy, type Decision } from './shift';
 import { EducatorWorksheet } from './educator-worksheet';
 import { recordKey } from '@/lib/journeys';
 import { referralExamples } from '@/lib/referral-examples';
@@ -91,7 +91,7 @@ function ReportLetter() {
       <dl>
         <dt>Request cited in this document</dt>
         <dd>
-          <code>{inbox.reference}</code>
+          <strong>{requestName(inbox.reference)}</strong>
         </dd>
       </dl>
     </details>
@@ -196,15 +196,15 @@ export default function ReferralReview() {
             <p>Maya Chen · November 13 · Sam Rivera</p>
             <p>Please review Maya and return your written report to Willow for this request.</p>
             <dl>
-              <dt>Open request identifier</dt>
+              <dt>Open request</dt>
               <dd>
-                <code>{currentRef}</code>
+                <strong>{requestName(currentRef)}</strong>
               </dd>
             </dl>
           </section>
           <section className={styles.document} aria-label="Selected inbox document">
             <p className={styles.documentLabel}>
-              Cedar · {inbox.label} · {inbox.id}
+              Cedar · {inbox.label}
             </p>
             <h3>{inbox.document}</h3>
             <p>
@@ -255,7 +255,7 @@ export default function ReferralReview() {
                 </dd>
                 <dt>Evidence</dt>
                 <dd>
-                  {inbox.id} cites <code>{inbox.reference}</code>. {result.rationale}
+                  {inbox.label} concerns <strong>{requestName(inbox.reference)}</strong>. {result.rationale}
                 </dd>
                 <dt>Next owner</dt>
                 <dd>{supportedQueue.next}</dd>
@@ -280,7 +280,7 @@ export default function ReferralReview() {
                   {[otherReview, { document: inbox, decision }].map((item) => (
                     <p key={item.document.id}>
                       <strong>{item.document.label}</strong> ·{' '}
-                      <code>{item.document.reference}</code> · You chose “
+                      <strong>{requestName(item.document.reference)}</strong> · You chose “
                       {actionLabel[item.decision]}”.
                     </p>
                   ))}

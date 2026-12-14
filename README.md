@@ -15,7 +15,7 @@ server setup or patient data required.
 > No referral is sent. A filed letter does not establish that care occurred.
 > No measured effects on staff time, training outcomes or patient care are claimed.
 
-![Willow’s call list beside Cedar’s first message](docs/assets/shift-practice.jpg)
+![Willow’s original request and Cedar’s first reply on the shift timeline](docs/assets/shift-practice.jpg)
 
 | I want to… | Start here |
 | --- | --- |

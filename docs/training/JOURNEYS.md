@@ -5,16 +5,16 @@
 ## Run a shift
 
 Ask the learner to [take the Willow desk](https://safetymp.github.io/Asclepius/).
-Cedar sends three messages about Maya Chen. Each choice shows what work would
+A fictional chat retells Maya Chen’s three incoming documents in the voice of Cedar’s specialist team. The clock advances with each decision. Open **Earlier decisions this shift** to recall choices and corrections. Each choice shows what work would
 move to the next shift and who would own it. Correcting a choice keeps the next
 checkpoint comparable for everyone. The original answer stays in the coaching
 note. Print it if needed before reloading. Replay clears the attempt.
 
 | Message | What to ask | What the teaching rule supports |
 | --- | --- | --- |
-| 10:16 · C16 | What was completed? | The coordination handoff. Keep tracking the written report. |
-| 10:24 · C24 | Which request is on the letter? | An earlier referral for Maya. The current request stays on the list. |
-| 15:40 · C40 | What can a letter establish? | Receipt of the current report. Send it for review even though the appointment did not take place. |
+| 10:16 · November 13 referral | What was completed? | The coordination handoff. Keep tracking the written report. |
+| 10:24 · Earlier referral | Which request is on the letter? | An earlier referral for Maya. The current request stays on the list. |
+| 15:40 · November 13 referral | What can a letter establish? | Receipt of the current report. Send it for review even though the appointment did not take place. |
 
 The comparison replays all three checkpoints through the [same filing rule](../../web/src/app/referral-review/shift.tsx).
 Filing every message yields two unsupported receipts. Waiting for a completed visit misses the one

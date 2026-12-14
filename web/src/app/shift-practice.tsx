@@ -7,18 +7,33 @@ import {
   ArrowRight,
   Check,
   FileCheck2,
-  MailOpen,
+  Hospital,
+  Stethoscope,
+  NotebookPen,
   PhoneCall,
   Printer,
   RotateCcw,
 } from 'lucide-react';
 import { useHydrated } from '@/lib/use-hydrated';
-import { currentRef, mail, queueOutcome, useStudy, type Decision } from './referral-review/shift';
+import {
+  currentRef,
+  mail,
+  queueOutcome,
+  requestName,
+  useStudy,
+  type Decision,
+} from './referral-review/shift';
 import s from './shift-practice.module.css';
 
 // The trace lists comparison letters A/B. During a shift they arrive in time order.
 const arrivals = [mail[0], mail[2], mail[1]] as const;
 const actions = { track: 'Keep on call list', received: 'Log report received' };
+// Fictional messages retell the same three source documents in the sender’s voice.
+const messages = {
+  C16: 'We’ve finished arranging Maya’s referral. Her visit is scheduled.',
+  C24: 'Here is our specialist’s signed report for Maya. We’ve omitted the clinical details.',
+  C40: 'Our signed report confirms that Maya did not attend the appointment.',
+};
 const prompts = {
   C16: 'What did Cedar finish, and which document is still missing?',
   C24: 'Which request did the sender actually cite?',
@@ -87,7 +102,9 @@ function Summary({ choices, restart }: { choices: Decision[]; restart: () => voi
       {rows.map((row) => (
         <div className={s.note} key={row.document.id}>
           <strong>
-            {row.document.time} · {row.document.id}
+            {row.document.time}
+            <br />
+            {requestName(row.document.reference)}
           </strong>
           <div>
             <strong>
@@ -167,49 +184,82 @@ export function ShiftPractice() {
         <p className={s.label}>Referral training · Fictional shift</p>
         <h1>When can you stop calling Cedar?</h1>
         <p>
-          You coordinate referrals at Willow Clinic. Close too early and Maya’s unanswered request
-          drops off the list. Wait too long and staff chase the same report twice.
+          Willow Clinic needs a report from Cedar’s specialists. Stop calling too soon and Maya’s
+          request may be lost. Wait too long and staff chase a reply twice.
         </p>
       </header>
+
+      <div className={s.timeline}>
+        <Clock time={item?.time ?? arrivals[2].time} />
+        <ol aria-label="Inbox timeline">
+          {[...arrivals.map((entry) => entry.time), 'Coaching note'].map((step, i) => (
+            <li
+              key={step}
+              aria-current={i === index ? 'step' : undefined}
+              data-complete={i < index}
+            >
+              <span>
+                {i < index ? (
+                  <Check size={16} aria-label="Reviewed" />
+                ) : i === arrivals.length ? (
+                  <NotebookPen size={16} aria-hidden />
+                ) : (
+                  i + 1
+                )}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </div>
       {item ? (
         <section className={s.desk} aria-label="Shift exercise">
-          <div className={s.log}>
-            <div className={s.face}>
-              <Clock time={item.time} />
-              <div>
-                <p className={s.label}>Willow · Intake</p>
-                <strong>{item.time}</strong>
-              </div>
-            </div>
-            <ol aria-label="Inbox timeline">
-              {arrivals.map((entry, i) => (
-                <li key={entry.id} aria-current={i === index ? 'step' : undefined}>
-                  {i < index ? <Check size={16} aria-label="Reviewed" /> : <span>{i + 1}</span>}
-                  {entry.time}
-                </li>
-              ))}
-            </ol>
-            <p className={s.label}>On the call list</p>
-            <h2>Maya Chen</h2>
-            <p>Awaiting Cedar’s written report for the November 13 referral.</p>
-            <code>{currentRef}</code>
-          </div>
-          <div className={s.inbox}>
-            <div className={s.meta}>
-              <MailOpen size={19} aria-hidden /> {item.sender}{' '}
+          <div className={s.thread}>
+            <div className={s.identity}>
+              <span>Maya Chen · Referral desk</span>
               <span>
-                {index + 1} of {arrivals.length}
+                Message {index + 1} of {arrivals.length}
               </span>
             </div>
-            <h2 id="arrival" tabIndex={-1}>
-              {item.document}
-            </h2>
-            <p>{item.note}</p>
-            <div className={s.reference}>
-              Cedar cites <code>{item.reference}</code>
+            <div className={s.sent}>
+              <Hospital size={23} aria-hidden />
+              <div>
+                <strong>
+                  Willow Clinic · <span>{requestName(currentRef)}</span>
+                </strong>
+                <p>Please send us your written report so we can follow up with Maya.</p>
+              </div>
             </div>
+            {index > 0 && (
+              <details className={s.history}>
+                <summary>Earlier decisions this shift</summary>
+                {score(choices.slice(0, index)).map((row) => (
+                  <p key={row.document.id}>
+                    <b>
+                      {row.document.time} · {row.document.document}
+                    </b>{' '}
+                    — {actions[row.decision]} ·{' '}
+                    {row.supported ? 'Supported' : 'Corrected before continuing'}
+                  </p>
+                ))}
+              </details>
+            )}
+            <div className={s.received}>
+              <Stethoscope size={23} aria-hidden />
+              <div>
+                <strong>Cedar · {item.time}</strong>
+                <h2 id="arrival" tabIndex={-1}>
+                  {item.document}
+                </h2>
+                <p>{messages[item.id]}</p>
+                <b>{requestName(item.reference)}</b>
+              </div>
+            </div>
+          </div>
+          <div className={s.inbox}>
             {result ? (
               <section className={s.feedback} aria-labelledby="feedback">
+                <p className={s.label}>Your coach</p>
                 <h3 id="feedback" tabIndex={-1}>
                   {result.supported ? 'Supported' : 'Correction needed'} · {result.queue}
                 </h3>
@@ -232,7 +282,7 @@ export function ShiftPractice() {
               </section>
             ) : (
               <>
-                <h3>What should the next shift see?</h3>
+                <h3>You’re on the referral desk. What should the next shift see?</h3>
                 <div className={s.actions}>
                   {(['track', 'received'] as const).map((decision) => (
                     <button
@@ -250,8 +300,7 @@ export function ShiftPractice() {
                   ))}
                 </div>
                 <p className={s.small}>
-                  After three decisions, your team lead can see what to rehearse. Nothing is sent or
-                  filed.
+                  Three decisions reveal what to coach. Nothing is sent or filed.
                 </p>
               </>
             )}

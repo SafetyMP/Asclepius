@@ -24,6 +24,12 @@ for (const width of [320, 390, 1280]) {
       'When can you stop calling Cedar?',
     );
     await expect(page.locator('#arrival')).toHaveText('Coordination handoff');
+    const checkNarrative = async () => {
+      await expect(page.locator('main')).not.toContainText(/ServiceRequest\/|C16|C24|C40/);
+    };
+    await expect(page.getByText(/a report from Cedar’s specialists/)).toBeVisible();
+    await expect(page.getByText('Maya’s November 13 referral', { exact: true })).toHaveCount(2);
+    await checkNarrative();
     if (width >= 390) await expect(button(track)).toBeInViewport({ ratio: 1 });
     await noOverflow();
     await access();
@@ -32,17 +38,28 @@ for (const width of [320, 390, 1280]) {
     await expect(page.getByRole('region', { name: /Correction needed/ })).toContainText('reopen');
     await button('Correct list and continue').press('Enter');
     await expect(page.locator('#arrival')).toBeFocused();
-    await expect(page.getByText('ServiceRequest/earlier-request')).toBeVisible();
+    await expect(page.locator('[aria-current="step"]')).toContainText('10:24');
+    await page.getByText('Earlier decisions this shift').click();
+    await expect(page.getByText(/Corrected before continuing/)).toBeVisible();
+    await page.getByText('Earlier decisions this shift').click();
+    await expect(page.getByText('Maya’s earlier referral', { exact: true })).toBeVisible();
+    await expect(page.getByText('Maya’s November 13 referral', { exact: true })).toBeVisible();
+    await checkNarrative();
     await button(track).press('Enter');
     await expect(page.locator('#feedback')).toContainText('Supported');
     await button('Next message').press('Enter');
     await expect(page.getByText(/did not attend the appointment/)).toBeVisible();
+    await expect(page.getByText('Maya’s November 13 referral', { exact: true })).toHaveCount(2);
+    await checkNarrative();
     await button(track).press('Enter');
     await expect(page.getByRole('region', { name: /Correction needed/ })).toContainText(
       'already on file',
     );
     await noOverflow();
     await button('See coaching note').press('Enter');
+    await expect(page.getByText(/10:24.*Maya’s earlier referral/)).toBeVisible();
+    await checkNarrative();
+    await expect(page.locator('[aria-current="step"]')).toContainText('Coaching note');
     const counts = (name: string) => page.getByRole('row', { name }).getByRole('cell');
     await expect(counts('Your shift')).toHaveText(['1 of 2', '1 of 1']);
     await expect(counts('File every message')).toHaveText(['2 of 2', '0 of 1']);

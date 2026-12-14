@@ -146,3 +146,10 @@ export function useStudy() {
   if (!value) throw new Error('The referral study requires a shared case.');
   return value;
 }
+
+/** Present the two authored requests in ordinary language. The rule still compares full references. */
+export function requestName(reference: string) {
+  if (reference === currentRef) return 'Maya’s November 13 referral';
+  if (reference === priorRef) return 'Maya’s earlier referral';
+  return 'Unknown referral';
+}
