@@ -23,7 +23,7 @@ import {
   type Decision,
 } from './referral-review/shift';
 import { TechnicalReplay } from './technical-replay';
-import { Mentor } from './mentor';
+import { Mentor, walkthroughMinutes } from './mentor';
 import s from './shift-practice.module.css';
 
 // The trace lists comparison letters A/B. During a shift they arrive in time order.
@@ -208,9 +208,9 @@ export function ShiftPractice() {
         <p className={s.label}>Connected care · Fictional training shift</p>
         <h1>When can you stop calling Cedar?</h1>
         <p>
-          Willow Clinic needs a report from Cedar’s specialists. A “complete” status can hide a
-          missing reply. Link Maya’s referral, visit and report so staff know who follows up without
-          chasing a letter twice.
+          You lead Willow Clinic’s referral desk. Mentors spend{' '}
+          <strong>{walkthroughMinutes} minutes per new hire</strong>. Can practice cut that time
+          without losing track of missing reports or making repeat calls to Cedar’s specialists?
         </p>
       </header>
 
@@ -308,7 +308,7 @@ export function ShiftPractice() {
               </section>
             ) : (
               <>
-                <h3>You’re on the referral desk. What should the next shift see?</h3>
+                <h3>Take the desk. What should the next shift see?</h3>
                 <div className={s.actions}>
                   {(['track', 'received'] as const).map((decision) => (
                     <button
@@ -326,7 +326,8 @@ export function ShiftPractice() {
                   ))}
                 </div>
                 <p className={s.small}>
-                  Check three messages, then try a new referral without hints. Nothing is sent.
+                  Try three messages and a new referral, then choose how to train your team. Nothing
+                  is sent.
                 </p>
               </>
             )}

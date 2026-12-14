@@ -35,7 +35,9 @@ for (const width of [320, 390, 1280]) {
     const checkNarrative = async () => {
       await expect(page.locator('main')).not.toContainText(/ServiceRequest\/|C16|C24|C40/);
     };
-    await expect(page.getByText(/a report from Cedar’s specialists/)).toBeVisible();
+    const opening = page.getByText(/You lead Willow Clinic’s referral desk/);
+    await expect(opening).toContainText('20 minutes per new hire');
+    await expect(opening).toContainText('repeat calls to Cedar’s specialists');
     await expect(page.getByText('Maya’s November 13 referral', { exact: true })).toHaveCount(2);
     await checkNarrative();
     if (width >= 390) await expect(button(track)).toBeInViewport({ ratio: 1 });
@@ -113,6 +115,14 @@ for (const width of [320, 390, 1280]) {
     await chooseLetters(true);
     await expect(page.getByText(/First attempt · 2.*1\/2 filing/)).toBeVisible();
     await expect(page.getByText(/Keep mentor checks/)).toBeVisible();
+    await expect(page.getByText(/Closing the request early/)).toBeVisible();
+    const story = page.getByRole('link', { name: /SafetyMP · Why a shorter call list/ });
+    await expect(story).toHaveAttribute(
+      'href',
+      'https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/asclepius.md',
+    );
+    await expect(story).toHaveAttribute('target', '_blank');
+    await expect(story).toHaveAttribute('rel', 'noopener noreferrer');
     await button('Keep the walkthrough').click();
     await expect(page.getByText(/same total time/)).toBeVisible();
     await button('Try a one-page guide').click();
@@ -124,7 +134,10 @@ for (const width of [320, 390, 1280]) {
     await chooseLetters(false);
     await expect(page.getByText(/Retry · 2.*2\/2 filing/)).toBeVisible();
     await expect(page.getByText(/Keep mentor checks/)).toBeVisible();
+    await expect(button('Try a one-page guide')).toHaveAttribute('aria-pressed', 'true');
     await button('Pilot interactive training').click();
+    await expect(budget).toContainText('one-page guide takes 2 staff hours less');
+    await expect(page.getByText(/Willow’s training lead/)).toContainText('repeat calls separately');
     await expect(page.getByText(/Break-even at 24 learners/)).toBeVisible();
     const mentor = page.getByRole('slider', { name: 'Mentor minutes' });
     for (let i = 0; i < 5; i++) await mentor.press('ArrowRight');
@@ -132,6 +145,7 @@ for (const width of [320, 390, 1280]) {
     await expect(budget).toContainText('Today20 hProposed22 h');
     await expect(budget).toContainText('Session time · 16 h');
     await expect(budget).toContainText('Setup · 6 h');
+    await expect(budget).toContainText('one-page guide takes 4 staff hours less');
     expect(
       await mentor.evaluate((input) => {
         const amount = input.parentElement?.querySelector('b');

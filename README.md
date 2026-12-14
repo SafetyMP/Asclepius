@@ -2,9 +2,12 @@
 
 [**Work a fictional shift**](https://safetymp.github.io/Asclepius/) · [Trainer’s guide](docs/training/JOURNEYS.md) · [Documentation](docs/README.md)
 
-Asclepius teaches teams to connect a referral, a visit and a written report
-so they know who owns the next call. A completed scheduling task can hide an
-unanswered request. A missed appointment can still generate a report.
+Willow Clinic gives every new coordinator 20 minutes with a mentor. Could
+a one-page guide or an interactive shift free up coaching time? A shorter
+call list looks good until someone discovers an unanswered referral dropped
+from it. [SafetyMP’s case for checking which calls the next shift can skip](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/asclepius.md)
+explains why the training lead should count early closures and repeat calls
+separately.
 
 Work three messages as Willow Clinic’s coordinator. See when to keep chasing
 a reply from Cedar’s specialists and when to pass the letter to Maya’s clinician.

@@ -18,21 +18,41 @@ const options = {
     learner: 25,
     mentor: 15,
     setup: 2,
-    next: 'Practice with a written checklist. Have a second reviewer score the same unseen letters for both groups.',
+    next: 'Give new hires a checklist instead of part of the walkthrough. Keep it if they use less mentor time and neither type of error rises.',
   },
   pilot: {
     title: 'Pilot interactive training',
     learner: 25,
     mentor: 10,
     setup: 6,
-    next: 'Run a small supervised trial alongside the walkthrough. Compare early filings, missed letters and combined staff time on new cases a week later.',
+    next: 'Give the guide and interactive groups equal practice time. A week later, have a reviewer score fresh letters without knowing who used which method.',
   },
 };
+export const walkthroughMinutes = options.mentor.mentor;
 type Plan = keyof typeof options;
 type Time = { learner: number; mentor: number; setup: number };
 const hour = (minutes: number) =>
   (Math.abs(minutes) / 60).toLocaleString('en-US', { maximumFractionDigits: 2 });
-function PlanReview({ firstPass }: { firstPass: boolean }) {
+const staffHours = (minutes: number) =>
+  hour(minutes) + (Math.abs(minutes) === 60 ? ' staff hour ' : ' staff hours ');
+type Result = { match: boolean; action: boolean; received: boolean };
+
+function coaching(rows: Result[]) {
+  const concerns = [];
+  if (rows.some((r) => !r.received && !r.action))
+    concerns.push('Closing the request early could hide Nora’s missing reply.');
+  if (rows.some((r) => r.received && !r.action))
+    concerns.push('The next shift could call Harbor again for a letter already on file.');
+  if (rows.some((r) => !r.match))
+    concerns.push('Matching the wrong date could send the letter to the wrong request.');
+  return concerns.length
+    ? 'Review the first attempt. ' +
+        concerns.join(' ') +
+        ' Keep mentor checks in place during any trial, even after a successful retry.'
+    : 'Both letters were handled correctly on the first try. One case is too little evidence to cut supervision.';
+}
+
+function PlanReview({ first }: { first: Result[] }) {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [cohort, setCohort] = useState(24);
   const [times, setTimes] = useState<Record<Plan, Time>>(options);
@@ -44,15 +64,13 @@ function PlanReview({ firstPass }: { firstPass: boolean }) {
   const setup = inputs.setup * 60;
   const minutes = today - learning - setup;
   const scale = Math.max(today, learning + setup);
+  const guide = (times.guide.learner + times.guide.mentor) * cohort + times.guide.setup * 60;
+  const vsGuide = learning + setup - guide;
   return (
     <section className={s.plan} aria-label="Supervisor decision">
       <p className={s.eyebrow}>Supervisor · Next intake</p>
       <h3>How should the next team learn?</h3>
-      <p>
-        {firstPass
-          ? 'Both letters were handled correctly on the first try. Check again with a new case before changing supervision.'
-          : 'The first attempt needs review. Keep mentor checks in place during any trial, even if a retry goes well.'}
-      </p>
+      <p>{coaching(first)}</p>
       <div className={s.options} role="group" aria-label="Training approach">
         {(Object.keys(options) as Plan[]).map((id) => (
           <button type="button" key={id} aria-pressed={id === plan} onClick={() => setPlan(id)}>
@@ -65,7 +83,7 @@ function PlanReview({ firstPass }: { firstPass: boolean }) {
           <p>{options[plan].next}</p>
           <p className={s.baseline}>
             Illustrative comparison with today’s walkthrough. Each learner spends 30 minutes and
-            their mentor spends 20. Adjust the proposed plan below.
+            their mentor spends {walkthroughMinutes}. Adjust the proposed plan below.
           </p>
           <div className={s.controls}>
             <label>
@@ -109,10 +127,7 @@ function PlanReview({ firstPass }: { firstPass: boolean }) {
             <strong>
               {minutes === 0
                 ? 'Break-even in year one'
-                : hour(minutes) +
-                  ' staff hours ' +
-                  (minutes > 0 ? 'freed' : 'added') +
-                  ' in year one'}
+                : staffHours(minutes) + (minutes > 0 ? 'freed' : 'added') + ' in year one'}
             </strong>
 
             <div className={s.budget}>
@@ -145,15 +160,33 @@ function PlanReview({ firstPass }: { firstPass: boolean }) {
                   ? 'The plans take the same total time.'
                   : 'More learners cannot recover this extra time.'}
             </p>
-            <p>
-              {minutes < 0
-                ? 'Before committing extra time, test whether fewer errors justify it.'
-                : 'Check both error types and actual mentor time before expanding.'}{' '}
-              No learning benefit has been measured.
-            </p>
+            {plan === 'pilot' && (
+              <p>
+                {vsGuide === 0
+                  ? 'The one-page guide takes the same staff time.'
+                  : 'The one-page guide takes ' +
+                    staffHours(vsGuide) +
+                    (vsGuide > 0 ? 'less' : 'more') +
+                    ' than this pilot.'}{' '}
+                If the guide matches both error rates in less time, keep the guide.
+              </p>
+            )}
           </div>
+          <p className={s.measure}>
+            <strong>What to measure.</strong> Willow’s training lead should compare each method with
+            today’s walkthrough. Count early closures and unnecessary repeat calls separately on the
+            same unseen cases. Record mentor minutes too. No learning benefit has been measured.
+          </p>
         </>
       )}
+      <a
+        className={s.caseLink}
+        href="https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/asclepius.md"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        SafetyMP · Why a shorter call list can hide a missed referral (opens in a new tab)
+      </a>
     </section>
   );
 }
@@ -196,8 +229,8 @@ export function Mentor() {
       <div className={s.invite}>
         <h3>Can you do it without a coach?</h3>
         <p>
-          Try a different referral before deciding how to train the next team. You’ll see feedback
-          only after both letters.
+          A shorter call list could mean a reply went missing. Try two letters without hints before
+          deciding whether a guide or this exercise could replace some mentor time.
         </p>
         <button
           type="button"
@@ -347,8 +380,12 @@ export function Mentor() {
               Retry these letters
             </button>
           </section>
-          <PlanReview firstPass={initial.action === 2 && initial.match === 2} />
         </>
+      )}
+      {initial && (
+        <div hidden={!submitted}>
+          <PlanReview first={initial.rows} />
+        </div>
       )}
     </section>
   );

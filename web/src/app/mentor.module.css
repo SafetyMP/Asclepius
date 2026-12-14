@@ -102,6 +102,17 @@
   border-top: 2px solid var(--clinic-line);
   padding-top: 1.2rem;
 }
+.measure,
+.caseLink {
+  margin-top: 0.9rem;
+  font-size: 0.94rem;
+}
+.caseLink {
+  display: inline-block;
+  color: var(--clinic-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
 .options {
   display: flex;
   flex-wrap: wrap;
