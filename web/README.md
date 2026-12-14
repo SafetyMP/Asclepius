@@ -45,7 +45,7 @@ repository root for local synthetic experiments on port 8787.
 | `/referral-review/` | Side-by-side letter exercise and staff time worksheet |
 | `/referral-training/compare/` | Matched group comparisons and aggregate export |
 
-Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
+The shift has no outbound navigation. Its coaching note offers printing and replay. The [separate tools](../docs/README.md#separate-training-tools) each have a **Back to the shift** link. Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
 
 ## Verification
 

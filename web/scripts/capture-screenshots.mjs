@@ -13,7 +13,7 @@ try {
   await expect(page.getByRole('heading', { name: 'When can you stop calling Cedar?' })).toBeVisible();
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: path.join(dir, 'shift-practice.jpg'), type: 'jpeg', quality: 87 });
-  await page.getByRole('link', { name: 'Compare letters' }).click();
+  await page.goto(base + '/referral-review/');
   await expect(page.getByRole('heading', { name: 'Maya is waiting to hear from Willow' })).toBeVisible();
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: path.join(dir, 'referral-study.jpg'), type: 'jpeg', quality: 87 });

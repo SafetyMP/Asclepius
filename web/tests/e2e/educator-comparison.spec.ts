@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 test('educator matches attempts and distinguishes missing opportunities @smoke', async ({ page }) => {
-  await page.goto(base + '/');
+  await page.goto(base + '/referral-review/');
   await page.getByRole('link', { name: 'Compare two training groups' }).click();
   const region = page.getByRole('region', { name: 'Shared packet results' });
   const row = (name: string) => region.getByRole('row').filter({ hasText: name }).getByRole('cell');

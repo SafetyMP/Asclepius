@@ -7,7 +7,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 test('fresh referral packets score the route and document separately, then export only choices @smoke', async ({
   page,
 }) => {
-  await page.goto(`${base}/`);
+  await page.goto(base + '/referral-review/');
   await page.getByRole('link', { name: 'Try a fresh referral packet set' }).click();
   await expect(
     page.getByRole('heading', {

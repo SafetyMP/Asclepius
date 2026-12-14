@@ -21,9 +21,9 @@ Filing every message yields two unsupported receipts. Waiting for a completed vi
 matching report. These are separate opportunities for error on one fictional request. They do
 not represent actual phone calls, lost cases, minutes saved or clinical outcomes.
 
-## Choose the next lesson
+## Choose a separate exercise
 
-If the learner filed early, [compare both letters](https://safetymp.github.io/Asclepius/referral-review/)
+Keep a printed coaching note before leaving the shift. These optional exercises have separate controls and scores. If the learner filed early, [compare both letters](https://safetymp.github.io/Asclepius/referral-review/)
 and ask them to point to the request that each cites. If the learner missed the report,
 ask what was received and what is still unknown about the visit. Then use the
 [seven independent practice cases](REFERRAL_TRANSFER.md) for a new attempt.
