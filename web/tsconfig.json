@@ -26,6 +26,7 @@
       "@/*": [
         "./src/*"
       ],
+      "@/errors": ["../src/errors/index.ts"],
       "@/domain/*": [
         "../src/domain/*"
       ],

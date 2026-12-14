@@ -290,3 +290,21 @@
     font-size: 0.79rem;
   }
 }
+
+.exploreHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.exploreHead h2 {
+  margin: 0;
+}
+.technical .exploreHead button {
+  color: var(--clinic-blue);
+  background: var(--clinic-sky);
+  min-height: 2.6rem;
+  font-size: 0.94rem;
+}

@@ -1,0 +1,79 @@
+.explorer {
+  display: grid;
+  gap: 0.8rem;
+  font-size: 0.96rem;
+  overflow-wrap: anywhere;
+}
+.explorer > * {
+  min-width: 0;
+}
+.explorer label,
+.explorer dt {
+  font-weight: 650;
+}
+.explorer select {
+  display: block;
+  width: 100%;
+  min-height: 2.9rem;
+  font-weight: 500;
+  background: white;
+  color: var(--foreground);
+  border: 1px solid #5270aa;
+  border-radius: 0.5rem;
+  margin-top: 0.32rem;
+  padding: 0.45rem;
+  text-overflow: ellipsis;
+}
+.probe {
+  padding: 1rem;
+  background: var(--clinic-sky);
+  border-left: 4px solid var(--clinic-blue);
+  border-radius: 0.5rem;
+}
+.probe strong {
+  display: block;
+  color: var(--clinic-blue);
+  margin: 0.85rem 0 0.28rem;
+}
+.explorer h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  font-size: 1.08rem;
+  margin: 0.25rem 0 0;
+}
+.explorer h3 span {
+  color: var(--clinic-slate);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+.explorer dl > div {
+  display: grid;
+  grid-template-columns: 4.1rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--clinic-line);
+}
+.explorer dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+.explorer a {
+  color: var(--clinic-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  min-height: 1.85rem;
+}
+@media (max-width: 500px) {
+  .explorer {
+    font-size: 0.9rem;
+  }
+  .probe {
+    padding: 0.7rem;
+  }
+  .explorer dl > div {
+    grid-template-columns: 1fr;
+  }
+}
