@@ -14,6 +14,10 @@ or sends a referral. Its staff time estimates are illustrative.
 > The drug interaction examples are incomplete. Asclepius is neither a certified
 > medical device nor HIPAA- or HITRUST-compliant.
 
+[Setup](#run-the-core) · [Patient API walkthrough](#try-the-patient-api) ·
+[Architecture](#architecture) · [Browser app](#run-and-verify-the-web-app) ·
+[Group scoring](#use-the-scoring-library-and-cli) · [Checks](#additional-checks)
+
 ## Run the core
 
 Use Node.js 22 and npm 10.9.2. Building the SQLite binding may require a C++ toolchain.
@@ -34,6 +38,60 @@ show examples of accepted and rejected scopes using synthetic data.
 [Parse two fixtures without a server](docs/development/teaching-api.md#parse-the-referral-fixtures)
 to see how a completed handoff can reference an active request.
 
+## Try the patient API
+
+Open **Technical · Test the filing rule → Try patient API** in the demo. This
+[exercise](web/src/app/patient-api.tsx) runs the Hono handlers against an isolated
+memory store in your tab. Preset identities replace JWT verification. The actual
+policy checks scopes and patient IDs. Role labels alone give no access.
+
+1. **Create patient** as coordinator. Reed returns 201 and `ETag W/"1"`. Repeat
+   for a 409 conflict, then **Update patient** to Reyes for version 2.
+2. **View history → Read version 1** returns Reed. **Read current** returns Reyes.
+   **Inspect response** shows the JSON. ETags identify versions. The handlers
+   do not enforce conditional writes.
+3. Select **No name or identifier**. **Validate draft** returns 200 with a
+   diagnostic. **Update patient** returns 422 and leaves version 2 intact.
+4. Switch to **Patient · own record** to read but fail deletion (403). With
+   **Patient · another ID**, a direct read returns 403 and search returns zero
+   matches. **No identity** returns 401.
+5. As coordinator, **Soft delete** returns 204. The current read now returns
+   404. Instance history still has both versions. A valid create continues at
+   version 3. **Reset sandbox** or **Return to shift** discards the store.
+
+[Browser tests](web/tests/e2e/patient-api.spec.ts) check these transitions.
+Use the local server for signed development tokens, audit and SQLite.
+
+<details>
+<summary>Repeat with curl and a development JWT</summary>
+
+Run this in a second terminal with a fresh local development server. The
+development issuer accepts requested scopes. Keep the server isolated.
+
+```sh
+base=http://127.0.0.1:8787
+token=$(curl -fsS "$base/auth/token" -H 'Content-Type: application/json' \
+  -d '{"sub":"exercise","scopes":"user/Patient.read user/Patient.write"}' | \
+  node -p "JSON.parse(require('node:fs').readFileSync(0, 'utf8')).access_token")
+auth="Authorization: Bearer $token"
+json='Content-Type: application/fhir+json'
+curl -i -H "$auth" -H "$json" "$base/Patient" \
+  -d '{"resourceType":"Patient","id":"practice-7","name":[{"family":"Reed"}]}'
+curl -i -H "$auth" -H "$json" -X PUT "$base/Patient/practice-7" \
+  -d '{"resourceType":"Patient","name":[{"family":"Reyes"}]}'
+curl -i -H "$auth" "$base/Patient/practice-7/_history"
+curl -i -H "$auth" -X DELETE "$base/Patient/practice-7"
+curl -i -H "$auth" "$base/Patient/practice-7/_history/1"
+```
+
+The final read returns Reed. PUT on a missing ID creates a resource. The
+[history Bundle](src/domain/fhir/bundle.ts) derives request methods from
+version numbers and omits delete events. A re-created record looks like a PUT.
+For current matches try `GET /Patient?_count=5` or form data at
+`POST /Patient/_search`. Both apply Patient scope before counting and paging.
+
+</details>
+
 ## Architecture
 
 [Library exports](src/index.ts) include schema parsers, referral scoring, configuration,
@@ -50,6 +108,9 @@ exercise every selection and check the source destinations.
 
 ### Core and local API
 
+<details>
+<summary>Resource schemas, route families, storage, policy, audit and tests</summary>
+
 | Function | Implementation | Verification |
 | --- | --- | --- |
 | Parse FHIR records | [Eleven Zod schemas](src/domain/fhir/union.ts), [primitives and data types](src/domain/fhir/index.ts), [Bundles](src/domain/fhir/bundle.ts) and [OperationOutcome](src/domain/fhir/operation-outcome.ts) | [Domain tests](src/domain/fhir/domain.test.ts) · [Referral fixtures](src/domain/fhir/resources/referral.test.ts) |
@@ -61,10 +122,14 @@ exercise every selection and check the source destinations.
 | Record activity | [Pino logging](src/logger/index.ts) is separate from [HTTP audit](src/adapter/http/middleware/audit.ts). [Chain verification](src/port/audit.ts) checks position, predecessor and digest. Detecting a removed suffix needs an external checkpoint. | [Audit middleware](tests/integration/http-audit.test.ts) · [Sequence regression](tests/integration/audit-sequence.test.ts) |
 | Inspect rule examples | [CDS Hooks](src/adapter/http/routes/cds.ts) evaluates [three registered rules](src/service/cds/rules/index.ts). A [separate endpoint](src/adapter/http/routes/ddi.ts) checks active codes against [six illustrative pairs](src/service/ddi/knowledge-base.ts). An empty result cannot establish safety. | [CDS tests](tests/integration/http-cds.test.ts) · [Interaction tests](tests/integration/http-ddi.test.ts) |
 
-[Configuration](src/config/index.ts) reads environment variables. Use
-`STORAGE=sqlite` and `SQLITE_PATH` for persistent local exercises. Production
-mode requires `JWT_SECRET` and disables the development issuer. Keep the service
-local and use synthetic data only.
+</details>
+
+[Configuration](src/config/index.ts) reads process environment variables.
+Use `STORAGE=sqlite SQLITE_PATH=practice.db npm run dev` to persist records
+and audit entries across restarts. Set `PORT` and `LOG_LEVEL` as needed.
+`JWT_ISSUER` defaults to `asclepius`, `JWT_ACCESS_TTL_SECONDS` to 900.
+`NODE_ENV=production` requires `JWT_SECRET` and disables the development issuer.
+The development signing key is public. Keep the service local and synthetic.
 
 ### Training and browser tools
 
@@ -74,6 +139,8 @@ check all five destinations and confirm that the original shift stays intact.
 The exercises are usable today. Time estimates and group attempts are illustrative.
 Whether practice changes performance on fresh cases still needs a supervised study.
 
+<details>
+<summary>Exercise routes, source files, scoring and deployment tests</summary>
 
 | Function | Implementation | Verification |
 | --- | --- | --- |
@@ -82,6 +149,8 @@ Whether practice changes performance on fresh cases still needs a supervised stu
 | Score seven packets | [Browser exercise](web/src/app/referral-training/transfer-exercise.tsx) and [local CLI](scripts/referral-transfer.ts) share the [rubric](src/domain/referral-training/transfer.ts) for disposition, ownership and evidence. | [Browser](web/tests/e2e/referral-training.spec.ts) · [CLI](src/domain/referral-training/cli.test.ts) |
 | Compare groups | [Educator view](web/src/app/referral-training/compare/comparison.tsx) scores only packets answered by everyone. A missing opportunity leaves an error rate unknown. | [Scorer](src/domain/referral-training/comparison.test.ts) · [Coaching choices](web/tests/e2e/educator-comparison.spec.ts) |
 | Publish the static site | [Next.js export](web/next.config.ts) and [Pages workflow](.github/workflows/pages.yml). The [older API client](web/src/lib/api.ts) is disconnected from these routes. | [Discovery and metadata](web/tests/e2e/discovery.spec.ts) · [Keyboard and accessibility](web/tests/e2e/smoke.spec.ts) |
+
+</details>
 
 ## Run and verify the web app
 
@@ -109,9 +178,11 @@ npm run referral -- --help
 npm run --silent referral -- --example missing
 ```
 
-The same comparison is available from the built package. Try `same`, `missing`
-or `unequal`. In the missing example, only six packets are shared. Neither
-group has an opportunity to miss a report on those six.
+Compare **Explore codebase → Matched training groups** with the built package.
+Try `same`, `missing` or `unequal`. In the missing example, only six packets
+are shared. Neither group has an opportunity to miss a report on those six,
+so the miss rate is unknown. **Compare training groups** under **More training
+tools** lets educators choose which error to rehearse.
 
 ```js
 import { comparisonExample, compareReferralGroups, scoreReferralFile } from 'asclepius'
@@ -125,7 +196,18 @@ console.log(scoreReferralFile(guide[0]).totals.unsupportedReceipts) // 1
 For your own synthetic attempts, use the exported `ReferralSelection` type
 and `dispositions`, `owners` and `evidenceTypes` choice maps. The
 [input contract](docs/training/REFERRAL_TRANSFER.md) documents `--score`
-and `--compare … --against …`, including version and file size checks.
+and `--compare … --against …`. With independently prepared local examples, run
+
+```sh
+npm run --silent referral                            # list packets and choice codes
+npm run --silent referral -- --score ../guide.json
+npm run --silent referral -- --compare ../guide.json --against ../walkthrough.json
+```
+
+Each group takes 1–50 distinct files up to 16,000 bytes each. Include the
+exercise version and a `responses` array of `id`, `disposition`, `owner` and
+`evidence` codes. Only packets answered in every file contribute to group
+error counts. A completely omitted file cannot be detected.
 
 ## Additional checks
 

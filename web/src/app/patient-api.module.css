@@ -1,0 +1,120 @@
+.sandbox {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.fields,
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+.fields label {
+  font-size: 0.91rem;
+  font-weight: 650;
+}
+.fields select {
+  display: block;
+  width: 100%;
+  padding: 0.45rem;
+  margin-top: 0.25rem;
+  background: white;
+  color: var(--foreground);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  min-height: 2.7rem;
+  border: 1px solid #5270aa;
+}
+.scope,
+.boundary,
+.links {
+  font-size: 0.89rem;
+  color: var(--clinic-slate);
+  margin-top: 0.75rem;
+}
+.scope code,
+.response code {
+  font-size: 0.87rem;
+  font-family: var(--font-geist-mono);
+}
+.actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sandbox .actions button,
+.sandbox .snapshot button {
+  background: white;
+  color: var(--clinic-blue);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  padding: 0.5rem;
+  min-height: 2.7rem;
+  border-radius: 0.6rem;
+}
+.sandbox .actions button:nth-child(-n + 2) {
+  background: var(--clinic-blue);
+  color: white;
+}
+.sandbox .actions button:nth-child(7) {
+  color: #923a31;
+  border-color: #923a31;
+}
+.response {
+  background: var(--clinic-sky);
+  border-left: 4px solid var(--clinic-blue);
+  border-radius: 0.65rem;
+  padding: 0.95rem;
+  margin-top: 1rem;
+}
+.response[data-rejected='true'] {
+  background: #fff2ee;
+  border-color: #c65341;
+}
+.status,
+.snapshot,
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
+}
+.status strong {
+  font-size: 1.15rem;
+}
+.snapshot {
+  border-top: 1px solid var(--clinic-line);
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+.response summary,
+.links a {
+  color: var(--clinic-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.14rem;
+  cursor: pointer;
+}
+.response summary {
+  margin-top: 0.55rem;
+}
+.response pre {
+  margin-top: 0.6rem;
+  white-space: pre-wrap;
+  font-size: 0.83rem;
+}
+.links a {
+  padding: 0.25rem 0;
+}
+@media (max-width: 680px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sandbox {
+    font-size: 0.9rem;
+  }
+  .sandbox .actions button {
+    font-size: 0.83rem;
+  }
+}

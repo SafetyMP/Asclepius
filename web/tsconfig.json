@@ -26,6 +26,9 @@
       "@/*": [
         "./src/*"
       ],
+      "@/config": ["../src/config/index.ts"],
+      "@/logger": ["../src/logger/index.ts"],
+      "@/adapter/*": ["../src/adapter/*"],
       "@/errors": ["../src/errors/index.ts"],
       "@/domain/*": [
         "../src/domain/*"

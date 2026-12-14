@@ -40,6 +40,8 @@ repository root for local synthetic experiments on port 8787.
 | Route | Purpose |
 | --- | --- |
 | `/` | A three-message shift conversation, prior choices, coaching prompts and filing comparisons |
+| `/#lifecycle` | [Patient API sandbox](src/app/patient-api.tsx) with Hono, versioned reads, validation, scoped access and reset |
+| `/#implementation` | [Code explorer](src/app/implementation.tsx) with five live computations and seven sets of test expectations |
 | `/workspace/` | Selected-case trace, four filing replays and the shared validator with intact and missing-status trials |
 | `/referral-training/` | Seven synthetic intake cases and a [scoring rubric](../docs/training/REFERRAL_TRANSFER.md) |
 | `/referral-review/` | Side-by-side letter exercise and staff time worksheet |
@@ -49,6 +51,13 @@ The coaching note offers an uncoached case, a supervisor plan and replay. The
 inline Technical controls change a copy of the message and show the resulting
 row from the [generated table](src/lib/filing.generated.ts). Source links
 and the supervisor’s SafetyMP case open in new tabs to preserve the shift.
+
+**Try patient API** runs the project’s HTTP handlers in this tab. A fixed
+identity replaces token verification. Switch between the filing rule,
+sandbox and explorer to keep the synthetic store. Reset or leave Technical
+to discard it. Follow [the walkthrough](../README.md#try-the-patient-api)
+to compare browser behavior with a separate local server. The sandbox omits
+SQLite, JWT issuance, audit writes and external requests.
 
 The [separate tools](../docs/training/README.md) each have a **Back to the shift** link. Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
 
