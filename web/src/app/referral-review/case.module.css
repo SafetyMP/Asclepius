@@ -375,7 +375,18 @@
 .masthead nav a {
   text-decoration: underline;
 }
+.masthead .clinic {
+  color: var(--clinic-slate);
+  font-weight: 600;
+  text-align: right;
+}
+.masthead .return {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
 .masthead .wordmark {
+  color: var(--clinic-blue);
   gap: 0.4rem;
   font: 750 1.4rem / 1.1 var(--font-geist-sans);
   letter-spacing: -0.02em;

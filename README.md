@@ -2,9 +2,12 @@
 
 [**Work a fictional shift**](https://safetymp.github.io/Asclepius/) · [Trainer’s guide](docs/training/JOURNEYS.md) · [Documentation](docs/README.md)
 
-A referral coordinator receives three messages from the same clinic. Filing too
-early can hide an unanswered request. Waiting too long leaves the next shift
-chasing a report that already arrived.
+Asclepius teaches teams to connect a referral, a visit and a written report
+so they know who owns the next call. A completed scheduling task can hide an
+unanswered request. A missed appointment can still generate a report.
+
+Work three messages as Willow Clinic’s coordinator. See when to keep chasing
+a reply from Cedar’s specialists and when to pass the letter to Maya’s clinician.
 
 Make each decision and print a coaching note. It compares your choices with
 two habits that can produce very different errors. A team lead can see which
@@ -17,11 +20,9 @@ server setup or patient data required.
 
 ![Willow’s original request and Cedar’s first reply on the shift timeline](docs/assets/shift-practice.jpg)
 
-| I want to… | Start here |
-| --- | --- |
-| Coach a specific error | [Compare two letters for Maya](https://safetymp.github.io/Asclepius/referral-review/) or [practice on new packets](https://safetymp.github.io/Asclepius/referral-training/) |
-| Evaluate an onboarding pilot | [Compare groups with the same score](https://safetymp.github.io/Asclepius/referral-training/compare/) and [model staff time](https://safetymp.github.io/Asclepius/referral-review/#pilot-title) |
-| Check how receipt is determined | [Technical trace](https://safetymp.github.io/Asclepius/workspace/) and [filing rule](web/formal/Filing.lean) |
+The shift ends with **Print coaching note** and **Replay shift**.
+[Separate training and developer tools](docs/README.md) cover more practice
+cases, staff time estimates, group comparisons and the technical trace.
 
 ## Run the browser demo locally
 

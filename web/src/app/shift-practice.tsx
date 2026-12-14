@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
@@ -19,6 +18,7 @@ import {
   currentRef,
   mail,
   queueOutcome,
+  receiptSupported,
   requestName,
   useStudy,
   type Decision,
@@ -48,6 +48,28 @@ function score(choices: Decision[]) {
   });
 }
 
+function Handoff({ document }: { document: (typeof arrivals)[number] }) {
+  const received = receiptSupported(document, currentRef);
+  return (
+    <dl aria-label="Maya’s November 13 referral after review" className={s.handoff}>
+      <div>
+        <dt>Visit</dt>
+        <dd>{document.id === 'C40' ? 'Did not take place' : 'Scheduled'}</dd>
+      </div>
+      <div>
+        <dt>Report for November 13</dt>
+        <dd>
+          {received ? 'Received' : document.consultant ? 'Only an earlier report' : 'Still needed'}
+        </dd>
+      </div>
+      <div>
+        <dt>Next owner</dt>
+        <dd>{received ? 'Sam Rivera, clinician' : 'Willow’s coordinator'}</dd>
+      </div>
+    </dl>
+  );
+}
+
 function Summary({ choices, restart }: { choices: Decision[]; restart: () => void }) {
   const rows = score(choices);
   const early = rows.filter((row) => !row.supported && row.decision === 'received');
@@ -72,6 +94,10 @@ function Summary({ choices, restart }: { choices: Decision[]; restart: () => voi
         {!early.length &&
           !missed.length &&
           'The request stayed visible through both early messages and the matching report reached review. Check that judgment on a new referral before reducing supervision.'}
+      </p>
+      <p className={s.takeaway}>
+        <strong>After the final check</strong> · Maya’s visit fell through, but the report matched.
+        Willow’s coordinator can stop calling Cedar. Sam Rivera now owns the follow-up with Maya.
       </p>
       <table>
         <caption>Same three messages, different filing habits</caption>
@@ -181,11 +207,12 @@ export function ShiftPractice() {
   return (
     <article className={s.session} data-case-opening="asclepius">
       <header className={s.intro}>
-        <p className={s.label}>Referral training · Fictional shift</p>
+        <p className={s.label}>Connected care · Fictional training shift</p>
         <h1>When can you stop calling Cedar?</h1>
         <p>
-          Willow Clinic needs a report from Cedar’s specialists. Stop calling too soon and Maya’s
-          request may be lost. Wait too long and staff chase a reply twice.
+          Willow Clinic needs a report from Cedar’s specialists. A “complete” status can hide a
+          missing reply. Link Maya’s referral, visit and report so staff know who follows up without
+          chasing a letter twice.
         </p>
       </header>
 
@@ -265,6 +292,7 @@ export function ShiftPractice() {
                 </h3>
                 <p>{result.next}</p>
                 <p>{result.rationale}</p>
+                <Handoff document={item} />
                 <button
                   type="button"
                   onClick={() => {
@@ -316,20 +344,6 @@ export function ShiftPractice() {
           }}
         />
       )}
-      <nav className={s.next} aria-label="Continue training">
-        <span>
-          <strong>For coordinators</strong>
-          <Link href="/referral-training">Try a fresh referral packet set</Link>
-        </span>
-        <span>
-          <strong>For educators</strong>
-          <Link href="/referral-training/compare">Compare two training groups</Link>
-        </span>
-        <span>
-          <strong>For managers</strong>
-          <Link href="/referral-review/#pilot-title">Estimate onboarding time</Link>
-        </span>
-      </nav>
     </article>
   );
 }

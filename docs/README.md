@@ -2,16 +2,25 @@
 
 **NOT_FOR_CLINICAL_USE.** All cases and organizations are fictional.
 
-## Teach a shift
+## Run the shift
 
-1. [Practice the three messages](https://safetymp.github.io/Asclepius/) with a new coordinator. Use the [trainer’s guide](training/JOURNEYS.md) to discuss where the next shift might lose work or repeat it.
-2. [Try seven new cases](https://safetymp.github.io/Asclepius/referral-training/). The [rubric](training/REFERRAL_TRANSFER.md) separates filing, ownership and evidence errors.
-3. [Compare training groups](https://safetymp.github.io/Asclepius/referral-training/compare/) on shared questions. Check [staff time assumptions](https://safetymp.github.io/Asclepius/referral-review/#pilot-title) before choosing a pilot.
+[Practice the three messages](https://safetymp.github.io/Asclepius/) with a new coordinator. Use the [trainer’s guide](training/JOURNEYS.md) to discuss where the next shift might lose work or repeat it.
+
+The printable note concludes the exercise. Replay starts a fresh attempt.
+
+## Separate training tools
+
+The following activities have their own examples and assumptions. **Back to the shift** opens the three-message exercise. A new tab or reload starts a new session.
+
+- [Compare two letters](https://safetymp.github.io/Asclepius/referral-review/) in either order against Maya’s referral.
+- [Try seven new cases](https://safetymp.github.io/Asclepius/referral-training/). The [rubric](training/REFERRAL_TRANSFER.md) separates filing, ownership and evidence errors.
+- [Compare training groups](https://safetymp.github.io/Asclepius/referral-training/compare/) on shared questions. Check [staff time assumptions](https://safetymp.github.io/Asclepius/referral-review/#pilot-title) before choosing a pilot.
 
 ## Build or inspect
 
 | Task | Guide |
 | --- | --- |
+| Check how receipt is determined | [Technical trace](https://safetymp.github.io/Asclepius/workspace/) · [Filing rule](../web/formal/Filing.lean) |
 | Run the static demo and browser tests | [Web development](../web/README.md) |
 | Find the source or inspect a decision | [Source map](development/source-map.md) · [Architecture decisions](adr/README.md) |
 | Work with the separate local server | [FHIR teaching API](development/teaching-api.md) |

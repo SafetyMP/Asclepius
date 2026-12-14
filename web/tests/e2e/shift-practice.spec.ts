@@ -24,6 +24,7 @@ for (const width of [320, 390, 1280]) {
       'When can you stop calling Cedar?',
     );
     await expect(page.locator('#arrival')).toHaveText('Coordination handoff');
+    await expect(page.locator('header a, main a')).toHaveCount(0);
     const checkNarrative = async () => {
       await expect(page.locator('main')).not.toContainText(/ServiceRequest\/|C16|C24|C40/);
     };
@@ -35,6 +36,9 @@ for (const width of [320, 390, 1280]) {
     await access();
     await button(file).press('Enter');
     await expect(page.locator('#feedback')).toBeFocused();
+    const handoff = page.getByLabel('Maya’s November 13 referral after review');
+    await expect(handoff).toContainText('Still needed');
+    await expect(handoff).toContainText('Willow’s coordinator');
     await expect(page.getByRole('region', { name: /Correction needed/ })).toContainText('reopen');
     await button('Correct list and continue').press('Enter');
     await expect(page.locator('#arrival')).toBeFocused();
@@ -47,6 +51,8 @@ for (const width of [320, 390, 1280]) {
     await checkNarrative();
     await button(track).press('Enter');
     await expect(page.locator('#feedback')).toContainText('Supported');
+    await expect(handoff).toContainText('Only an earlier report');
+    await expect(handoff).toContainText('Willow’s coordinator');
     await button('Next message').press('Enter');
     await expect(page.getByText(/did not attend the appointment/)).toBeVisible();
     await expect(page.getByText('Maya’s November 13 referral', { exact: true })).toHaveCount(2);
@@ -56,7 +62,10 @@ for (const width of [320, 390, 1280]) {
       'already on file',
     );
     await noOverflow();
+    await expect(handoff).toContainText('Did not take place');
+    await expect(handoff).toContainText('Sam Rivera, clinician');
     await button('See coaching note').press('Enter');
+    await expect(page.getByText(/Sam Rivera now owns/)).toBeVisible();
     await expect(page.getByText(/10:24.*Maya’s earlier referral/)).toBeVisible();
     await checkNarrative();
     await expect(page.locator('[aria-current="step"]')).toContainText('Coaching note');
@@ -77,9 +86,15 @@ for (const width of [320, 390, 1280]) {
     }
     await expect(counts('Your shift')).toHaveText(['0 of 2', '0 of 1']);
     await expect(page.getByText(/The request stayed visible/)).toBeVisible();
-    await page.getByRole('link', { name: 'Estimate onboarding time' }).click();
-    await expect(page.getByRole('slider', { name: 'Minutes saved per learner' })).toBeVisible();
-    await page.getByRole('link', { name: 'Asclepius', exact: true }).click();
+    await expect(page.locator('header a, main a')).toHaveCount(0);
+    await expect(page).toHaveURL(new URL(base + '/', page.url()).href);
+    await page.evaluate(() => {
+      window.print = () => {
+        document.body.dataset.printed = 'true';
+      };
+    });
+    await button('Print coaching note').click();
+    await expect(page.locator('body')).toHaveAttribute('data-printed', 'true');
     await expect(counts('Your shift')).toHaveText(['0 of 2', '0 of 1']);
     await page.reload();
     await expect(button(track)).toBeVisible();
@@ -112,5 +127,25 @@ test('each of the eight filing sequences preserves the original choices after co
         await choose('Replay shift');
       }
     }
+  }
+});
+
+test('bookmarked tools return to a self-contained shift', async ({ page }) => {
+  for (const path of [
+    'referral-review/',
+    'referral-review/#pilot-title',
+    'referral-training/',
+    'referral-training/compare/',
+    'workspace/',
+  ]) {
+    await page.goto(base + '/' + path);
+    if (path.includes('pilot-title')) {
+      await expect(page.getByRole('slider', { name: 'Minutes saved per learner' })).toBeVisible();
+    }
+    await page.getByRole('link', { name: 'Back to the shift' }).click();
+    await expect(page.locator('#arrival')).toHaveText('Coordination handoff');
+    await expect(page.locator('header a, main a')).toHaveCount(0);
+    await page.getByRole('button', { name: track }).click();
+    await expect(page.locator('#feedback')).toContainText('Supported');
   }
 });

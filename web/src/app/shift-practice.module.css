@@ -190,6 +190,29 @@
 .feedback {
   text-align: left;
 }
+.handoff {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.handoff,
+.takeaway {
+  background: var(--clinic-sky);
+  border-left: 4px solid var(--clinic-blue);
+  padding: 0.75rem 1rem;
+  font-size: 0.94rem;
+}
+.handoff dt {
+  color: var(--clinic-slate);
+  font-size: 0.85rem;
+}
+.handoff dd {
+  font-weight: 650;
+}
+.takeaway {
+  margin-top: 1rem;
+}
 .feedback button {
   margin-left: auto;
 }
@@ -237,22 +260,6 @@
 }
 .feedback p {
   margin: 0.45rem 0 0.85rem;
-}
-.next {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  margin: 1.8rem 0 0.35rem;
-  font-size: 0.93rem;
-  justify-content: space-between;
-}
-.next strong {
-  display: block;
-}
-.next a {
-  text-decoration: underline;
-  color: var(--clinic-blue);
-  text-underline-offset: 0.2em;
 }
 .results {
   max-width: 55rem;
@@ -369,6 +376,7 @@
   .inbox .actions svg {
     display: none;
   }
+  .handoff,
   .note {
     grid-template-columns: 1fr;
     gap: 0.25rem;
@@ -384,7 +392,6 @@
 @media print {
   .intro,
   .timeline,
-  .next,
   .actions {
     display: none;
   }
