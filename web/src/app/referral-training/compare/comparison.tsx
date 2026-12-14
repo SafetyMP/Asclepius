@@ -31,24 +31,16 @@ function results(group: Counts, field: keyof Counts, denominator: keyof Counts) 
 
 export function Comparison() {
   const [example, setExample] = useState<keyof typeof examples>('same');
+  const [focus,setFocus]=useState<'early'|'missed'|null>(null);
   const files = comparisonExample(example);
   const report = compareReferralGroups(files.guide, files.walkthrough);
   const { guide, walkthrough } = report;
-
-  function download() {
-    const data = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(data);
-    link.download = 'synthetic-referral-comparison.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  }
 
   return (
     <>
       <div className={styles.controls} role="group" aria-label="Compare fictional attempts">
         {(['same', 'missing', 'unequal'] as const).map(key => (
-          <button key={key} type="button" aria-pressed={example === key} onClick={() => setExample(key)}>
+          <button key={key} type="button" aria-pressed={example === key} onClick={() => {setFocus(null);setExample(key)}}>
             {examples[key]}
           </button>
         ))}
@@ -94,7 +86,14 @@ export function Comparison() {
         where no new receipt belongs, and misses where a new receipt belongs.
         Other mistakes can overlap on one packet.
       </p>
-      <button className={styles.export} type="button" onClick={download}>Download group counts</button>
+      <h2>Choose the next coaching session</h2>
+      <div className={styles.controls}>
+        <button type="button" aria-pressed={focus==='early'} onClick={()=>setFocus('early')}>Review early filings</button>
+        <button type="button" aria-pressed={focus==='missed'} onClick={()=>setFocus('missed')}>Review missed reports</button>
+      </div>
+      {focus && <p role="status" className={styles.interpretation}>
+        {focus==='early' ? 'The guide group filed too early on '+ratio(guide.unsupportedReceipts,guide.nonReportOpportunities)+' occasions. Have them distinguish a request for instructions from a report.' : walkthrough.reportOpportunities ? 'The walkthrough group missed '+ratio(walkthrough.missedReceipts,walkthrough.reportOpportunities)+' reports. Practice the letter that confirms a missed visit.' : 'Neither group has a shared report to judge. Recover the skipped packet before targeting this lesson.'}
+      </p>}
     </>
   );
 }

@@ -4,7 +4,7 @@
 .review p { max-width:75ch; }
 .controls { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0; }
 .review button { border:1px solid var(--clinic-blue); border-radius:.35rem; min-height:44px; padding:.45rem .75rem; cursor:pointer; font-weight:600; }
-.review button[aria-pressed='true'], .export { background:var(--clinic-blue); color:#fff; }
+.review button[aria-pressed='true'] { background:var(--clinic-blue); color:#fff; }
 .review a { color:var(--clinic-blue); font-weight:650; text-decoration:underline; }
 .review button:hover { text-decoration:underline; }
 .interpretation { background:var(--clinic-sky); padding:1rem; border-left:4px solid var(--clinic-blue); }
@@ -15,7 +15,7 @@
 .review tbody th { font-weight:450; }
 .review tr:has(strong) { background:#fff6e6; }
 .review thead { background:#dceafe; }
-.export { margin-top:1rem; }
+
 .review footer { padding-top:1rem; margin-top:1rem; border-top:1px solid var(--clinic-line); }
 .review footer p { margin-top:.7rem; }
 @media(max-width:480px){

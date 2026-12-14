@@ -1,10 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+test.use({ acceptDownloads: false });
+test.beforeEach(async ({ page }) => {
+  page.on('download', () => {
+    throw new Error('Unexpected download');
+  });
+});
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
-test('educator matches attempts and distinguishes missing opportunities @smoke', async ({ page }) => {
+test('educator matches attempts and distinguishes missing opportunities @smoke', async ({
+  page,
+}) => {
   await page.goto(base + '/referral-review/');
   await page.getByRole('link', { name: 'Compare two training groups' }).click();
   const region = page.getByRole('region', { name: 'Shared packet results' });
@@ -18,22 +25,21 @@ test('educator matches attempts and distinguishes missing opportunities @smoke',
   await expect(region).toContainText('6 of 7 packets answered by everyone');
   await expect(row('Missed reports')).toHaveText(['No cases', 'No cases']);
   await expect(row('Answered before matching')).toHaveText(['14 of 14', '12 of 14']);
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Download group counts' }).click(),
-  ]);
-  const body = await readFile((await download.path()) ?? '', 'utf8');
-  expect(JSON.parse(body)).toMatchObject({
-    coverage: 'partial',
-    sharedPackets: 6,
-    guide: { answered: 14, included: 12, reportOpportunities: 0 },
-    walkthrough: { answered: 12, included: 12, reportOpportunities: 0 },
-  });
-  expect(body).not.toMatch(/v1-report|coordinator|responses|feedback|Task\//);
+  await page.getByRole('button', { name: 'Review missed reports' }).click();
+  await expect(page.getByRole('status')).toContainText('Recover the skipped packet');
+  await page.getByRole('button', { name: 'Same score' }).click();
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Review missed reports' }).click();
+  await expect(page.getByRole('status')).toContainText('missed 2 of 2');
+  await page.getByRole('button', { name: 'Review early filings' }).click();
+  await expect(page.getByRole('status')).toContainText('2 of 12');
+  await expect(page.getByRole('button', { name: /download|print|export/i })).toHaveCount(0);
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
   }
-  const scan = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });

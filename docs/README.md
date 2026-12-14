@@ -6,7 +6,9 @@
 
 [Practice the three messages](https://safetymp.github.io/Asclepius/) with a new coordinator. Use the [trainer’s guide](training/JOURNEYS.md) to discuss where the next shift might lose work or repeat it.
 
-The printable note concludes the exercise. Replay starts a fresh attempt.
+Use **Try a new referral** in the coaching note. Review both letters, then compare
+the three training plans. The **Technical** panel tests a copy of Cedar’s
+message without changing any answers. Replay clears the attempt.
 
 ## Separate training tools
 

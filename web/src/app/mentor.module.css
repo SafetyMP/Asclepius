@@ -1,0 +1,236 @@
+.invite,
+.exercise {
+  margin: 1.25rem 0;
+  padding: 1.2rem;
+  background: #eff6ff;
+  border: 1px solid var(--clinic-line);
+  border-radius: 1rem;
+}
+.invite h3,
+.exercise h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+}
+.invite button,
+.exercise button {
+  margin-top: 0.9rem;
+}
+.exercise button:disabled {
+  cursor: default;
+}
+.exercise button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--clinic-blue);
+  margin-bottom: 0.3rem;
+}
+.letters,
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.letters fieldset,
+.score,
+.net,
+.controls label {
+  min-width: 0;
+  border-radius: 0.8rem;
+  background: white;
+  border: 1px solid var(--clinic-line);
+  padding: 1rem;
+}
+.letters fieldset {
+  display: flex;
+  flex-direction: column;
+}
+.letters legend {
+  padding: 0.2rem 0.7rem;
+  border-radius: 2rem;
+  background: #21355a;
+  color: white;
+  font-weight: 600;
+}
+.date {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  color: #963a31;
+  font-weight: 650;
+}
+.letters p:nth-of-type(2) {
+  flex: 1;
+}
+.letters label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.93rem;
+  margin-top: 0.8rem;
+}
+.letters select {
+  display: block;
+  min-height: 2.8rem;
+  width: 100%;
+  color: var(--foreground);
+  padding: 0.4rem;
+  margin-top: 0.25rem;
+  background: white;
+  border: 1px solid #5270aa;
+  border-radius: 0.5rem;
+}
+.letters fieldset:disabled select {
+  background: var(--clinic-sky);
+  opacity: 1;
+}
+.score,
+.net,
+.plan {
+  margin-top: 1rem;
+}
+.score p + p,
+.net p {
+  margin-top: 0.6rem;
+}
+.plan {
+  border-top: 2px solid var(--clinic-line);
+  padding-top: 1.2rem;
+}
+.measure,
+.caseLink {
+  margin-top: 0.9rem;
+  font-size: 0.94rem;
+}
+.caseLink {
+  display: inline-block;
+  color: var(--clinic-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.options button[aria-pressed="false"] {
+  background: white;
+  color: var(--clinic-blue);
+}
+.baseline {
+  font-size: 0.94rem;
+  color: var(--clinic-slate);
+  margin-top: 0.85rem;
+}
+.controls b {
+  float: right;
+  color: var(--clinic-blue);
+}
+.controls input {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  accent-color: var(--clinic-blue);
+  margin: 0.45rem 0 0;
+}
+.controls input:focus-visible {
+  outline-offset: 1px;
+  border-radius: 0.3rem;
+}
+.budget {
+  margin: 0.85rem 0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 5.2em minmax(0, 1fr) 5em;
+  gap: 0.6rem;
+  margin: 0.42rem 0;
+}
+.row b {
+  text-align: right;
+}
+.track {
+  display: flex;
+  overflow: hidden;
+  height: 0.9rem;
+  border-radius: 0.3rem;
+  background: #e3edf8;
+}
+.track span:first-child,
+.key span:first-child::before {
+  background: var(--clinic-blue);
+}
+.track span:last-child,
+.key span:last-child::before {
+  background: repeating-linear-gradient(135deg, #ae3a32 0 3px, #ee7669 3px 6px);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.86rem;
+  color: var(--clinic-slate);
+}
+.key span::before {
+  display: inline-block;
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 0.16rem;
+  vertical-align: middle;
+}
+.net {
+  border-left: 5px solid var(--clinic-coral);
+}
+.net strong {
+  font-size: 1.3rem;
+}
+@media (max-width: 690px) {
+  .controls,
+  .letters {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .exercise,
+  .invite,
+  .plan .net,
+  .score,
+  .letters fieldset {
+    padding: 0.8rem;
+  }
+  .options button {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+.technical {
+  margin: 1.2rem auto 0;
+}
+.technical > button[aria-expanded] {
+  background: transparent;
+  border-color: var(--clinic-line);
+  color: var(--clinic-blue);
+  margin: auto;
+}
+.technical > div {
+  margin: 1rem auto;
+  background: white;
+  border-radius: 1rem;
+  padding: 1.2rem;
+}
+.technical h2 {
+  margin-bottom: 0.7rem;
+}
+.technical .options {
+  margin-top: 1rem;
+}

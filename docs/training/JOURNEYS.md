@@ -8,7 +8,7 @@ Ask the learner to [take the Willow desk](https://safetymp.github.io/Asclepius/)
 A fictional chat retells Maya Chen’s three incoming documents in the voice of Cedar’s specialist team. The clock advances with each decision. Open **Earlier decisions this shift** to recall choices and corrections. Each choice shows what work would
 move to the next shift and who would own it. Correcting a choice keeps the next
 checkpoint comparable for everyone. The original answer stays in the coaching
-note. Print it if needed before reloading. Replay clears the attempt.
+note. All choices stay in the browser. Reloading or replaying clears the attempt.
 
 | Message | What to ask | What the teaching rule supports |
 | --- | --- | --- |
@@ -21,9 +21,32 @@ Filing every message yields two unsupported receipts. Waiting for a completed vi
 matching report. These are separate opportunities for error on one fictional request. They do
 not represent actual phone calls, lost cases, minutes saved or clinical outcomes.
 
+## Can the learner handle a new referral?
+
+Choose **Try a new referral**. Harbor Clinic sends two signed reports about
+Nora Bell in random order. Match each letter to a request and choose a queue
+action independently. No feedback appears until both are complete. The February 8
+letter belongs to the older request. The February 18 report matches the open
+request despite the missed visit. Recording it leaves follow-up with Willow’s
+clinician. Retrying keeps the first scores visible. These are public practice
+cases, unsuitable for certifying a learner or reducing supervision on their own.
+
+As supervisor, choose an approach and adjust the cohort, mentor minutes,
+learner minutes and setup hours. The illustrative baseline uses 30 learner
+minutes plus 20 mentor minutes per person. At 24 learners the pilot uses
+25 plus 10 minutes each and six hours of preparation. Both take 20 hours.
+Raise the mentor input to 15 minutes and the pilot needs 22 hours.
+A real evaluation would compare error types, delayed retention and staff
+time on new cases. These assumptions establish no learning benefit.
+
+**Technical · Test the filing rule** changes a copy of Cedar’s current message
+or its last message after the shift. Switch the document type and request to
+see the receipt decision and next owner change. Restore the original or
+return to the shift. Your business choices remain unchanged.
+
 ## Choose a separate exercise
 
-Keep a printed coaching note before leaving the shift. These optional exercises have separate controls and scores. If the learner filed early, [compare both letters](https://safetymp.github.io/Asclepius/referral-review/)
+These optional exercises have separate controls and scores. If the learner filed early, [compare both letters](https://safetymp.github.io/Asclepius/referral-review/)
 and ask them to point to the request that each cites. If the learner missed the report,
 ask what was received and what is still unknown about the visit. Then use the
 [seven independent practice cases](REFERRAL_TRANSFER.md) for a new attempt.

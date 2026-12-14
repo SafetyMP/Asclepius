@@ -27,10 +27,7 @@ export default function ComparisonPage() {
         <strong>Not for clinical use.</strong> These are scripted examples. No learner data is
         collected. A small practice set cannot establish that one teaching method works better.
         <p>
-          <Link href="/referral-training">Try the seven packets</Link> ·{' '}
-          <a href="https://github.com/SafetyMP/Asclepius/blob/main/docs/training/REFERRAL_TRANSFER.md#compare-two-groups">
-            Compare choices files locally
-          </a>
+          <Link href="/referral-training">Try the seven packets</Link>
         </p>
       </footer>
     </article>

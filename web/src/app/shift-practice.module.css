@@ -389,17 +389,3 @@
     padding: 0.45rem 0.22rem;
   }
 }
-@media print {
-  .intro,
-  .timeline,
-  .actions {
-    display: none;
-  }
-  .results {
-    box-shadow: none;
-    padding: 0;
-  }
-  .note {
-    break-inside: avoid;
-  }
-}

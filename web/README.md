@@ -1,6 +1,6 @@
 # Asclepius web — Connected care, explained
 
-A three-message shift for coordinators with a printable coaching note for the team lead. A separate implementation trace carries the selected case and sponsor assumptions.
+A three-message shift for coordinators followed by a fresh case and a supervisor’s training decision. A separate implementation trace carries the selected case and sponsor assumptions.
 
 [Live demo](https://safetymp.github.io/Asclepius/) ·
 [Written journey guide](../docs/training/JOURNEYS.md) · [Project scope](../docs/project/PROJECT.md)
@@ -43,9 +43,9 @@ repository root for local synthetic experiments on port 8787.
 | `/workspace/` | Selected-case trace, four filing replays and the shared validator with intact and missing-status trials |
 | `/referral-training/` | Seven synthetic intake cases and a [scoring rubric](../docs/training/REFERRAL_TRANSFER.md) |
 | `/referral-review/` | Side-by-side letter exercise and staff time worksheet |
-| `/referral-training/compare/` | Matched group comparisons and aggregate export |
+| `/referral-training/compare/` | Matched group comparisons and coaching decisions |
 
-The shift has no outbound navigation. Its coaching note offers printing and replay. The [separate tools](../docs/README.md#separate-training-tools) each have a **Back to the shift** link. Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
+The shift has no outbound navigation. Its coaching note offers an uncoached case, a supervisor plan and replay. Its inline technical controls change a copy of the message while preserving business decisions. The [separate tools](../docs/README.md#separate-training-tools) each have a **Back to the shift** link. Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
 
 ## Verification
 
