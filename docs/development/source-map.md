@@ -4,7 +4,7 @@
 
 | Path | Responsibility |
 | --- | --- |
-| [Shift practice](../../web/src/app/shift-practice.tsx) | Three chronological decisions, feedback and printable comparison |
+| [Shift practice](../../web/src/app/shift-practice.tsx) | Three decisions, coaching note, [uncoached referral and supervisor plan](../../web/src/app/mentor.tsx) and [technical replay](../../web/src/app/technical-replay.tsx) |
 | [Filing decisions](../../web/src/app/referral-review/shift.tsx) | Request matching, queue outcomes and next owners |
 | [Training app](../../web/src/app/referral-training/) and [CLI](../../scripts/referral-transfer.ts) | Independent practice cases and scoring |
 | [`web/src/lib/journeys.ts`](../../web/src/lib/journeys.ts) | Journey labels, stages, owners, statuses, and record ordering |

@@ -20,3 +20,6 @@
 .packet section h2 { font: 600 1.3rem var(--font-geist-sans); }
 .packet dl { margin-block: .7rem; }
 .packet dt { font-weight: 650; }
+.result dl {background: var(--clinic-sky);padding:.75rem;margin:.6rem 0;}
+.result dt {font-weight:650;}
+.result dd {margin-bottom:.45rem;}

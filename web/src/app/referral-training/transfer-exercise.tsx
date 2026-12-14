@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import {
-  REFERRAL_TRANSFER_VERSION,
   dispositions,
   evidenceTypes,
   owners,
@@ -81,16 +80,8 @@ function PracticeLetter() {
   );
 }
 
-function saveFile(bytes: string, filename: string, type: string) {
-  const url = URL.createObjectURL(new Blob([bytes], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export function TransferExercise() {
+  const [showChoices, setReview] = useState(false);
   const [values, setValues] = useState<Selections>({});
   const [result, setResult] = useState<ReturnType<typeof scoreReferralTransfer> | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -103,36 +94,6 @@ export function TransferExercise() {
     if (!done) return;
     setResult(scoreReferralTransfer(answers));
     requestAnimationFrame(() => heading.current?.focus());
-  }
-
-  function download() {
-    if (!result) return;
-    const bytes = JSON.stringify(
-      { version: REFERRAL_TRANSFER_VERSION, responses: answers },
-      null,
-      2,
-    );
-    saveFile(`${bytes}\n`, 'asclepius-referral-choices.json', 'application/json');
-  }
-
-  function downloadSummary() {
-    if (!result) return;
-    const t = result.totals;
-    const text = [
-      'Asclepius educator summary · Fictional correspondence exercise',
-      `Exercise version: ${result.version}`,
-      `Supported on all three choices: ${t.correct} of ${t.scored}`,
-      `Unobserved packets: ${t.unobserved}`,
-      `Unsupported report receipts: ${t.unsupportedReceipts}`,
-      `Missed supported receipts: ${t.missedReceipts}`,
-      `Incorrect queue decisions: ${t.incorrectDispositions}`,
-      `Incorrect next owners: ${t.incorrectOwners}`,
-      `Incorrect reasons: ${t.incorrectEvidence}`,
-      'Aggregate for this practice attempt only. No learner identifiers, names, packet IDs, or selected answers.',
-      'Not for clinical use. Not evidence of delayed transfer or an outcome in care.',
-      '',
-    ].join('\n');
-    saveFile(text, 'asclepius-educator-summary.txt', 'text/plain;charset=utf-8');
   }
 
   return (
@@ -246,8 +207,11 @@ export function TransferExercise() {
             <li>Incorrect owners: {result.totals.incorrectOwners}</li>
             <li>Incorrect reasons: {result.totals.incorrectEvidence}</li>
           </ul>
+          <div className={styles.actions}>
+            <button type="button" aria-pressed={showChoices} onClick={()=>setReview(!showChoices)}>{showChoices?'Hide my choices':'Inspect my choices'}</button>
+          </div>
           <ol>
-            {result.rows.map((row) => (
+            {result.rows.map((row,index) => (
               <li key={row.id}>
                 <p>
                   {row.dispositionCorrect && row.ownerCorrect && row.evidenceCorrect
@@ -255,19 +219,20 @@ export function TransferExercise() {
                     : 'Revisit this packet.'}{' '}
                   {row.feedback}
                 </p>
+                {showChoices && <dl>
+                  {fields.map(({name,label,options})=><div key={name}>
+                    <dt>{label} · {row[name==='owner'?'ownerCorrect':name==='disposition'?'dispositionCorrect':'evidenceCorrect']?'Supported':'Reconsider'}</dt>
+                    <dd>{Object.entries(options).find(([code])=>code===answers[index]?.[name])?.[1]}</dd>
+                  </div>)}
+                </dl>}
               </li>
             ))}
           </ol>
           <div className={styles.actions}>
-            <button type="button" onClick={downloadSummary}>
-              Download educator summary
-            </button>
-            <button type="button" onClick={download}>
-              Download choices
-            </button>
             <button
               type="button"
               onClick={() => {
+                setReview(false);
                 setValues({});
                 setResult(null);
                 requestAnimationFrame(() => firstPacket.current?.focus());
@@ -277,8 +242,7 @@ export function TransferExercise() {
             </button>
           </div>
           <p>
-            The educator summary contains counts for this attempt only. The separate choices file
-            includes case IDs and selected answers. The exercise does not transmit or store them.
+            Your answers stay in this practice session. Start over to try the same cases after feedback.
           </p>
         </section>
       )}

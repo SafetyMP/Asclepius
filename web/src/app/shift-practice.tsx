@@ -10,7 +10,6 @@ import {
   Stethoscope,
   NotebookPen,
   PhoneCall,
-  Printer,
   RotateCcw,
 } from 'lucide-react';
 import { useHydrated } from '@/lib/use-hydrated';
@@ -23,6 +22,8 @@ import {
   useStudy,
   type Decision,
 } from './referral-review/shift';
+import { TechnicalReplay } from './technical-replay';
+import { Mentor } from './mentor';
 import s from './shift-practice.module.css';
 
 // The trace lists comparison letters A/B. During a shift they arrive in time order.
@@ -99,6 +100,7 @@ function Summary({ choices, restart }: { choices: Decision[]; restart: () => voi
         <strong>After the final check</strong> · Maya’s visit fell through, but the report matched.
         Willow’s coordinator can stop calling Cedar. Sam Rivera now owns the follow-up with Maya.
       </p>
+      <Mentor />
       <table>
         <caption>Same three messages, different filing habits</caption>
         <thead>
@@ -141,10 +143,6 @@ function Summary({ choices, restart }: { choices: Decision[]; restart: () => voi
         </div>
       ))}
       <div className={s.actions}>
-        <button type="button" onClick={() => window.print()}>
-          <Printer size={18} />
-          Print coaching note
-        </button>
         <button type="button" onClick={restart}>
           <RotateCcw size={18} />
           Replay shift
@@ -328,7 +326,7 @@ export function ShiftPractice() {
                   ))}
                 </div>
                 <p className={s.small}>
-                  Three decisions reveal what to coach. Nothing is sent or filed.
+                  Check three messages, then try a new referral without hints. Nothing is sent.
                 </p>
               </>
             )}
@@ -344,6 +342,7 @@ export function ShiftPractice() {
           }}
         />
       )}
+      <TechnicalReplay key={index} document={item ?? arrivals[2]} />
     </article>
   );
 }

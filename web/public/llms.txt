@@ -12,7 +12,7 @@ Two cases, each with nine records: Alex Morgan's routine follow-up and Maya Chen
 
 - [Referral transfer exercise](https://safetymp.github.io/Asclepius/referral-training/): practice routing, filing and follow-up on fictional records; no clinical use.
 
-- [Shift practice](https://safetymp.github.io/Asclepius/). Make three queue decisions and print a coaching note.
+- [Shift practice](https://safetymp.github.io/Asclepius/). Work three queue decisions, try a new referral and compare training plans.
 - [Review Maya’s referral](https://safetymp.github.io/Asclepius/referral-review/): compare Cedar’s letters against Willow’s request, decide what the next shift should see, and explore the educator worksheet.
 - [Technical evidence](https://safetymp.github.io/Asclepius/workspace/): trace the selected case, replay filing and correction, and test the shared validator.
 - [Sitemap](https://safetymp.github.io/Asclepius/sitemap.xml): canonical public routes.

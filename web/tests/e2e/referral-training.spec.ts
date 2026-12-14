@@ -1,10 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+test.use({ acceptDownloads: false });
+test.beforeEach(async ({ page }) => {
+  page.on('download', () => {
+    throw new Error('Unexpected download');
+  });
+});
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
-test('fresh referral packets score the route and document separately, then export only choices @smoke', async ({
+test('fresh referral packets score the route and document separately, then review every choice inline @smoke', async ({
   page,
 }) => {
   await page.goto(base + '/referral-review/');
@@ -47,23 +52,13 @@ test('fresh referral packets score the route and document separately, then expor
   );
   await expect(page.getByText('Unsupported report receipts: 1')).toBeVisible();
   await expect(page.getByText(/do not clear the current route/i)).toBeVisible();
-  const downloading = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download choices' }).click();
-  const file = await downloading;
-  const path = await file.path();
-  expect(path).not.toBeNull();
-  const data = JSON.parse(await readFile(path ?? '', 'utf8'));
-  expect(data.version).toBe('asclepius-referral-transfer-v1');
-  expect(data.responses).toHaveLength(7);
-  expect(Object.keys(data.responses[0]).sort()).toEqual(['disposition', 'evidence', 'id', 'owner']);
-  const [summary] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Download educator summary' }).click(),
-  ]);
-  const summaryText = await readFile((await summary.path()) ?? '', 'utf8');
-  expect(summaryText).toContain('Supported on all three choices: 6 of 7');
-  expect(summaryText).toContain('Unsupported report receipts: 1');
-  expect(summaryText).not.toMatch(/Willow|v1-question|D-44|ServiceRequest\//);
+  await page.getByRole('button', { name: 'Inspect my choices' }).click();
+  const reviewed = page.getByRole('region', { name: 'Review your handoff decisions' });
+  await expect(reviewed.locator('dl')).toHaveCount(7);
+  await expect(reviewed.locator('dl').first()).toContainText('Queue decision · Reconsider');
+  await expect(reviewed.locator('dl').first()).toContainText('Record this report');
+  await expect(reviewed.locator('dl').last()).toContainText('Next owner · Supported');
+  await expect(page.getByRole('button', { name: /download|print|export/i })).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 850 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const accessibility = await new AxeBuilder({ page })

@@ -9,10 +9,10 @@ unanswered request. A missed appointment can still generate a report.
 Work three messages as Willow Clinic’s coordinator. See when to keep chasing
 a reply from Cedar’s specialists and when to pass the letter to Maya’s clinician.
 
-Make each decision and print a coaching note. It compares your choices with
-two habits that can produce very different errors. A team lead can see which
-judgment to rehearse and test it again on seven separate cases. No account,
-server setup or patient data required.
+Then try Nora’s two letters without hints. Compare your first decisions with
+a retry. As the supervisor, choose a walkthrough, a one-page guide or a small
+interactive pilot. Adjust learner time, mentor time and setup effort to see
+what would justify a trial. Everything stays in the browser.
 
 > **NOT_FOR_CLINICAL_USE — NOT FOR CLINICAL USE.** Fictional exercises only.
 > No referral is sent. A filed letter does not establish that care occurred.
@@ -20,7 +20,8 @@ server setup or patient data required.
 
 ![Willow’s original request and Cedar’s first reply on the shift timeline](docs/assets/shift-practice.jpg)
 
-The shift ends with **Print coaching note** and **Replay shift**.
+Open **Technical · Test the filing rule** to change the document or request
+without disturbing your decisions. **Replay shift** clears the attempt.
 [Separate training and developer tools](docs/README.md) cover more practice
 cases, staff time estimates, group comparisons and the technical trace.
 

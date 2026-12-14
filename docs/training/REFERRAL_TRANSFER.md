@@ -13,9 +13,9 @@
 
 ## What the implementation measures
 
-The app presents seven cases separate from Maya’s walkthrough. The learner chooses the queue disposition, the next owner, and the decisive record. A separate practice letter gives feedback without scoring; the seven-packet set gives no feedback until submission. The browser can export an aggregate educator summary without names, packet IDs or selected answers, separately from the choices file. The rubric counts unsupported report receipts, missed supported receipts, wrong next owners and wrong evidence separately. For example, a correct owner does not excuse incorrectly recording receipt. Recording an actual report never asserts that care occurred; one positive-control letter explicitly says the visit did not happen.
+The app presents seven cases separate from Maya’s walkthrough. The learner chooses the queue disposition, the next owner, and the decisive record. A separate practice letter gives feedback without scoring; the seven-packet set gives no feedback until submission. The browser shows aggregate counts and feedback. Use **Inspect my choices** to compare each answer with its assessment. The rubric counts unsupported report receipts, missed supported receipts, wrong next owners and wrong evidence separately. For example, a correct owner does not excuse incorrectly recording receipt. Recording an actual report never asserts that care occurred; one positive-control letter explicitly says the visit did not happen.
 
-The browser and CLI use the same scorer. No logins, personal data, free-text answers, uploads, external system calls, or clinical decisions. Download only the versioned case IDs and enum choices. A static website is transparent by design: someone who reads the source or has already submitted can know the targets. This is a practice exercise and a portable rubric, **not a secure or credentialing exam**.
+The browser and CLI use the same scorer. No logins, personal data, free-text answers, uploads, external system calls, or clinical decisions. The interactive review needs no files. A static website is transparent by design: someone who reads the source or has already submitted can know the targets. This is a practice exercise and a portable rubric, **not a secure or credentialing exam**.
 
 ```sh
 node --experimental-strip-types scripts/referral-transfer.ts
@@ -32,11 +32,11 @@ An education lead has one session to coach the intake team. [Compare three ficti
 - **Missing reports.** Remove the report packet from the walkthrough responses. Only six packets remain shared. The missed-report row has no opportunities in either group. Recover missing choices before comparing that outcome.
 - **Unequal groups.** A third walkthrough attempt gets all seven right. Two misses now occur in three report opportunities. Counts alone hide this difference.
 
-Download the aggregate to check the arithmetic. These examples are constructed to expose differences in coverage. Their results say nothing about which method works better. A [Moodle responses report](https://docs.moodle.org/501/en/Quiz_results) plus a worksheet can answer the same question if the worksheet matches packets across groups and separates the two error types.
+Select **Review early filings** and **Review missed reports** to see the two coaching needs and their denominators. These examples are constructed to expose differences in coverage. Their results say nothing about which method works better. A [Moodle responses report](https://docs.moodle.org/501/en/Quiz_results) plus a worksheet can answer the same question if the worksheet matches packets across groups and separates the two error types.
 
 ### Run a local comparison
 
-Use Node.js 22.23 or later. For each independent synthetic practice attempt, use **Download choices** in the [seven-packet exercise](https://safetymp.github.io/Asclepius/referral-training/). Keep the JSON files in a private directory outside the checkout. Use generic file names. Never add names, identifiers or clinical data. From the checkout, replace the paths below with your local choices files.
+Use Node.js 22.23 or later. This separate command takes independently prepared fictional responses. Use the version from the case list above and a `responses` array of entries containing `id`, `disposition`, `owner` and `evidence` from its allowed codes. Keep the JSON files in a private directory outside the checkout. Use generic file names. Never add names, identifiers or clinical data. From the checkout, replace the paths below with your local choices files.
 
 ```sh
 node --experimental-strip-types scripts/referral-transfer.ts \

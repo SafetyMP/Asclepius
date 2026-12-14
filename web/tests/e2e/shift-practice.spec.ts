@@ -1,6 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test.use({ acceptDownloads: false });
+test.beforeEach(async ({ page }) => {
+  page.on('download', () => {
+    throw new Error('Unexpected download');
+  });
+});
+
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const track = 'Keep on call list';
 const file = 'Log report received';
@@ -88,13 +95,53 @@ for (const width of [320, 390, 1280]) {
     await expect(page.getByText(/The request stayed visible/)).toBeVisible();
     await expect(page.locator('header a, main a')).toHaveCount(0);
     await expect(page).toHaveURL(new URL(base + '/', page.url()).href);
-    await page.evaluate(() => {
-      window.print = () => {
-        document.body.dataset.printed = 'true';
-      };
-    });
-    await button('Print coaching note').click();
-    await expect(page.locator('body')).toHaveAttribute('data-printed', 'true');
+    await button('Try a new referral').click();
+    const letters = page.getByRole('group', { name: /^Letter [12]$/ });
+    const chooseLetters = async (first: boolean) => {
+      for (const card of await letters.all()) {
+        const open = (await card.locator('p').first().innerText()).includes('February 18');
+        await card.getByLabel('Which request').selectOption(open ? 'February 18' : 'February 8');
+        await card
+          .getByLabel('For the open request')
+          .selectOption(open || first ? 'received' : 'track');
+      }
+      await button('Review both letters').click();
+    };
+    await expect(button('Review both letters')).toBeDisabled();
+    await expect(page.getByText('Nora’s handoff')).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Supervisor decision' })).toHaveCount(0);
+    await chooseLetters(true);
+    await expect(page.getByText(/First attempt · 2.*1\/2 filing/)).toBeVisible();
+    await expect(page.getByText(/Keep mentor checks/)).toBeVisible();
+    await button('Keep the walkthrough').click();
+    await expect(page.getByText(/same total time/)).toBeVisible();
+    await button('Try a one-page guide').click();
+    await expect(page.getByText(/2 staff hours freed/)).toBeVisible();
+    await button('Retry these letters').click();
+    await expect(page.getByRole('region', { name: 'Supervisor decision' })).toHaveCount(0);
+    await chooseLetters(false);
+    await expect(page.getByText(/Retry · 2.*2\/2 filing/)).toBeVisible();
+    await expect(page.getByText(/Keep mentor checks/)).toBeVisible();
+    await button('Pilot interactive training').click();
+    await expect(page.getByText(/Break-even at 24 learners/)).toBeVisible();
+    const mentor = page.getByRole('slider', { name: 'Mentor minutes' });
+    for (let i = 0; i < 5; i++) await mentor.press('ArrowRight');
+    await expect(page.getByText(/2 staff hours added/)).toBeVisible();
+    await button('Technical · Test the filing rule').click();
+    const lab = page.getByRole('region', { name: 'Technical' });
+    await expect(lab.getByRole('status')).toContainText('Receipt supported');
+    await lab.getByLabel('Request on the message').selectOption('other');
+    await expect(lab.getByRole('status')).toContainText('Keep tracking');
+    await button('Restore message').click();
+    await expect(lab.getByRole('status')).toContainText('Receipt supported');
+    await lab.getByLabel('Document type').selectOption('handoff');
+    await expect(lab.getByRole('status')).toContainText('No consultant report');
+    await noOverflow();
+    await access();
+    await button('Return to shift').click();
+    await expect(mentor).toHaveValue('15');
+    await expect(page.getByText(/2 staff hours added/)).toBeVisible();
+    await expect(page.getByRole('button', { name: /print|download|export/i })).toHaveCount(0);
     await expect(counts('Your shift')).toHaveText(['0 of 2', '0 of 1']);
     await page.reload();
     await expect(button(track)).toBeVisible();
