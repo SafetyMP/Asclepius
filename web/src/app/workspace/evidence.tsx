@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useEffectEvent, useState } from 'react';
+import { CodeSource } from '../code-source';
 import { recordKey } from '@/lib/journeys';
 import { referralExamples } from '@/lib/referral-examples';
 import { teachingValidator } from '@/lib/validation';
@@ -16,13 +17,11 @@ import {
   useStudy,
 } from '../referral-review/shift';
 
-const source =
-  'https://github.com/SafetyMP/Asclepius/blob/4a84959ccfa95ea69078c346f8ed740699f3ef88/';
 const steps = ['Source records', 'Receipt rule', 'Queue entry'] as const;
 const recordCode = {
-  ServiceRequest: 'web/src/lib/referral-examples.ts#L127-L153',
-  Task: 'web/src/lib/referral-examples.ts#L154-L185',
-  Encounter: 'web/src/lib/referral-examples.ts#L104-L125',
+  ServiceRequest: 'web/src/lib/referral-examples.ts#L127-L151',
+  Task: 'web/src/lib/referral-examples.ts#L152-L186',
+  Encounter: 'web/src/lib/referral-examples.ts#L104-L126',
 } as const;
 const records = referralExamples.filter(
   (item) =>
@@ -211,11 +210,11 @@ export default function Evidence() {
                 </p>
               </div>
               <p className={styles.provenance}>
-                <a href={source + recordSource}>Selected FHIR fixture</a>
+                <CodeSource path={recordSource}>Selected FHIR fixture</CodeSource>
                 {' · '}
-                <a href={`${source}web/src/app/referral-review/shift.tsx#L7-L48`}>
+                <CodeSource path="web/src/app/referral-review/shift.tsx#L8-L49">
                   Teaching inbox documents
-                </a>
+                </CodeSource>
               </p>
             </>
           )}
@@ -246,9 +245,11 @@ export default function Evidence() {
               </dl>
               {result && <p className={styles.trialResult}>{result.rationale}</p>}
               <p className={styles.provenance}>
-                <a href={`${source}web/src/app/referral-review/shift.tsx#L49-L51`}>
+                <CodeSource path="web/src/app/referral-review/shift.tsx#L50-L58">
                   Document type and reference check
-                </a>
+                </CodeSource>
+                {' · '}
+                <CodeSource path="web/formal/Filing.lean">Filing.lean · receipt rule</CodeSource>
               </p>
             </>
           )}
@@ -286,9 +287,9 @@ export default function Evidence() {
                 Clinical review and contact with Maya remain the team’s responsibility.
               </p>
               <p className={styles.provenance}>
-                <a href={`${source}web/src/app/referral-review/shift.tsx#L64-L79`}>
+                <CodeSource path="web/src/app/referral-review/shift.tsx#L63-L74">
                   Queue decision and follow-up logic
-                </a>
+                </CodeSource>
               </p>
             </>
           )}
@@ -329,11 +330,11 @@ export default function Evidence() {
           reviewed it, or Maya attended.
         </p>
         <p className={styles.provenance}>
-          <a href={`${source}src/service/validation/service.ts#L9-L37`}>Shared validator</a>
+          <CodeSource path="src/service/validation/service.ts#L9-L37">Shared validator</CodeSource>
           {' · '}
-          <a href={`${source}web/src/lib/validation.ts#L1-L5`}>Browser entry point</a>
+          <CodeSource path="web/src/lib/validation.ts#L1-L5">Browser entry point</CodeSource>
           {' · '}
-          <a href={`${source}src/app.ts#L48-L53`}>Local API wiring</a>
+          <CodeSource path="src/app.ts#L48-L53">Local API wiring</CodeSource>
         </p>
       </details>
       {(result || trial) && (
@@ -399,9 +400,9 @@ export default function Evidence() {
             </div>
           )}
           <p className={styles.provenance}>
-            <a href={`${source}web/src/app/referral-review/shift.tsx#L7-L51`}>
+            <CodeSource path="web/src/app/referral-review/shift.tsx#L8-L58">
               Trial inputs and receipt rule
-            </a>
+            </CodeSource>
           </p>
         </details>
       )}
@@ -418,6 +419,13 @@ export default function Evidence() {
       <p className={styles.provenance}>
         The case runs on fictional records in your browser. The public demo sends no referral,
         updates no clinical system and records no real receipt.
+      </p>
+      <p className={styles.provenance}>
+        <CodeSource>Asclepius on GitHub</CodeSource>
+        {' · '}
+        <CodeSource path="web/tests/e2e/referral-review.spec.ts">
+          referral-review.spec.ts · trace and validator tests
+        </CodeSource>
       </p>
       <Link href={`/workspace/#trace?${permalink}`}>Permalink to this evidence</Link> ·{' '}
       <Link href="/referral-review/#decision-title">Return to Maya’s review note</Link>
