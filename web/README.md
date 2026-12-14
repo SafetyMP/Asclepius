@@ -45,7 +45,12 @@ repository root for local synthetic experiments on port 8787.
 | `/referral-review/` | Side-by-side letter exercise and staff time worksheet |
 | `/referral-training/compare/` | Matched group comparisons and coaching decisions |
 
-The shift has no outbound navigation. Its coaching note offers an uncoached case, a supervisor plan and replay. Its inline technical controls change a copy of the message while preserving business decisions. The [separate tools](../docs/README.md#separate-training-tools) each have a **Back to the shift** link. Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
+The coaching note offers an uncoached case, a supervisor plan and replay. The
+inline Technical controls change a copy of the message and show the resulting
+row from the [generated table](src/lib/filing.generated.ts). Source links
+and the supervisor’s SafetyMP case open in new tabs to preserve the shift.
+
+The [separate tools](../docs/training/README.md) each have a **Back to the shift** link. Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
 
 ## Verification
 
@@ -91,7 +96,7 @@ screenshots.
 
 ## Discovery and documentation
 
-The public demo and repository share the same stakeholder-first description.
+The public demo describes the training exercise. The repository README covers the TypeScript core and the separate browser package.
 See [discoverability guidance](../docs/project/DISCOVERABILITY.md) for canonical URLs,
 search metadata, and machine-readable reading aids. Public metadata describes
 an educational application; it must not imply clinical capability or certification.

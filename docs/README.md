@@ -1,32 +1,30 @@
-# Asclepius guides
+# Asclepius documentation
 
-**NOT_FOR_CLINICAL_USE.** All cases and organizations are fictional.
+[Repository setup](../README.md) · [Source map](development/source-map.md) · [Architecture decisions](adr/README.md)
 
-## Run the shift
+**NOT_FOR_CLINICAL_USE.** Use synthetic data only. The local teaching API and
+static browser app run independently.
 
-[Practice the three messages](https://safetymp.github.io/Asclepius/) with a new coordinator. Use the [trainer’s guide](training/JOURNEYS.md) to discuss where the next shift might lose work or repeat it.
+## Development
 
-Use **Try a new referral** in the coaching note. Review both letters, then compare
-the three training plans. The **Technical** panel tests a copy of Cedar’s
-message without changing any answers. Replay clears the attempt.
+| Task | Start here |
+| --- | --- |
+| Parse a request and its coordination task, run the server, or trace a validation error | [FHIR teaching API](development/teaching-api.md) |
+| Locate the library, services, adapters and test suites | [Source map](development/source-map.md) |
+| Develop, test or deploy the static app | [Web package](../web/README.md) |
+| Follow a browser filing choice into the generated table | [Filing rule and regeneration](adr/0014-referral-filing-rule.md) · [Interactive evidence inspector](https://safetymp.github.io/Asclepius/workspace/) |
+| Inspect the local authorization and audit contracts | [Patient operations](adr/0015-patient-operation-authorization.md) · [Audit chain](adr/0009-hash-chained-audit.md) |
 
 ## Separate training tools
 
-The following activities have their own examples and assumptions. **Back to the shift** opens the three-message exercise. A new tab or reload starts a new session.
+The [training index](training/README.md) groups the shift, independent exercises,
+and supervisor comparison. Use the [trainer’s guide](training/JOURNEYS.md) for
+the worked cases or the [scoring rubric](training/REFERRAL_TRANSFER.md) for a new group.
 
-- [Compare two letters](https://safetymp.github.io/Asclepius/referral-review/) in either order against Maya’s referral.
-- [Try seven new cases](https://safetymp.github.io/Asclepius/referral-training/). The [rubric](training/REFERRAL_TRANSFER.md) separates filing, ownership and evidence errors.
-- [Compare training groups](https://safetymp.github.io/Asclepius/referral-training/compare/) on shared questions. Check [staff time assumptions](https://safetymp.github.io/Asclepius/referral-review/#pilot-title) before choosing a pilot.
+## Maintenance and history
 
-## Build or inspect
-
-| Task | Guide |
-| --- | --- |
-| Check how receipt is determined | [Technical trace](https://safetymp.github.io/Asclepius/workspace/) · [Filing rule](../web/formal/Filing.lean) |
-| Run the static demo and browser tests | [Web development](../web/README.md) |
-| Find the source or inspect a decision | [Source map](development/source-map.md) · [Architecture decisions](adr/README.md) |
-| Work with the separate local server | [FHIR teaching API](development/teaching-api.md) |
-| Maintain public materials | [Scope](project/PROJECT.md) · [Discovery checks](project/DISCOVERABILITY.md) · [Screenshots](assets/README.md) |
-| Contribute | [Contributor guide](../.github/CONTRIBUTING.md) · [Conduct](../.github/CODE_OF_CONDUCT.md) · [Agent guidance](../AGENTS.md) |
-
-[Support](../.github/SUPPORT.md) · [Private security reporting](../.github/SECURITY.md) · [Design history](archive/DESIGN-PIVOT.md)
+- [Scope and limits](project/PROJECT.md) · [Discovery checks](project/DISCOVERABILITY.md) · [Screenshot inventory](assets/README.md)
+- [Contributor guide](../.github/CONTRIBUTING.md) · [Conduct](../.github/CODE_OF_CONDUCT.md) · [Agent guidance](../AGENTS.md)
+- [Support](../.github/SUPPORT.md) · [Private security reporting](../.github/SECURITY.md)
+- [Apache 2.0 license](../LICENSE) · [Attribution notice](legal/NOTICE.md)
+- [Design history](archive/DESIGN-PIVOT.md) · [Archived harness records](archive/harness/README.md)

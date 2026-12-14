@@ -49,9 +49,7 @@ for (const width of [390, 1280]) {
     await activate(page, hint);
     await expect(hint.locator('..')).toHaveAttribute('open', '');
     await activate(page, inspect);
-    await expect(
-      letter.getByText('Maya’s November 13 referral', { exact: true }),
-    ).toBeVisible();
+    await expect(letter.getByText('Maya’s November 13 referral', { exact: true })).toBeVisible();
     await expect(result).toHaveCount(0);
 
     await activate(page, track);
@@ -103,6 +101,17 @@ for (const width of [390, 1280]) {
       'href',
       /referral-examples\.ts#L/,
     );
+    const repository = 'https://github.com/SafetyMP/Asclepius';
+    await expect(page.getByRole('link', { name: 'Asclepius on GitHub' })).toHaveAttribute(
+      'href',
+      repository,
+    );
+    for (const source of await page.locator('a[href*="github.com/"]').all()) {
+      const href = await source.getAttribute('href');
+      expect(href === repository || href?.startsWith(repository + '/blob/main/')).toBe(true);
+      await expect(source).toHaveAttribute('target', '_blank');
+      await expect(source).toHaveAttribute('rel', 'noopener noreferrer');
+    }
     await activate(page, steps.getByRole('button', { name: 'Receipt rule' }));
     await expect(steps.getByRole('button', { name: 'Receipt rule' })).toHaveAttribute(
       'aria-pressed',

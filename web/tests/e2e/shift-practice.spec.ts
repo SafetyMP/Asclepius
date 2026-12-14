@@ -158,15 +158,53 @@ for (const width of [320, 390, 1280]) {
     await button('Technical · Test the filing rule').click();
     const lab = page.getByRole('region', { name: 'Technical' });
     await expect(lab.getByRole('status')).toContainText('Receipt supported');
+    await expect(lab.getByRole('heading', { level: 2 })).toBeFocused();
+    const repository = 'https://github.com/SafetyMP/Asclepius';
+    const paths = [
+      '',
+      'web/src/app/referral-review/shift.tsx#L50-L74',
+      'web/src/lib/referral-examples.ts#L127-L151',
+      'web/formal/Filing.lean',
+      'web/src/lib/filing.generated.ts',
+      'web/tests/e2e/shift-practice.spec.ts',
+      'src/app.ts#L40-L53',
+      'src/service/validation/service.ts#L9-L37',
+      'src/domain/fhir/resources/service-request.ts',
+    ];
+    const sources = lab.getByRole('link');
+    await expect(sources).toHaveCount(paths.length);
+    for (const [i, path] of paths.entries()) {
+      const source = sources.nth(i);
+      await expect(source).toHaveAttribute(
+        'href',
+        path ? repository + '/blob/main/' + path : repository,
+      );
+      await expect(source).toHaveAttribute('target', '_blank');
+      await expect(source).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+    const row = lab.getByRole('status');
+    await expect(row).toContainText('filing.consultant.current');
+    await expect(row.locator('dd')).toHaveText(['true', 'file', 'review']);
     await lab.getByLabel('Request on the message').selectOption('other');
+    await expect(row).toContainText('filing.consultant.other');
+    await expect(row.locator('dd')).toHaveText(['false', 'track', 'reopen']);
+    await expect(lab).toContainText('ServiceRequest/earlier-request');
+    await expect(lab).toContainText('makes no API calls');
+    await lab.getByLabel('Document type').selectOption('handoff');
+    await expect(row).toContainText('filing.handoff.other');
+    await expect(row.locator('dd')).toHaveText(['false', 'track', 'reopen']);
     await expect(lab.getByRole('status')).toContainText('Keep tracking');
     await button('Restore message').click();
     await expect(lab.getByRole('status')).toContainText('Receipt supported');
     await lab.getByLabel('Document type').selectOption('handoff');
     await expect(lab.getByRole('status')).toContainText('No consultant report');
+    await expect(row).toContainText('filing.handoff.current');
+    await expect(row.locator('dd')).toHaveText(['false', 'track', 'reopen']);
     await noOverflow();
     await access();
     await button('Return to shift').click();
+    await expect(sources).toHaveCount(0);
+    await expect(button('Technical · Test the filing rule')).toBeFocused();
     await expect(mentor).toHaveValue('15');
     await expect(page.getByText(/2 staff hours added/)).toBeVisible();
     await expect(page.getByRole('button', { name: /print|download|export/i })).toHaveCount(0);
