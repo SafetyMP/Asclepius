@@ -59,6 +59,7 @@
     "format": "biome format --write src tests",
     "format:check": "biome format src tests",
     "test": "vitest run",
+    "referral": "node --experimental-strip-types scripts/referral-transfer.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "gate": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",

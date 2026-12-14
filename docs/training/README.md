@@ -23,6 +23,11 @@ answers. No clinical system receives any data.
 
 ## Choose a separate exercise
 
+Use **More training tools** below the current activity. The links open independent tabs,
+so a trainer can inspect another exercise without replacing the current shift.
+The working exercises use fixed cases. Group comparisons and time estimates
+illustrate what a pilot could measure. A delayed trial with new cases is still needed.
+
 | Question | Exercise |
 | --- | --- |
 | Which letter resolves the open request? | [Compare two letters](https://safetymp.github.io/Asclepius/referral-review/) in either order. |

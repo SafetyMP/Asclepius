@@ -395,6 +395,8 @@ const areas: Area[] = [
     summary:
       'The Node CLI shares the browser rubric. It reads versioned local JSON responses and writes JSON to standard output. Choose a mode to inspect its contract.',
     cases: {
+      'Help and sample groups': () =>
+        'npm run referral -- --help lists the commands. Use --example missing to compute a comparison with just six shared packets and no shared report opportunity.',
       'List packets': () =>
         'With no arguments the CLI returns the exercise version, seven packets and allowable choices without target fields.',
       '--score': () =>

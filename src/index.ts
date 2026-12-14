@@ -30,8 +30,15 @@ export type {
 } from '@/domain/fhir/operation-outcome';
 // Synthetic education only; no clinical or operational workflow is performed.
 export {
+  compareReferralGroups,
+  comparisonExample,
+  dispositions,
+  evidenceTypes,
+  owners,
   REFERRAL_TRANSFER_VERSION,
+  type ReferralSelection,
   referralCases,
+  scoreReferralFile,
   scoreReferralTransfer,
 } from '@/domain/referral-training/transfer';
 export { NOT_FOR_CLINICAL_USE, SAFETY_BANNER } from '@/domain/safety';

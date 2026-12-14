@@ -62,6 +62,13 @@ local and use synthetic data only.
 
 ### Training and browser tools
 
+Open [More training tools](web/src/components/layout/training-tools.tsx) below any
+exercise to launch another in a separate tab. [Navigation tests](web/tests/e2e/training-tools.spec.ts)
+check all five destinations and confirm that the original shift stays intact.
+The exercises are usable today. Time estimates and group attempts are illustrative.
+Whether practice changes performance on fresh cases still needs a supervised study.
+
+
 | Function | Implementation | Verification |
 | --- | --- | --- |
 | Reconcile a referral | [Three-message shift](web/src/app/shift-practice.tsx), [filing rule](web/src/app/referral-review/shift.tsx), [fresh case and training budget](web/src/app/mentor.tsx) | [All eight filing sequences](web/tests/e2e/shift-practice.spec.ts) |
@@ -87,20 +94,43 @@ The development server uses port 3200. The [web guide](web/README.md)
 covers the Pages subpath. The training examples use fictional attempts and
 public answers. They cannot certify a learner or measure training effectiveness.
 
+## Use the scoring library and CLI
+
+With Node 22.23 or later, compare the example groups without preparing files.
+
+```sh
+npm run referral -- --help
+npm run --silent referral -- --example missing
+```
+
+The same comparison is available from the built package. Try `same`, `missing`
+or `unequal`. In the missing example, only six packets are shared. Neither
+group has an opportunity to miss a report on those six.
+
+```js
+import { comparisonExample, compareReferralGroups, scoreReferralFile } from 'asclepius'
+
+const { guide, walkthrough } = comparisonExample('missing')
+const report = compareReferralGroups(guide, walkthrough)
+console.log(report.coverage, report.sharedPackets) // partial 6
+console.log(scoreReferralFile(guide[0]).totals.unsupportedReceipts) // 1
+```
+
+For your own synthetic attempts, use the exported `ReferralSelection` type
+and `dispositions`, `owners` and `evidenceTypes` choice maps. The
+[input contract](docs/training/REFERRAL_TRANSFER.md) documents `--score`
+and `--compare … --against …`, including version and file size checks.
+
 ## Additional checks
 
 From the repository root, use `npm test -- tests/integration/http-validation.test.ts`
 for a focused check, `npm run test:coverage` for coverage and `npm run docs:check`
 for local links. [CI](.github/workflows/ci.yml) runs the core gate on Node 22, 24 and 26.
 
-- **Offline scoring** · With Node 22.23 or later, run
-  `node --experimental-strip-types scripts/referral-transfer.ts` to list packets.
-  See the [input contract](docs/training/REFERRAL_TRANSFER.md) for `--score`
-  and `--compare … --against …`. Only independently prepared fictional files belong here.
 - **Lean** · With Elan installed, run [the patient check](scripts/check-patient-access.sh)
   and [the audit check](scripts/check-audit-chain.sh). Follow the [filing rule check](docs/adr/0014-referral-filing-rule.md)
   to compare the generated table with the browser copy. These checks cover the
-  specified decisions, not fixture accuracy or real delivery.
+  specified decisions. Fixture accuracy and actual delivery remain outside their scope.
 - **Repository health** · [Verification helper](scripts/verify.sh) and [optional Scorecard report](scripts/oss-scorecard.sh)
   cover local engineering checks. See the [source map](docs/development/source-map.md)
   and [architecture records](docs/adr/README.md) for design limits.

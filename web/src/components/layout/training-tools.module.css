@@ -1,0 +1,50 @@
+.tools {
+  max-width: 56rem;
+  margin: 0 auto 1rem;
+  padding: 0 1rem;
+  color: var(--foreground);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.tools summary {
+  width: fit-content;
+  padding: 0.75rem;
+  margin: auto;
+  color: var(--clinic-blue);
+  cursor: pointer;
+  font-weight: 650;
+}
+.tools details[open] {
+  padding: 0.65rem 1rem 1rem;
+  background: white;
+  border: 1px solid var(--clinic-line);
+  border-radius: 1rem;
+}
+.tools ul {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+.tools li {
+  border-top: 1px solid var(--clinic-line);
+  padding: 0.65rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+}
+.tools a {
+  display: inline-block;
+  color: var(--clinic-blue);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  min-height: 1.7rem;
+}
+.tools span {
+  color: var(--clinic-slate);
+  font-size: 0.85rem;
+}
+.tools li p {
+  flex-basis: 100%;
+}
