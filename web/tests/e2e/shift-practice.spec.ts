@@ -117,6 +117,8 @@ for (const width of [320, 390, 1280]) {
     await expect(page.getByText(/same total time/)).toBeVisible();
     await button('Try a one-page guide').click();
     await expect(page.getByText(/2 staff hours freed/)).toBeVisible();
+    const budget = page.getByRole('region', { name: 'Supervisor decision' }).getByRole('status');
+    await expect(budget).toContainText('Today20 hProposed18 h');
     await button('Retry these letters').click();
     await expect(page.getByRole('region', { name: 'Supervisor decision' })).toHaveCount(0);
     await chooseLetters(false);
@@ -127,6 +129,18 @@ for (const width of [320, 390, 1280]) {
     const mentor = page.getByRole('slider', { name: 'Mentor minutes' });
     for (let i = 0; i < 5; i++) await mentor.press('ArrowRight');
     await expect(page.getByText(/2 staff hours added/)).toBeVisible();
+    await expect(budget).toContainText('Today20 hProposed22 h');
+    await expect(budget).toContainText('Session time · 16 h');
+    await expect(budget).toContainText('Setup · 6 h');
+    expect(
+      await mentor.evaluate((input) => {
+        const amount = input.parentElement?.querySelector('b');
+        if (!amount) return false;
+        const style = getComputedStyle(input);
+        const margin = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        return input.getBoundingClientRect().top - margin > amount.getBoundingClientRect().bottom;
+      }),
+    ).toBe(true);
     await button('Technical · Test the filing rule').click();
     const lab = page.getByRole('region', { name: 'Technical' });
     await expect(lab.getByRole('status')).toContainText('Receipt supported');

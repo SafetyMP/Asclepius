@@ -39,7 +39,11 @@ function PlanReview({ firstPass }: { firstPass: boolean }) {
   const baseline = options.mentor.learner + options.mentor.mentor;
   const inputs = times[plan ?? 'mentor'];
   const delta = baseline - inputs.learner - inputs.mentor;
-  const minutes = delta * cohort - inputs.setup * 60;
+  const today = baseline * cohort;
+  const learning = (inputs.learner + inputs.mentor) * cohort;
+  const setup = inputs.setup * 60;
+  const minutes = today - learning - setup;
+  const scale = Math.max(today, learning + setup);
   return (
     <section className={s.plan} aria-label="Supervisor decision">
       <p className={s.eyebrow}>Supervisor · Next intake</p>
@@ -110,12 +114,28 @@ function PlanReview({ firstPass }: { firstPass: boolean }) {
                   (minutes > 0 ? 'freed' : 'added') +
                   ' in year one'}
             </strong>
-            <p>
-              {cohort} learners × {inputs.learner + inputs.mentor} minutes together, plus{' '}
-              {inputs.setup} setup hours. That totals{' '}
-              {hour(cohort * (inputs.learner + inputs.mentor) + inputs.setup * 60)} hours against{' '}
-              {hour(cohort * baseline)} today.
-            </p>
+
+            <div className={s.budget}>
+              {(
+                [
+                  ['Today', today, 0],
+                  ['Proposed', learning, setup],
+                ] as const
+              ).map(([label, sessions, prep]) => (
+                <div className={s.row} key={label}>
+                  <span>{label}</span>
+                  <div className={s.track} aria-hidden="true">
+                    <span style={{ width: (100 * sessions) / scale + '%' }} />
+                    <span style={{ width: (100 * prep) / scale + '%' }} />
+                  </div>
+                  <b>{hour(sessions + prep)} h</b>
+                </div>
+              ))}
+              <div className={s.key}>
+                <span>Session time · {hour(learning)} h</span>
+                <span>Setup · {inputs.setup} h</span>
+              </div>
+            </div>
             <p>
               {delta > 0
                 ? inputs.setup

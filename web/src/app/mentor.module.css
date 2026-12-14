@@ -126,6 +126,57 @@
   width: 100%;
   height: 2rem;
   accent-color: var(--clinic-blue);
+  margin: 0.45rem 0 0;
+}
+.controls input:focus-visible {
+  outline-offset: 1px;
+  border-radius: 0.3rem;
+}
+.budget {
+  margin: 0.85rem 0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 5.2em minmax(0, 1fr) 5em;
+  gap: 0.6rem;
+  margin: 0.42rem 0;
+}
+.row b {
+  text-align: right;
+}
+.track {
+  display: flex;
+  overflow: hidden;
+  height: 0.9rem;
+  border-radius: 0.3rem;
+  background: #e3edf8;
+}
+.track span:first-child,
+.key span:first-child::before {
+  background: var(--clinic-blue);
+}
+.track span:last-child,
+.key span:last-child::before {
+  background: repeating-linear-gradient(135deg, #ae3a32 0 3px, #ee7669 3px 6px);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.86rem;
+  color: var(--clinic-slate);
+}
+.key span::before {
+  display: inline-block;
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 0.16rem;
+  vertical-align: middle;
 }
 .net {
   border-left: 5px solid var(--clinic-coral);
