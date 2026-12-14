@@ -25,7 +25,13 @@ npm run dev
 ```
 
 The gate checks formatting, lint, types, tests and the build. The local API
-defaults to port 8787 and in-memory storage. [Parse two fixtures without a server](docs/development/teaching-api.md#parse-the-referral-fixtures)
+defaults to port 8787 and in-memory storage. For protected requests, use the
+local teaching issuer at `POST /auth/token` in development and send the
+resulting token as a bearer token. The [HTTP reference](docs/development/teaching-api.md#http-reference)
+maps routes to supported operations. The [authorization tests](tests/integration/http-auth.test.ts)
+show examples of accepted and rejected scopes using synthetic data.
+
+[Parse two fixtures without a server](docs/development/teaching-api.md#parse-the-referral-fixtures)
 to see how a completed handoff can reference an active request.
 
 ## Architecture
