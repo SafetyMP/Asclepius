@@ -1,6 +1,7 @@
 import { closeSync, constants, fstatSync, openSync, readSync } from 'node:fs';
 import {
   compareReferralGroups,
+  comparisonExample,
   dispositions,
   evidenceTypes,
   owners,
@@ -37,7 +38,30 @@ function readResponse(file: string): string {
 
 const args = process.argv.slice(2);
 try {
-  if (args.length === 0) {
+  if (args.length === 1 && (args[0] === '--help' || args[0] === '-h')) {
+    console.log(`Asclepius · Referral practice · NOT_FOR_CLINICAL_USE
+Synthetic practice only. Local scoring, no API connection or uploads.
+
+npm run referral                         List seven packets and allowed choices as JSON
+npm run referral -- --example same       Equal totals, different filing errors
+npm run referral -- --example missing    No shared report opportunity
+npm run referral -- --example unequal    Compare different group sizes
+npm run referral -- --score FILE         Score one versioned response file
+npm run referral -- --compare FILE... --against FILE...
+
+Use --silent with npm for machine-readable output, e.g. npm run --silent referral -- --example same
+Each group takes 1–50 distinct local files, up to ${MAX_BYTES} bytes per file.
+Version ${REFERRAL_TRANSFER_VERSION}. Use only fictional choices.
+Examples use constructed attempts. A missing opportunity has no error rate.
+See docs/training/REFERRAL_TRANSFER.md for the response format and limits.`);
+  } else if (args.length === 2 && args[0] === '--example') {
+    const mode = args[1];
+    if (mode !== 'same' && mode !== 'missing' && mode !== 'unequal') {
+      throw new Error('Choose same, missing or unequal. Run --help for examples.');
+    }
+    const { guide, walkthrough } = comparisonExample(mode);
+    console.log(JSON.stringify(compareReferralGroups(guide, walkthrough), null, 2));
+  } else if (args.length === 0) {
     console.log(
       JSON.stringify(
         {
@@ -66,7 +90,7 @@ try {
     console.log(JSON.stringify(comparison, null, 2));
   } else {
     throw new Error(
-      'Use no arguments, --score RESPONSES.json, or --compare GUIDE_FILES... --against WALKTHROUGH_FILES...',
+      'Run --help for listing, --example, --score and --compare usage.',
     );
   }
 } catch (error) {

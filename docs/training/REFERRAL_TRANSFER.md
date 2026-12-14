@@ -36,6 +36,12 @@ Select **Review early filings** and **Review missed reports** to see the two coa
 
 ### Run a local comparison
 
+Use `npm run referral -- --help` to list modes. Try
+`npm run --silent referral -- --example same`, then change `same` to `missing`
+or `unequal`. These modes run the same scorer as the educator view without
+reading files. The [library example](../../README.md#use-the-scoring-library-and-cli)
+shows the equivalent call from a Node program.
+
 Use Node.js 22.23 or later. This separate command takes independently prepared fictional responses. Use the version from the case list above and a `responses` array of entries containing `id`, `disposition`, `owner` and `evidence` from its allowed codes. Keep the JSON files in a private directory outside the checkout. Use generic file names. Never add names, identifiers or clinical data. From the checkout, replace the paths below with your local choices files.
 
 ```sh

@@ -4,7 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { comparisonExample, REFERRAL_TRANSFER_VERSION } from './transfer';
+import {
+  compareReferralGroups,
+  comparisonExample,
+  REFERRAL_TRANSFER_VERSION,
+  scoreReferralFile,
+} from '../../index';
 
 const script = fileURLToPath(new URL('../../../scripts/referral-transfer.ts', import.meta.url));
 const cli = (...args: string[]) =>
@@ -15,6 +20,22 @@ const cli = (...args: string[]) =>
   );
 
 describe('referral transfer CLI', () => {
+  it('explains local scope and compares authored examples through the public scorer', () => {
+    const help = cli('--help');
+    expect(help.status).toBe(0);
+    expect(help.stdout).toContain('NOT_FOR_CLINICAL_USE');
+    expect(help.stdout).toContain('--compare FILE... --against FILE...');
+    expect(help.stdout).toContain('--score FILE');
+    for (const name of ['same', 'missing', 'unequal'] as const) {
+      expect(help.stdout).toContain(`--example ${name}`);
+      const { guide, walkthrough } = comparisonExample(name);
+      const run = cli('--example', name);
+      expect(run.status, run.stderr).toBe(0);
+      expect(JSON.parse(run.stdout)).toEqual(compareReferralGroups(guide, walkthrough));
+      expect(scoreReferralFile(guide[0]).totals.unsupportedReceipts).toBe(1);
+    }
+    expect(cli('--example', 'unknown').status).toBe(2);
+  });
   it('exports seven packets without targets', () => {
     const result = cli();
     expect(result.status, result.stderr).toBe(0);

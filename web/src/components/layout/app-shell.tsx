@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Activity, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { TrainingTools } from './training-tools';
 import { StudyProvider } from '@/app/referral-review/shift';
 import styles from '@/app/referral-review/case.module.css';
 
@@ -37,6 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
+        <TrainingTools />
         <footer className="safety-footer">
           <ShieldCheck size={16} aria-hidden />
           <span>

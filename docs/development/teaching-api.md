@@ -54,6 +54,23 @@ both produce HTTP 200 responses for that operation. Inspect the returned
 `OperationOutcome.issue` entries to distinguish the failures. The same test
 also covers the separate create path, which rejects profile violations with HTTP 422.
 
+## HTTP reference
+
+The [Hono app](../../src/adapter/http/app.ts) uses the configured authentication
+and audit middleware. The local teaching setup operates on synthetic data only.
+Use the linked in-process tests to inspect requests without issuing live tokens or
+starting services. The examples do not establish production readiness.
+
+| Route family | Working behavior | Scope and tests |
+| --- | --- | --- |
+| `POST /auth/token` | A non-production teaching issuer signs a JWT. | Disabled in production mode. [Auth and scope tests](../../tests/integration/http-auth.test.ts) |
+| `POST /:type`, `GET`, `PUT`, `DELETE /:type/:id` | Resource creation, reads, versioned writes and soft deletion | [Supported types](../../src/domain/fhir/union.ts) · [Request and header checks](../../tests/integration/http-crud.test.ts) |
+| `GET /:type/:id/_history/:vid` and `_history` on instances or types | Version-specific reads and newest-first Bundles | Type history excludes soft-deleted IDs. [History tests](../../tests/integration/http-history.test.ts) |
+| `GET /:type`, `POST /:type/_search` | Query strings or form data, typed filters, reference chains and pagination | [Search subset](../../tests/integration/http-search.test.ts) · [Patient scope limits](../../tests/integration/http-patient-binding.test.ts) |
+| `POST /:type/$validate` | Return an OperationOutcome without storing the record | Structural checks and three profile rules only. [Validation tests](../../tests/integration/http-validation.test.ts) |
+| `POST /cds-services/:id` | Collect example cards for synthetic patient context | All registered rules run regardless of service ID. [Route tests](../../tests/integration/http-cds.test.ts) |
+| `POST /MedicationRequest/$check-interactions` | Check active codes against an incomplete sample | No clinical safety conclusions. [Route tests](../../tests/integration/http-ddi.test.ts) |
+
 ## Implementation
 
 [The composition root](../../src/app.ts) wires adapters to the service ports.
