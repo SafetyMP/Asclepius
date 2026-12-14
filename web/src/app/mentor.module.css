@@ -82,7 +82,7 @@
   padding: 0.4rem;
   margin-top: 0.25rem;
   background: white;
-  border: 1px solid #5270aa;
+  border: 1px solid var(--clinic-control);
   border-radius: 0.5rem;
 }
 .letters fieldset:disabled select {
@@ -218,7 +218,7 @@
 }
 .technical > button[aria-expanded] {
   background: transparent;
-  border-color: var(--clinic-line);
+  border-color: var(--clinic-control);
   color: var(--clinic-blue);
   margin: auto;
 }

@@ -18,7 +18,7 @@
   font-weight: 500;
   background: white;
   color: var(--foreground);
-  border: 1px solid #5270aa;
+  border: 1px solid var(--clinic-control);
   border-radius: 0.5rem;
   margin-top: 0.32rem;
   padding: 0.45rem;
