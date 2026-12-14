@@ -5,22 +5,22 @@
 /* A ruled teaching sheet keeps both document identities visible during comparison. */
 .sheet {
   background: #fff;
-  border: 1px solid #bdcfc5;
-  border-top: 5px solid #245f4e;
-  box-shadow: 0 3px 0 #e4ebe6;
+  border: 1px solid var(--clinic-line);
+  border-top: 5px solid var(--clinic-blue);
+  box-shadow: 0 3px 0 #dceafe;
 }
 .sheet {
   padding: clamp(1rem, 2.5vw, 2rem);
 }
 .documentLabel {
-  color: #375e4f;
+  color: var(--clinic-slate);
   font: 650 0.82rem / 1.4 var(--font-geist-mono);
   text-transform: uppercase;
   letter-spacing: 0.055em;
 }
 .sheetHeader h1 {
-  color: #183e32;
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans);
   font-weight: 500;
   letter-spacing: -0.03em;
 }
@@ -62,7 +62,7 @@
 }
 .shiftBrief {
   margin-top: 1.5rem;
-  border-top: 1px solid #bccdc3;
+  border-top: 1px solid var(--clinic-line);
   padding-top: 1.15rem;
 }
 .shiftBrief p + p,
@@ -71,14 +71,12 @@
 }
 .sheetHeader .handoff {
   padding: 1rem;
-  background: #f1f6ee;
+  background: var(--clinic-sky);
   border-radius: 0.5rem;
 }
 .casePage .document h3 {
   margin: 0.3rem 0;
-  font:
-    600 1.3rem / 1.25 Georgia,
-    serif;
+  font: 600 1.3rem / 1.25 var(--font-geist-sans);
 }
 .guidance {
   margin: 1rem 0 0.5rem;
@@ -91,16 +89,14 @@
 .disclosure {
   width: fit-content;
   cursor: pointer;
-  color: #245f4e;
+  color: var(--clinic-blue);
   font-weight: 650;
 }
 .guidance .recordGrid {
   margin-top: 1rem;
 }
 .disclosure {
-  font:
-    600 1.25rem / 1.4 Georgia,
-    serif;
+  font: 600 1.25rem / 1.4 var(--font-geist-sans);
 }
 .disclosure + p {
   margin-top: 0.8rem;
@@ -120,7 +116,7 @@
   margin-top: 0.6rem;
 }
 .queueButtons button {
-  border: 1px solid #5b7868;
+  border: 1px solid var(--clinic-slate);
   border-radius: 0.3rem;
   min-height: 44px;
   padding: 0.5rem 1rem;
@@ -128,7 +124,7 @@
 }
 .queueButtons button[aria-pressed="true"] {
   color: #fff;
-  background: #245f4e;
+  background: var(--clinic-blue);
 }
 .assessment code {
   overflow-wrap: anywhere;
@@ -136,7 +132,7 @@
 .assessment .boundary,
 .comparison {
   margin-top: 0.7rem;
-  border-top: 1px solid #a9beb3;
+  border-top: 1px solid var(--clinic-line);
   padding-top: 0.6rem;
 }
 .comparison p {
@@ -158,37 +154,37 @@
   margin-top: 0.35rem;
 }
 .inboxPicker .receipt {
-  border: 1px solid #b5c9be;
+  border: 1px solid var(--clinic-line);
   padding: 0.35rem 0.65rem;
   border-radius: 0.25rem;
   font-size: 0.91rem;
 }
 .inboxPicker .receipt:has(input:checked) {
-  background: #e3f0e8;
-  border-color: #2c6853;
+  background: #dceafe;
+  border-color: var(--clinic-blue);
 }
 .matchPair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid #b6c7bd;
-  border-bottom: 1px solid #b6c7bd;
+  border-top: 1px solid var(--clinic-line);
+  border-bottom: 1px solid var(--clinic-line);
 }
 .document {
   padding: 0.95rem 1rem;
   background: #f7f9f7;
 }
 .document + .document {
-  border-left: 1px dashed #a4bbae;
-  background: #ecf3ed;
+  border-left: 1px dashed var(--clinic-line);
+  background: var(--clinic-sky);
 }
 .document dl {
   margin: 0.8rem 0;
-  border-block: 1px solid #c6d5cb;
+  border-block: 1px solid var(--clinic-line);
   padding: 0.5rem 0;
 }
 .document dt {
   font-size: 0.84rem;
-  color: #425d50;
+  color: var(--clinic-slate);
 }
 .document dd {
   margin: 0;
@@ -199,12 +195,10 @@
 }
 .casePage .document h2 {
   margin: 0.3rem 0 0.2rem;
-  font:
-    600 1.35rem / 1.2 Georgia,
-    serif;
+  font: 600 1.35rem / 1.2 var(--font-geist-sans);
 }
 .document > p:last-child {
-  color: #3b5146;
+  color: var(--clinic-slate);
   font-size: 0.95rem;
 }
 .queueEntry {
@@ -223,7 +217,7 @@
   }
   .document + .document {
     border-left: 0;
-    border-top: 1px dashed #a4bbae;
+    border-top: 1px dashed var(--clinic-line);
   }
   .document dl {
     margin: 0.45rem 0;
@@ -347,7 +341,7 @@
 .studyShell {
   min-height: 100vh;
   color: var(--foreground);
-  background: #f4f6f1;
+  background: var(--clinic-sky);
 }
 .studyShell main {
   max-width: 74rem;
@@ -365,7 +359,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem max(1rem, calc((100vw - 70rem) / 2));
-  border-bottom: 1px solid #b6c7bd;
+  border-bottom: 1px solid var(--clinic-line);
   background: white;
 }
 .masthead nav,
@@ -375,7 +369,7 @@
   gap: 1rem;
 }
 .masthead a {
-  color: #245f4e;
+  color: var(--clinic-blue);
   font-weight: 600;
 }
 .masthead nav a {
@@ -383,10 +377,11 @@
 }
 .masthead .wordmark {
   gap: 0.4rem;
-  font:
-    600 1.4rem / 1.1 Georgia,
-    serif;
+  font: 750 1.4rem / 1.1 var(--font-geist-sans);
   letter-spacing: -0.02em;
+}
+.masthead .wordmark svg {
+  color: #cd5149;
 }
 .sheetHeader {
   display: grid;
@@ -395,7 +390,7 @@
   align-items: center;
 }
 .handoff {
-  color: #2d5848;
+  color: var(--foreground);
   margin: 0;
 }
 .handoff svg {
@@ -423,8 +418,8 @@
   justify-content: center;
   margin: 0 0 0.6rem;
   border: 1px solid #829e8c;
-  color: #245443;
-  background: #eaf2eb;
+  color: var(--foreground);
+  background: var(--clinic-sky);
   border-radius: 50%;
 }
 .record:not(:last-child)::after {
@@ -438,7 +433,7 @@
 }
 .timeChart {
   margin: 1.1rem 0;
-  border-block: 1px solid #becdc2;
+  border-block: 1px solid var(--clinic-line);
   padding: 0.7rem 0;
 }
 .timeChart figcaption {
@@ -456,14 +451,14 @@
   margin: 0.5rem 0;
 }
 .barTrack {
-  background: #d7e2d9;
+  background: #dceafe;
   width: 100%;
   height: 0.55rem;
 }
 .barTrack i {
   display: block;
   height: 100%;
-  background: #2c6754;
+  background: var(--clinic-blue);
 }
 .timeChart > div:last-child .barTrack i {
   background: repeating-linear-gradient(135deg, #6b6047 0 3px, #d6cba7 3px 6px);
@@ -472,9 +467,7 @@
   max-width: 55rem;
 }
 .guide h1 {
-  font:
-    500 clamp(2rem, 4vw, 3rem) / 1.1 Georgia,
-    serif;
+  font: 650 clamp(2rem, 4vw, 3rem) / 1.1 var(--font-geist-sans);
   margin: 0.5rem 0;
 }
 .guide details {
@@ -548,7 +541,7 @@
   font: 1rem var(--font-geist-mono);
 }
 .citation input:disabled {
-  background: #f1f3f1;
+  background: var(--clinic-sky);
 }
 .actionChoice {
   display: inline-flex;
@@ -566,7 +559,7 @@
 .assessment {
   margin-top: 1rem;
   padding: 1rem;
-  background: #eaf3ee;
+  background: var(--clinic-sky);
   border-left: 3px solid var(--primary);
 }
 .assessment dl {
@@ -612,8 +605,8 @@
 .inspector section {
   padding: 0.85rem 1rem;
   background: #fff;
-  border: 1px solid #ccd9d0;
-  border-left: 3px solid #52836c;
+  border: 1px solid var(--clinic-line);
+  border-left: 3px solid var(--clinic-blue);
 }
 .inspector h2 {
   margin: 0 0 0.4rem;
@@ -668,18 +661,18 @@
   border-radius: 4px;
 }
 .trials button[aria-pressed="true"] {
-  background: #e0eee5;
-  border-color: #315c49;
+  background: #dceafe;
+  border-color: var(--clinic-blue);
   font-weight: 650;
 }
 .trialResult {
-  border-left: 3px solid #38715a;
-  background: #edf5ef;
+  border-left: 3px solid var(--clinic-blue);
+  background: var(--clinic-sky);
   padding: 0.55rem 0.75rem;
 }
 .provenance {
   font-size: 0.88rem;
-  color: #405648;
+  color: var(--clinic-slate);
 }
 @media (max-width: 560px) {
   .trace > div {

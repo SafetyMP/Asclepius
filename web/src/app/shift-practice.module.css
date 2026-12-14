@@ -1,36 +1,35 @@
 .session {
   font-size: 1rem;
-  color: #183d37;
+  color: var(--foreground);
   line-height: 1.45;
-  --forest: #104840;
-  --paper: #fffefa;
+  --desk-blue: #cfe5ff;
+  --paper: white;
 }
 .intro {
   margin: 1rem 0 1.8rem;
 }
 .label {
-  font: 700 0.77rem / 1.4 var(--font-geist-mono);
-  color: #30635a;
+  font: 700 0.74rem / 1.4 var(--font-geist-sans);
+  color: var(--clinic-blue);
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 .intro h1,
 .session h2 {
-  font:
-    500 clamp(2.15rem, 4.8vw, 4.2rem) / 1.05 Georgia,
-    serif;
+  font: 680 clamp(1.95rem, 4.5vw, 3.9rem) / 1.08 var(--font-geist-sans);
   letter-spacing: -0.04em;
   margin: 0.55rem 0 0.7rem;
 }
 .intro p:last-child {
-  max-width: 80ch;
+  color: var(--clinic-slate);
+  max-width: 74ch;
   font-size: 1.12rem;
 }
 .desk,
 .results {
   background: var(--paper);
   border-radius: 1.25rem;
-  box-shadow: 0 4px 15px #143a3120;
+  box-shadow: 0 4px 15px #29578620;
 }
 .desk {
   display: grid;
@@ -43,12 +42,12 @@
   min-width: 0;
 }
 .log {
-  background: var(--forest);
+  background: var(--desk-blue);
   border-radius: 1.25rem 0 0 1.25rem;
-  color: white;
+  color: var(--foreground);
 }
 .log .label {
-  color: #b6e0d7;
+  color: var(--clinic-blue);
 }
 .face,
 .meta,
@@ -60,12 +59,11 @@
   gap: 0.65rem;
 }
 .face {
-  gap: 1.3rem;
+  gap: 1rem;
 }
 .face strong {
-  font:
-    500 3.7rem / 1.1 Georgia,
-    serif;
+  font: 550 clamp(2.6rem, 4vw, 3.45rem) / 1.1 var(--font-geist-sans);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
 }
 .log ol {
@@ -73,15 +71,15 @@
   justify-content: space-between;
   margin: 1.5rem 0;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #659a8e;
+  border-bottom: 1px solid #93b3de;
 }
 .log li {
   font: 0.87rem var(--font-geist-mono);
-  color: #bee4dc;
+  color: var(--clinic-slate);
   gap: 0.3rem;
 }
 .log li[aria-current] {
-  color: #ffdf9a;
+  color: var(--foreground);
   font-weight: 700;
 }
 .log li span {
@@ -92,12 +90,12 @@
   line-height: 1.4rem;
 }
 .log li[aria-current] span {
-  background: #ffdf9a;
-  border-color: #ffdf9a;
-  color: #104840;
+  background: var(--clinic-blue);
+  border-color: var(--clinic-blue);
+  color: white;
 }
 .session h2 {
-  font-size: clamp(1.9rem, 3.1vw, 2.6rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
 }
 .session code {
   display: block;
@@ -106,14 +104,17 @@
   margin-top: 0.35rem;
 }
 .log code {
-  color: #ffdf9a;
+  color: var(--foreground);
   margin-top: 0.7rem;
 }
 .meta {
-  color: #31675f;
+  color: var(--clinic-blue);
   font-weight: 600;
   font-size: 0.94rem;
   margin-bottom: 1rem;
+}
+.meta svg {
+  color: #c4453e;
 }
 .meta span {
   margin-left: auto;
@@ -121,8 +122,8 @@
 .reference {
   padding: 0.8rem 1.1rem;
   margin: 1rem 0 1.35rem;
-  background: #f9f0d8;
-  border-left: 4px solid #d59c37;
+  background: #fff3f0;
+  border-left: 4px solid var(--clinic-coral);
   font-size: 0.89rem;
 }
 .session h3 {
@@ -132,10 +133,10 @@
   min-height: 3rem;
   padding: 0.55rem 1rem;
   justify-content: center;
-  background: var(--forest);
-  border: 1px solid var(--forest);
+  background: var(--clinic-blue);
+  border: 1px solid var(--clinic-blue);
   color: white;
-  border-radius: 0.5rem;
+  border-radius: 0.85rem;
   font-weight: 600;
 }
 .actions {
@@ -144,17 +145,17 @@
 }
 .actions button:nth-child(2) {
   background: transparent;
-  color: var(--forest);
+  color: var(--clinic-blue);
 }
 .session button:hover {
-  box-shadow: 0 0 0 2px #327f73;
+  box-shadow: 0 0 0 2px var(--clinic-blue);
 }
 .session button:disabled {
   opacity: 0.7;
 }
 .small {
   font-size: 0.9rem;
-  color: #49655f;
+  color: var(--clinic-slate);
   max-width: 62ch;
 }
 .feedback p {
@@ -173,7 +174,7 @@
 }
 .next a {
   text-decoration: underline;
-  color: #17624e;
+  color: var(--clinic-blue);
   text-underline-offset: 0.2em;
 }
 .results {
@@ -193,14 +194,14 @@
 .results td,
 .results th {
   padding: 0.6rem;
-  border-bottom: 1px solid #b2cbc0;
+  border-bottom: 1px solid var(--clinic-line);
   text-align: center;
 }
 .results th:first-child {
   text-align: left;
 }
 .results tbody tr:first-child {
-  background: #e0eee4;
+  background: #dceafe;
   font-weight: bold;
 }
 .results h3 {
@@ -209,7 +210,7 @@
 .note {
   display: grid;
   grid-template-columns: 8rem 1fr;
-  border-top: 1px solid #ceded6;
+  border-top: 1px solid var(--clinic-line);
   margin: 0.5rem 0;
   padding: 0.7rem 0;
 }
@@ -232,17 +233,31 @@
     margin: 0 0 1rem;
   }
   .intro p:last-child {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
   }
   .face {
+    position: absolute;
+    right: 1rem;
+    top: 3.65rem;
+  }
+  .face svg {
+    width: 3rem;
+    height: 3rem;
+  }
+  .face > div {
     display: none;
   }
+  .log {
+    position: relative;
+  }
+
   .log ol {
     margin: 0 0 0.5rem;
     padding-bottom: 0.5rem;
   }
   .log h2 {
     font-size: 1.45rem;
+    padding-right: 3rem;
     margin: 0.25rem 0;
   }
   .session {

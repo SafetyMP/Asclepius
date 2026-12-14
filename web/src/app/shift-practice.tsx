@@ -115,21 +115,21 @@ function Clock({ time }: { time: string }) {
   const [h, m] = time.split(':').map(Number);
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" width="104" height="104">
-      <circle cx="50" cy="50" r="49" fill="#ffefc8" />
+      <circle cx="50" cy="50" r="48" fill="white" stroke="#648bca" strokeWidth="3" />
       {Array.from({ length: 60 }, (_, i) => (
         <path
           key={i}
           d={i % 5 ? 'M50 6v3' : 'M50 6v8'}
-          stroke="#15544c"
+          stroke="#325393"
           strokeWidth={i % 5 ? 0.8 : 2.5}
           transform={`rotate(${i * 6} 50 50)`}
         />
       ))}
-      <g stroke="#153b36" strokeWidth="4" strokeLinecap="round">
+      <g stroke="#21355a" strokeWidth="4" strokeLinecap="round">
         <path d="M50 50V28" transform={`rotate(${h * 30 + m / 2} 50 50)`} />
-        <path d="M50 50V17" transform={`rotate(${m * 6} 50 50)`} />
+        <path stroke="#d5564b" d="M50 50V17" transform={`rotate(${m * 6} 50 50)`} />
       </g>
-      <circle cx="50" cy="50" r="4" fill="#b04118" />
+      <circle cx="50" cy="50" r="4" fill="#d5564b" />
     </svg>
   );
 }
@@ -167,8 +167,8 @@ export function ShiftPractice() {
         <p className={s.label}>Referral training · Fictional shift</p>
         <h1>When can you stop calling Cedar?</h1>
         <p>
-          You coordinate Willow’s referrals. Close a request too soon and it disappears from
-          follow-up. Wait too long and staff chase a report twice.
+          You coordinate referrals at Willow Clinic. Close too early and Maya’s unanswered request
+          drops off the list. Wait too long and staff chase the same report twice.
         </p>
       </header>
       {item ? (
@@ -250,7 +250,8 @@ export function ShiftPractice() {
                   ))}
                 </div>
                 <p className={s.small}>
-                  Three decisions show a team lead which errors to coach. Nothing is sent or filed.
+                  After three decisions, your team lead can see what to rehearse. Nothing is sent or
+                  filed.
                 </p>
               </>
             )}

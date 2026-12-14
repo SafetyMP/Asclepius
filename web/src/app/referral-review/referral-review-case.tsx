@@ -33,10 +33,10 @@ function ReferralPath() {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path fill="#e4efe7" d="M12 105V56l33-18 33 18v49z" />
+          <path fill="#dceafe" d="M12 105V56l33-18 33 18v49z" />
           <path d="m9 58 36-22 36 22M22 65h12v12H22zm35 0h12v12H57zM39 105V85h13v20M6 106h79" />
           <path d="M39 52h12m-6-6v12" />
-          <path fill="#e4efe7" d="M279 105V59h15V38h37v21h16v46z" />
+          <path fill="#dceafe" d="M279 105V59h15V38h37v21h16v46z" />
           <path d="M273 106h79m-52-59h8v8h-8zm16 0h8v8h-8zm-29 22h11v10h-11zm36 0h12v10h-12zm-18 36V85h13v20" />
           <path d="M94 57h167m-9-6 10 6-10 6" />
           <path strokeDasharray="4 5" d="M263 88H96" />
