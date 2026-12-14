@@ -17,6 +17,43 @@ npm run dev
 The API listens on port 8787 by default. Use a second terminal at the repository
 root to run `npm test` or the full `npm run gate`.
 
+## Parse the referral fixtures
+
+After `npm ci` builds the package, run the following from the repository root.
+The command uses the [library exports](../../src/index.ts) and needs no server.
+
+```sh
+node --input-type=module <<'JS'
+import { parseResource } from 'asclepius'
+import { readFileSync } from 'node:fs'
+
+for (const name of ['referral-request', 'handoff-task']) {
+  const record = parseResource(JSON.parse(readFileSync(`tests/fixtures/${name}.json`, 'utf8')))
+  console.log(record.resourceType, record.status, record.focus?.reference ?? record.id)
+}
+JS
+```
+
+Expected output
+
+```text
+ServiceRequest active synthetic-referral
+Task completed ServiceRequest/synthetic-referral
+```
+
+The [task](../../tests/fixtures/handoff-task.json) points to the
+[request](../../tests/fixtures/referral-request.json) through its full reference.
+Completing the coordination task leaves the request active in these records.
+
+## Trace a validation failure
+
+Run `npm test -- tests/integration/http-validation.test.ts`. The [integration test](../../tests/integration/http-validation.test.ts)
+creates a Hono app in memory and calls `POST /Patient/$validate`.
+An invalid structure and a valid structure with missing identity information
+both produce HTTP 200 responses for that operation. Inspect the returned
+`OperationOutcome.issue` entries to distinguish the failures. The same test
+also covers the separate create path, which rejects profile violations with HTTP 422.
+
 ## Implementation
 
 [The composition root](../../src/app.ts) wires adapters to the service ports.

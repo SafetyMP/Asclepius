@@ -1,55 +1,48 @@
-# Asclepius · Referral desk training
+# Asclepius
 
-[**Work a fictional shift**](https://safetymp.github.io/Asclepius/) · [Trainer’s guide](docs/training/JOURNEYS.md) · [Documentation](docs/README.md)
+Asclepius is a TypeScript teaching implementation of a **FHIR R4 subset**.
+It includes eleven Zod resource schemas, a Hono HTTP API, versioned storage
+in memory or SQLite, and a referral scoring library. A separate static Next.js
+app uses the same validation code and a Lean-generated filing rule.
 
-Willow Clinic gives every new coordinator 20 minutes with a mentor. Could
-a one-page guide or an interactive shift free up coaching time? A shorter
-call list looks good until someone discovers an unanswered referral dropped
-from it. [SafetyMP’s case for checking which calls the next shift can skip](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/asclepius.md)
-explains why the training lead should count early closures and repeat calls
-separately.
+[**Business demo · Run a simulated referral shift**](https://safetymp.github.io/Asclepius/)
+opens a fictional training exercise in the browser. It never calls the local API
+or sends a referral. Its staff time estimates are illustrative.
 
-Work three messages as Willow Clinic’s coordinator. See when to keep chasing
-a reply from Cedar’s specialists and when to pass the letter to Maya’s clinician.
+> **NOT_FOR_CLINICAL_USE — NOT FOR CLINICAL USE.** Use synthetic data only.
+> The teaching subset cannot establish full FHIR conformance or clinical safety.
+> The drug interaction examples are incomplete. Asclepius is neither a certified
+> medical device nor HIPAA- or HITRUST-compliant.
 
-Then try Nora’s two letters without hints. Compare your first decisions with
-a retry. As the supervisor, choose a walkthrough, a one-page guide or a small
-interactive pilot. Adjust learner time, mentor time and setup effort to see
-what would justify a trial. Everything stays in the browser.
+## Run the core
 
-> **NOT_FOR_CLINICAL_USE — NOT FOR CLINICAL USE.** Fictional exercises only.
-> No referral is sent. A filed letter does not establish that care occurred.
-> No measured effects on staff time, training outcomes or patient care are claimed.
-
-![Willow’s original request and Cedar’s first reply on the shift timeline](docs/assets/shift-practice.jpg)
-
-Open **Technical · Test the filing rule** to change the document or request
-without disturbing your decisions. **Replay shift** clears the attempt.
-[Separate training and developer tools](docs/README.md) cover more practice
-cases, staff time estimates, group comparisons and the technical trace.
-
-## Run the browser demo locally
-
-Use Node 22, npm 10.9.2 and Python 3. SQLite may need a C++ toolchain.
+Use Node.js 22 and npm 10.9.2. Building the SQLite binding may require a C++ toolchain.
 
 ```sh
 npm ci
-npm ci --prefix web
-npm run build --prefix web
-npm run start --prefix web
+npm run gate
+npm run dev
 ```
 
-Open [the local preview](http://127.0.0.1:3200).
-Run `npm run gate` and `npm run docs:check` for core and links.
-The [web guide](web/README.md) covers browser checks and Pages deployment.
+The gate checks formatting, lint, types, tests and the build. The local API
+defaults to port 8787 and in-memory storage. [Parse two fixtures without a server](docs/development/teaching-api.md#parse-the-referral-fixtures)
+to see how a completed handoff can reference an active request.
 
-## Scope and community
+## Follow the code
 
-The separate [local FHIR teaching API](docs/development/teaching-api.md)
-covers a limited R4 subset. The drug interaction knowledge base is intentionally
-incomplete. Never use it to judge safety. Asclepius is neither a certified medical
-device nor HIPAA- or HITRUST-compliant. Never enter real patient data.
+| Start here | What to inspect |
+| --- | --- |
+| [Library exports](src/index.ts) | [Resource parsing](src/domain/fhir/union.ts) and [referral scoring](src/domain/referral-training/transfer.ts) |
+| [API composition](src/app.ts) | The [HTTP adapter](src/adapter/http/app.ts) calls [services](src/service/). [Storage adapters](src/adapter/storage/) implement [repository ports](src/port/repository.ts). |
+| [Validation](src/service/validation/service.ts) | Schema checks and profile rules shared with the [browser validator](web/src/lib/validation.ts). See the [HTTP tests](tests/integration/http-validation.test.ts). |
+| [Browser shift](web/src/app/shift-practice.tsx) | [Queue decisions](web/src/app/referral-review/shift.tsx) use a [Lean-generated table](web/formal/Filing.lean). [Browser tests](web/tests/e2e/shift-practice.spec.ts) cover all eight decision sequences. |
 
-[Contribute](.github/CONTRIBUTING.md) · [Get help](.github/SUPPORT.md) ·
-[Report a vulnerability privately](.github/SECURITY.md) ·
-[Apache 2.0 license](LICENSE) · [Notice](NOTICE.md)
+## Run the web app
+
+After the root install, run `npm ci --prefix web` and `npm run dev --prefix web`
+for port 3200. The [web guide](web/README.md) covers Python 3, Chromium and
+`npm run verify --prefix web`. Run `npm run docs:check` for local links.
+
+[Documentation](docs/README.md) · [Contribute](.github/CONTRIBUTING.md) ·
+[Support](.github/SUPPORT.md) · [Report a vulnerability privately](.github/SECURITY.md) ·
+[Apache 2.0](LICENSE) · [Notice](NOTICE.md)

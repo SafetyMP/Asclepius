@@ -1,23 +1,19 @@
-# Asclepius — Connected care, explained
+# Asclepius
 
-> A browser-only educational workspace for healthcare stakeholders exploring
-> a synthetic referral-review case and an onboarding decision.
+> TypeScript teaching library, Hono API and a separate browser simulation.
 > NOT_FOR_CLINICAL_USE. No real patient data or clinical decisions.
 
-The public demo requires no account, API server, or credentials. A separate local
-TypeScript teaching core contains eleven hand-authored FHIR R4 Zod resource
-schemas, three teaching validation rules, Hono adapters, and storage examples.
-Passing validation means passing this subset, not full FHIR conformance or
-clinical correctness. The drug-interaction knowledge base is incomplete.
+The core contains eleven FHIR R4 Zod resource schemas, three teaching validation
+rules and storage examples. The public demo shares the validation code and
+runs independently of the API. Validation covers a limited educational subset.
+The drug-interaction knowledge base is incomplete.
 
 ## Start here
 
-- [Educator comparison](https://safetymp.github.io/Asclepius/referral-training/compare/) · Compare fictional group attempts, error types and shared cases.
-
-- [Referral transfer exercise](https://safetymp.github.io/Asclepius/referral-training/): practice routing, filing and follow-up on fictional records; no clinical use.
-
-- [Live demo](https://safetymp.github.io/Asclepius/): work three inbox decisions and review your coaching note
-- [README](README.md): audience, capabilities, setup, and limitations
+- [README](README.md) covers setup, limits, architecture and tests.
+- [Source map](docs/development/source-map.md) links the core and browser entry points.
+- [Local API](docs/development/teaching-api.md) includes a server-free example.
+- [Training index](docs/training/README.md) covers the public shift, transfer exercise and educator comparison.
 - [Project vision](docs/project/PROJECT.md): scope, status, and priorities
 - [Journey walkthroughs](docs/training/JOURNEYS.md): routine follow-up and referral handoff
 - [Documentation map](docs/README.md): progressive reading by audience
