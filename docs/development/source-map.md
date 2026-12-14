@@ -11,7 +11,8 @@
 | [`src/port/`](../../src/port/) and [`src/adapter/`](../../src/adapter/) | Local reference interfaces and HTTP, storage, auth, and audit implementations |
 | [`src/app.ts`](../../src/app.ts) | Local API composition root; not the public demo’s runtime |
 | [`tests/`](../../tests/) | Synthetic fixtures and core integration tests; unit tests also live beside source |
-| [Lean models](../../formal/) | Patient access and audit chain checks for the teaching core |
+| [Core build](../../package.json) and [tests](../../vitest.config.ts) | The `tsup` field bundles both TypeScript entry points with ESM output and declaration files. Vitest mirrors the `@` source alias. |
+| [Lean models](../../scripts/formal/) | Patient access and audit chain checks for the teaching core |
 
 ## Static browser and deployment
 

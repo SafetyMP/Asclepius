@@ -42,5 +42,5 @@
     // `...compilerOptions` spread. Remove once tsup stops injecting baseUrl.
     "ignoreDeprecations": "6.0"
   },
-  "include": ["src", "tests", "vitest.config.ts", "tsup.config.ts"]
+  "include": ["src", "tests", "vitest.config.ts"]
 }

@@ -26,4 +26,5 @@ the worked cases or the [scoring rubric](training/REFERRAL_TRANSFER.md) for a ne
 - [Scope and limits](project/PROJECT.md) · [Discovery checks](project/DISCOVERABILITY.md) · [Screenshot inventory](assets/README.md)
 - [Contributor guide](../.github/CONTRIBUTING.md) · [Conduct](../.github/CODE_OF_CONDUCT.md) · [Agent guidance](../AGENTS.md)
 - [Support](../.github/SUPPORT.md) · [Private security reporting](../.github/SECURITY.md)
+- [Apache 2.0 license](../LICENSE) · [Attribution notice](legal/NOTICE.md)
 - [Design history](archive/DESIGN-PIVOT.md) · [Archived harness records](archive/harness/README.md)

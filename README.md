@@ -45,4 +45,4 @@ for port 3200. The [web guide](web/README.md) covers Python 3, Chromium and
 
 [Documentation](docs/README.md) · [Contribute](.github/CONTRIBUTING.md) ·
 [Support](.github/SUPPORT.md) · [Report a vulnerability privately](.github/SECURITY.md) ·
-[Apache 2.0](LICENSE) · [Notice](NOTICE.md)
+[Apache 2.0](LICENSE) · [Notice](docs/legal/NOTICE.md)
