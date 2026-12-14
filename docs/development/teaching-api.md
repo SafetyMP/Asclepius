@@ -17,6 +17,11 @@ npm run dev
 The API listens on port 8787 by default. Use a second terminal at the repository
 root to run `npm test` or the full `npm run gate`.
 
+For a full create, update, scope, history and delete exercise, follow
+[the patient API walkthrough](../../README.md#try-the-patient-api).
+Run the browser version with identity presets or compare it with the local
+development issuer using curl. Their memory stores are independent.
+
 ## Parse the referral fixtures
 
 After `npm ci` builds the package, run the following from the repository root.

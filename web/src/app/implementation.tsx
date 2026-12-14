@@ -279,7 +279,7 @@ const areas: Area[] = [
       Headers: 'src/adapter/http/headers.test.ts',
     },
     limit:
-      'Local teaching API only. The static site has no running HTTP adapter or clinical connection.',
+      'Choose Try patient API to execute the Hono routes in memory with a fictional identity. No live server or clinical system is connected.',
   },
   {
     id: 'storage',

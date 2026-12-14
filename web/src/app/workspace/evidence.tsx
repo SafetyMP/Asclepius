@@ -154,6 +154,10 @@ export default function Evidence() {
       <header>
         <p className={styles.documentLabel}>Technical guide · Willow and Cedar</p>
         <h1>Trace Maya’s review note</h1>
+        <p className={styles.provenance}>
+          <Link href="/#lifecycle">Try patient API</Link> ·{' '}
+          <Link href="/#implementation">Explore codebase</Link>
+        </p>
         <p>Follow the selected letter from the referral file to Willow’s simulated work queue.</p>
       </header>
       <section id="record" aria-label="Your selected case">

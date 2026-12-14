@@ -11,6 +11,7 @@ static browser app run independently.
 | --- | --- |
 | Parse a request and its coordination task, run the server, or trace a validation error | [FHIR teaching API](development/teaching-api.md) |
 | Locate the library, services, adapters and test suites | [Source map](development/source-map.md) |
+| Work through access, creation, updates, history and deletion | [In-memory patient API](https://safetymp.github.io/Asclepius/#lifecycle) · [Twelve-area code explorer](https://safetymp.github.io/Asclepius/#implementation) |
 | Develop, test or deploy the static app | [Web package](../web/README.md) |
 | Follow a browser filing choice into the generated table | [Filing rule and regeneration](adr/0014-referral-filing-rule.md) · [Interactive evidence inspector](https://safetymp.github.io/Asclepius/workspace/) |
 | Inspect the local authorization and audit contracts | [Patient operations](adr/0015-patient-operation-authorization.md) · [Audit chain](adr/0009-hash-chained-audit.md) |

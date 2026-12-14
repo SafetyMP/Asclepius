@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import type { FhirResource, ResourceType } from '@/domain/fhir';
 import { deepFreeze } from '@/domain/fhir/deep-freeze';
 import { BadRequestError, ConflictError, NotFoundError } from '@/errors';
@@ -112,7 +111,7 @@ export class InMemoryResourceRepository implements ResourceRepository {
 
   private generateId(): string {
     // FHIR id allows hyphens; a UUID is 36 chars (≤ 64). Safe + collision-resistant.
-    return randomUUID();
+    return globalThis.crypto.randomUUID();
   }
 
   /**

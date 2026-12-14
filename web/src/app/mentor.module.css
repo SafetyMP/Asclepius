@@ -82,7 +82,7 @@
   padding: 0.4rem;
   margin-top: 0.25rem;
   background: white;
-  border: 1px solid #5270aa;
+  border: 1px solid var(--clinic-control);
   border-radius: 0.5rem;
 }
 .letters fieldset:disabled select {
@@ -119,7 +119,7 @@
   gap: 0.5rem;
   margin-bottom: 0.9rem;
 }
-.options button[aria-pressed="false"] {
+.options button[aria-pressed='false'] {
   background: white;
   color: var(--clinic-blue);
 }
@@ -182,7 +182,7 @@
 }
 .key span::before {
   display: inline-block;
-  content: "";
+  content: '';
   width: 0.8rem;
   height: 0.8rem;
   margin-right: 0.35rem;
@@ -218,7 +218,7 @@
 }
 .technical > button[aria-expanded] {
   background: transparent;
-  border-color: var(--clinic-line);
+  border-color: var(--clinic-control);
   color: var(--clinic-blue);
   margin: auto;
 }
@@ -307,4 +307,16 @@
   background: var(--clinic-sky);
   min-height: 2.6rem;
   font-size: 0.94rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+@media (max-width: 500px) {
+  .technical .tools button {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.87rem;
+  }
 }

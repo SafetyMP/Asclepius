@@ -11,21 +11,57 @@ const Implementation = dynamic(() => import('./implementation'), {
   loading: () => <p style={{ minHeight: '44rem' }}>Loading the implementation examples…</p>,
 });
 
+const PatientApi = dynamic(() => import('./patient-api'), {
+  loading: () => <p style={{ minHeight: '44rem' }}>Loading the in-memory API…</p>,
+});
+
+type Tool = 'filing' | 'implementation' | 'lifecycle';
+
 export function TechnicalReplay({ document }: { document: (typeof mail)[number] }) {
   const [open, setOpen] = useState(false);
-  const [exploring, setExploring] = useState(false);
+  const [tool, setTool] = useState<Tool>('filing');
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    function followBookmark() {
+      const hash = window.location.hash;
+      if (hash !== '#implementation' && hash !== '#lifecycle') return;
+      const target = hash === '#implementation' ? 'implementation' : 'lifecycle';
+      if (target === 'lifecycle') setStarted(true);
+      setTool(target);
+      setOpen(true);
+    }
+    const frame = requestAnimationFrame(followBookmark);
+    window.addEventListener('hashchange', followBookmark);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', followBookmark);
+    };
+  }, []);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (open) {
       heading.current?.focus({ preventScroll: true });
       heading.current?.scrollIntoView({ block: 'start' });
     }
-  }, [open, exploring]);
+  }, [open, tool]);
   const initialKind = document.consultant ? 'consultant' : 'handoff';
   const initialLink = document.reference === currentRef ? 'current' : 'other';
   const [kind, setKind] = useState<keyof typeof filing>(initialKind);
   const [link, setLink] = useState<keyof typeof filing.consultant>(initialLink);
   const rule = filing[kind][link];
+  function close() {
+    restore();
+    setTool('filing');
+    setStarted(false);
+    setOpen(false);
+    if (['#implementation', '#lifecycle'].includes(window.location.hash)) {
+      window.history.replaceState(
+        window.history.state,
+        '',
+        window.location.pathname + window.location.search,
+      );
+    }
+  }
   function restore() {
     setKind(initialKind);
     setLink(initialLink);
@@ -36,26 +72,50 @@ export function TechnicalReplay({ document }: { document: (typeof mail)[number] 
         type="button"
         aria-expanded={open}
         aria-controls="rule-lab"
-        onClick={() => {
-          restore();
-          setExploring(false);
-          setOpen(!open);
-        }}
+        onClick={() => (open ? close() : setOpen(true))}
       >
         Technical · Test the filing rule
       </button>
       <div id="rule-lab" hidden={!open}>
         <div className={s.exploreHead}>
           <h2 ref={heading} tabIndex={-1}>
-            {exploring ? 'Explore the implementation' : 'Which record supports receipt?'}
+            {tool === 'implementation'
+              ? 'Explore the implementation'
+              : tool === 'lifecycle'
+                ? 'Patient API · version history'
+                : 'Which record supports receipt?'}
           </h2>
-          <button type="button" onClick={() => setExploring(!exploring)}>
-            {exploring ? 'Back to filing rule' : 'Explore codebase'}
-          </button>
+          <div className={s.tools}>
+            {tool !== 'lifecycle' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStarted(true);
+                  setTool('lifecycle');
+                }}
+              >
+                Try patient API
+              </button>
+            )}
+            {tool !== 'implementation' && (
+              <button type="button" onClick={() => setTool('implementation')}>
+                Explore codebase
+              </button>
+            )}
+            {tool !== 'filing' && (
+              <button type="button" onClick={() => setTool('filing')}>
+                Back to filing rule
+              </button>
+            )}
+          </div>
         </div>
-        {exploring && open ? (
-          <Implementation />
-        ) : (
+        {started && open && (
+          <div hidden={tool !== 'lifecycle'}>
+            <PatientApi />
+          </div>
+        )}
+        {tool === 'implementation' && open && <Implementation />}
+        {tool === 'filing' && (
           <>
             <p>
               Change a copy of Cedar’s {document.time} message. The shift and coaching decisions
@@ -165,7 +225,7 @@ export function TechnicalReplay({ document }: { document: (typeof mail)[number] 
           </>
         )}
         <div className={s.options}>
-          {!exploring && (
+          {tool === 'filing' && (
             <button type="button" onClick={restore}>
               Restore message
             </button>
@@ -173,9 +233,7 @@ export function TechnicalReplay({ document }: { document: (typeof mail)[number] 
           <button
             type="button"
             onClick={(event) => {
-              restore();
-              setExploring(false);
-              setOpen(false);
+              close();
               event.currentTarget.closest('section')?.querySelector('button')?.focus();
             }}
           >
