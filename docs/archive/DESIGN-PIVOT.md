@@ -5,8 +5,8 @@
 > intentionally incomplete. Never connect this software to a real EHR,
 > pharmacy, or clinical system.
 
-The current audience, scope, and priorities are summarized in [Project vision](PROJECT.md).
-For a nontechnical tour of both cases, read [the care journey guide](JOURNEYS.md).
+The current audience, scope, and priorities are summarized in [Project vision](../project/PROJECT.md).
+For a nontechnical tour of both cases, read [the care journey guide](../training/JOURNEYS.md).
 
 ## Historical pivot: September 2026
 
@@ -21,7 +21,7 @@ removing the clinical-workstation presentation from `web/`. The UI still led
 with patient search, interactions, CDS, and token setup, even though the stated
 product was educational. That historical mismatch motivates this redesign.
 
-## Current redesign: November 2026
+## November 2026 redesign
 
 The redesign prioritizes **healthcare stakeholders exploring synthetic workflows**
 with **a calm, polished workspace** as its visual direction. The new entry point is a fictional care journey with contextual,
@@ -48,9 +48,9 @@ customer preference or clinical validity.
 ## Preserve the teaching core
 
 - Zod schemas remain the source of truth for the supported types
-  ([ADR 0002](adr/0002-zod-single-source-of-truth.md)).
+  ([ADR 0002](../adr/0002-zod-single-source-of-truth.md)).
 - Dependencies remain inward-facing; the local backend’s composition root stays
-  in `src/app.ts` ([ADR 0003](adr/0003-ports-and-adapters.md)).
+  in `src/app.ts` ([ADR 0003](../adr/0003-ports-and-adapters.md)).
 - The browser validation lab reuses the core validation service and rules,
   rather than introducing a separate approximate validator.
 - Local storage, API, search, rule examples, authentication, and audit remain
@@ -67,7 +67,7 @@ accessibility, and static route behavior at the Pages base path. The repository
 root gate protects the retained teaching kit. Exact test results and deployment
 status belong to the observed run; this design document is not a pass receipt.
 
-The [Pages workflow](../.github/workflows/pages.yml) describes the deployment
+The [Pages workflow](../../.github/workflows/pages.yml) describes the deployment
 path. Publication is confirmed separately by a successful deployment and a
 reachable site; preparing the export alone does not establish either.
 
@@ -78,7 +78,7 @@ reachable site; preparing the export alone does not establish either.
   not a safety judgment.
 - Do not connect to real clinical systems, pharmacies, or EHRs.
 - Do not present this teaching subset as a production FHIR platform.
-- Preserve the [repository conventions](../AGENTS.md) and existing stack.
+- Preserve the [repository conventions](../../AGENTS.md) and existing stack.
 
 ## Referral and handoff extension
 

@@ -1,5 +1,5 @@
 import { sourceCodeSchema } from '@/lib/site-metadata';
-import ReferralReview from './referral-review/referral-review-case';
+import { ShiftPractice } from './shift-practice';
 export default function Home() {
   return (
     <>
@@ -9,7 +9,7 @@ export default function Home() {
           __html: JSON.stringify(sourceCodeSchema).replace(/</g, '\\u003c'),
         }}
       />
-      <ReferralReview />
+      <ShiftPractice />
     </>
   );
 }

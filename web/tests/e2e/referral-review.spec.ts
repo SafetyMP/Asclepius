@@ -32,7 +32,7 @@ test('the educator can compare staff time and check how to assess learning indep
 test('the evidence permalink restores the selected report, decision, trial and sponsor worksheet', async ({
   page,
 }) => {
-  await page.goto(`${base}/`);
+  await page.goto(`${base}/referral-review/`);
   await page.getByRole('radio', { name: 'Report B', exact: true }).check();
   await page.getByText('Read Cedar’s report', { exact: true }).click();
   await page.getByRole('button', { name: 'Keep tracking', exact: true }).click();
@@ -78,10 +78,10 @@ test('the evidence permalink restores the selected report, decision, trial and s
     '-6 net hours',
   );
   await page.getByRole('link', { name: 'Return to the educator worksheet' }).click();
-  const debrief = page.getByText(worksheet, { exact: true });
-  if (!(await page.getByRole('radio', { name: 'Pilot the interactive exercise' }).isVisible())) {
-    await debrief.click();
-  }
+  await expect(page.getByText(worksheet, { exact: true }).locator('..')).toHaveAttribute(
+    'open',
+    '',
+  );
   await expect(page.getByRole('radio', { name: 'Pilot the interactive exercise' })).toBeChecked();
   await expect(page.getByRole('slider', { name: 'Minutes saved per learner' })).toHaveValue('0');
 });
@@ -89,7 +89,7 @@ test('the evidence permalink restores the selected report, decision, trial and s
 test('source inspection resolves the selected fixture and the shared validator tests a copy @smoke', async ({
   page,
 }) => {
-  await page.goto(`${base}/`);
+  await page.goto(`${base}/referral-review/`);
   await page.getByText('Inspect the three source records', { exact: true }).click();
   await page.getByRole('link', { name: 'Inspect Task', exact: true }).click();
   const record = page.getByLabel('FHIR record');
@@ -108,7 +108,7 @@ test('source inspection resolves the selected fixture and the shared validator t
 test('the entry makes evidence first and separates the learner queue from the supported queue', async ({
   page,
 }) => {
-  await page.goto(`${base}/`);
+  await page.goto(`${base}/referral-review/`);
   await page.getByRole('link', { name: 'Read the letter before choosing' }).press('Enter');
   await expect(page.getByRole('button', { name: 'Keep tracking', exact: true })).toBeDisabled();
   await page.getByText('Read Cedar’s report', { exact: true }).click();
@@ -125,10 +125,12 @@ test('the entry makes evidence first and separates the learner queue from the su
   await expect(page.getByRole('heading', { name: 'One practice letter' })).toBeFocused();
 });
 
-test('the coordinator can start both cases from the opening screen by keyboard', async ({ page }) => {
+test('the coordinator can start both cases from the opening screen by keyboard', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const opening = page.locator('[data-case-opening="asclepius"]');
-  for (const path of ['/', '/referral-review/']) {
+  for (const path of ['/#decision-title', '/referral-review/']) {
     await page.goto(base + path);
     await expect(opening).toContainText('Two letters from Cedar');
     await expect(opening).toContainText('November 13 request');

@@ -28,7 +28,7 @@ export default function ComparisonPage() {
         collected. A small practice set cannot establish that one teaching method works better.
         <p>
           <Link href="/referral-training">Try the seven packets</Link> ·{' '}
-          <a href="https://github.com/SafetyMP/Asclepius/blob/main/docs/REFERRAL_TRANSFER.md#compare-two-groups">
+          <a href="https://github.com/SafetyMP/Asclepius/blob/main/docs/training/REFERRAL_TRANSFER.md#compare-two-groups">
             Compare choices files locally
           </a>
         </p>

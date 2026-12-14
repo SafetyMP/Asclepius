@@ -7,7 +7,7 @@
 > synthetic teaching core. Its original platform framing and production
 > comparisons are historical rationale, not current deployment guidance or
 > claims of clinical capability. The stakeholder-facing browser demo is defined
-> in [ADR 0013](0013-browser-teaching-demo.md); [project scope](../PROJECT.md)
+> in [ADR 0013](0013-browser-teaching-demo.md); [project scope](../project/PROJECT.md)
 > governs current work. **NOT_FOR_CLINICAL_USE.**
 >
 > Correction to the historical example below: `undefined` is not `null`.

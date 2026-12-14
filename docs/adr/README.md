@@ -6,8 +6,8 @@ product is a stakeholder-facing browser experience with synthetic care journeys.
 **NOT_FOR_CLINICAL_USE.**
 
 Start with [ADR 0013](0013-browser-teaching-demo.md) for the current interface and
-publishing model, [project scope](../PROJECT.md) for boundaries, and
-[the design pivot](../DESIGN-PIVOT.md) for the transition. Earlier ADRs preserve
+publishing model, [project scope](../project/PROJECT.md) for boundaries, and
+[the design pivot](../archive/DESIGN-PIVOT.md) for the transition. Earlier ADRs preserve
 their original reasoning with current-scope notes. Historical comparisons with
 production tools are not maintained recommendations or evidence of conformance,
 security, regulatory compliance, or production readiness.

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 // Canonicals describe the public deployment, including its GitHub Pages project path.
 export const siteUrl = 'https://safetymp.github.io/Asclepius/';
 export const repositoryUrl = 'https://github.com/SafetyMP/Asclepius';
-export const siteDescription = 'Match a consultant report to a fictional referral, choose an onboarding pilot and trace the selected evidence through a teaching subset of FHIR. Not for clinical use.';
+export const siteDescription = 'Practice a fictional shift, review premature filings and missed reports, plan an onboarding pilot and trace the selected evidence through a teaching subset of FHIR. Not for clinical use.';
 export const publicRoutes = ['', 'workspace/', 'referral-training/', 'referral-training/compare/'] as const;
 
 export function pageMetadata(

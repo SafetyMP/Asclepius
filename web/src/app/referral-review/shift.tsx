@@ -92,6 +92,8 @@ export const sponsors = [
   ],
 ] as const;
 function useStudyState() {
+  const [arrivalIndex, setArrivalIndex] = useState(0);
+  const [shiftChoices, setShiftChoices] = useState<Decision[]>([]);
   const [inbox, setInbox] = useState<(typeof mail)[number]>(mail[1]);
   const [decision, setDecision] = useState<Decision | null>(null);
   const [inspected, setInspected] = useState(false);
@@ -107,6 +109,10 @@ function useStudyState() {
     decision: Decision;
   } | null>(null);
   return {
+    arrivalIndex,
+    setArrivalIndex,
+    shiftChoices,
+    setShiftChoices,
     otherReview,
     setOtherReview,
     inbox,

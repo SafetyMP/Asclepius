@@ -9,7 +9,7 @@ Status: Accepted
 The existing Next.js console required a separately running API and developer
 token before visitors could try its central learning tasks. Its clinical
 workstation framing also conflicted with the teaching-kit purpose recorded in
-[the design pivot](../DESIGN-PIVOT.md). A public GitHub Pages demo must work from
+[the design pivot](../archive/DESIGN-PIVOT.md). A public GitHub Pages demo must work from
 static files, without an API server, secrets, or a real clinical connection.
 
 ## Decision
@@ -72,6 +72,6 @@ The referral adds limited ServiceRequest and Task schemas to the shared core.
 Its active request, completed coordination task, and planned receiving visit
 remain distinct statuses; exploring stages never executes a workflow.
 
-The [written journey guide](../JOURNEYS.md) explains this behavior without requiring
-an interactive session. [Project scope](../PROJECT.md) and the
+The [written journey guide](../training/JOURNEYS.md) explains this behavior without requiring
+an interactive session. [Project scope](../project/PROJECT.md) and the
 [documentation map](../README.md) are the maintained entry points for contributors.

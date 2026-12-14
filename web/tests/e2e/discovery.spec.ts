@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const published = 'https://safetymp.github.io/Asclepius/';
 const routes = [
-  ['', 'Referral review · Asclepius'],
+  ['', 'Referral shift practice · Asclepius'],
   ['workspace/', 'Technical evidence · Asclepius'],
   ['referral-training/', 'Referral transfer exercise · Asclepius'],
   ['referral-training/compare/', 'Educator comparison · Asclepius'],

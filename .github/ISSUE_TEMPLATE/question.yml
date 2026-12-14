@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check [support resources](https://github.com/SafetyMP/Asclepius/blob/main/SUPPORT.md)
+        Check [support resources](https://github.com/SafetyMP/Asclepius/blob/main/.github/SUPPORT.md)
         and existing issues first. Questions here are public.
         **NOT FOR CLINICAL USE**: do not request medical advice or include real patient data,
         credentials, or undisclosed vulnerabilities.

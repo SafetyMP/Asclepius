@@ -26,7 +26,7 @@ for (const width of [390, 1280]) {
     page.on('request', (request) => {
       if (/\/api\//.test(new URL(request.url()).pathname)) apiCalls.push(request.url());
     });
-    await page.goto(`${base}/`);
+    await page.goto(`${base}/referral-review/`);
     const story = page.getByRole('heading', { name: 'Maya is waiting to hear from Willow' });
     const reportA = page.getByRole('radio', { name: 'Report A', exact: true });
     const reportB = page.getByRole('radio', { name: 'Report B', exact: true });

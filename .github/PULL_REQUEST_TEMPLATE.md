@@ -26,5 +26,5 @@ measured usability. If a checkbox does not apply, explain it above. -->
 ## Security
 
 For an undisclosed vulnerability, follow
-[SECURITY.md](https://github.com/SafetyMP/Asclepius/blob/main/SECURITY.md) before
+[SECURITY.md](https://github.com/SafetyMP/Asclepius/blob/main/.github/SECURITY.md) before
 opening a public pull request.

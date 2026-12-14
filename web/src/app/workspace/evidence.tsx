@@ -277,7 +277,7 @@ export default function Evidence() {
               ) : (
                 <p>
                   Willow is tracking the return report.{' '}
-                  <Link href="/#desk-title">Choose a queue entry in Maya’s case</Link> to inspect
+                  <Link href="/referral-review/#desk-title">Choose a queue entry in Maya’s case</Link> to inspect
                   its effect.
                 </p>
               )}
@@ -413,14 +413,14 @@ export default function Evidence() {
           {cohort} learners × {minutes} minutes / 60 − {setup} hours ={' '}
           {net.toLocaleString('en-US', { maximumFractionDigits: 2 })} net hours.
         </p>
-        <Link href="/#pilot-title">Return to the educator worksheet</Link>
+        <Link href="/referral-review/#pilot-title">Return to the educator worksheet</Link>
       </details>
       <p className={styles.provenance}>
         The case runs on fictional records in your browser. The public demo sends no referral,
         updates no clinical system and records no real receipt.
       </p>
       <Link href={`/workspace/#trace?${permalink}`}>Permalink to this evidence</Link> ·{' '}
-      <Link href="/#decision-title">Return to Maya’s review note</Link>
+      <Link href="/referral-review/#decision-title">Return to Maya’s review note</Link>
     </article>
   );
 }

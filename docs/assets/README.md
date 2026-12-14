@@ -6,7 +6,8 @@ All captures use synthetic examples. **NOT_FOR_CLINICAL_USE.**
 
 | File | Purpose |
 | --- | --- |
-| [referral-study.jpg](referral-study.jpg) | Maya’s opening story and the Willow–Cedar handoff |
+| [shift-practice.jpg](shift-practice.jpg) | Three-message shift at the call desk |
+| [referral-study.jpg](referral-study.jpg) | Letter comparison and the Willow–Cedar handoff |
 | [referral-trace.jpg](referral-trace.jpg) | Selected letter and the queue entry carried into the technical guide |
 
 ## Historical journey and desk captures
@@ -32,7 +33,7 @@ screenshots of the current interface and are no longer displayed as its demo.
 ## Refresh current screenshots
 
 The [`capture-screenshots.mjs`](../../web/scripts/capture-screenshots.mjs) script
-captures the selected referral review and its technical filing replay as JPEGs.
+captures the shift, selected referral review and its technical filing replay as JPEGs.
 It does not regenerate the historical PNGs or GIF.
 
 ```bash

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { sponsors, useStudy } from './shift';
 import styles from './case.module.css';
@@ -7,11 +8,24 @@ import styles from './case.module.css';
 export function EducatorWorksheet() {
   const { cohort, setCohort, minutes, setMinutes, setup, setSetup, sponsor, setSponsor } =
     useStudy();
+  const worksheet = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function showWorksheet() {
+      if (window.location.hash === '#pilot-title' && worksheet.current) {
+        worksheet.current.open = true;
+        worksheet.current.querySelector('summary')?.focus();
+        worksheet.current.scrollIntoView();
+      }
+    }
+    showWorksheet();
+    window.addEventListener('hashchange', showWorksheet);
+    return () => window.removeEventListener('hashchange', showWorksheet);
+  }, []);
   const savedHours = (cohort * minutes) / 60;
   const netHours = savedHours - setup;
   const chartMax = Math.max(savedHours, setup, 1);
   return (
-    <details className={styles.section}>
+    <details ref={worksheet} className={styles.section}>
       <summary className={styles.disclosure}>How should the next coordinators learn this?</summary>
       <p id="pilot-title">
         The education lead is choosing how to train new coordinators and interface analysts. The
