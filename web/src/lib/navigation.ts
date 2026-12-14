@@ -4,5 +4,5 @@ export const asclepiusNav: NavItem[] = [
   { href: '/resources', label: 'Resource explorer' },
   { href: '/validate', label: 'Validation lab' },
   { href: '/architecture', label: 'How it works' },
-  { href: '/', label: 'Referral review' },
+  { href: '/referral-review', label: 'Referral review' },
 ];

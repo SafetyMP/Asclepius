@@ -9,18 +9,18 @@ clinical platform, a live referral service, or a conformant production FHIR serv
 
 | Surface | Purpose | Source of truth |
 | --- | --- | --- |
-| GitHub About | Short description, live demo URL, focused topics | Repository settings; align with [README](../README.md) |
-| README and documentation map | Audience, supported workflows, limitations, setup | [README](../README.md), [documentation map](README.md) |
-| Journey walkthrough | Both cases readable without operating the interface | [JOURNEYS.md](JOURNEYS.md) |
-| Contributor instructions | Portable source map and meaningful checks | [AGENTS.md](../AGENTS.md), [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| Browser page metadata | Distinct titles, descriptions, canonical and share URLs | [site-metadata.ts](../web/src/lib/site-metadata.ts) and route layouts |
+| GitHub About | Short description, live demo URL, focused topics | Repository settings; align with [README](../../README.md) |
+| README and documentation map | Audience, supported workflows, limitations, setup | [README](../../README.md), [documentation map](../README.md) |
+| Journey walkthrough | Both cases readable without operating the interface | [JOURNEYS.md](../training/JOURNEYS.md) |
+| Contributor instructions | Portable source map and meaningful checks | [AGENTS.md](../../AGENTS.md), [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) |
+| Browser page metadata | Distinct titles, descriptions, canonical and share URLs | [site-metadata.ts](../../web/src/lib/site-metadata.ts) and route layouts |
 | Structured data | Educational source identity and repository/license links | `SoftwareSourceCode` JSON-LD on the home page |
-| Sitemap | Four primary public routes under `/Asclepius/` | [sitemap.ts](../web/src/app/sitemap.ts) |
-| Agent reading maps | Short entry points with source links and scope | [llms.txt](../llms.txt), [public llms.txt](../web/public/llms.txt) |
-| Share card | Calm, clearly synthetic social preview | [SVG source](../web/public/social-preview.svg), [PNG](../web/public/social-preview.png) |
+| Sitemap | Four primary public routes under `/Asclepius/` | [sitemap.ts](../../web/src/app/sitemap.ts) |
+| Agent reading maps | Short entry points with source links and scope | [llms.txt](../../llms.txt), [public llms.txt](../../web/public/llms.txt) |
+| Share card | Calm, clearly synthetic social preview | [SVG source](../../web/public/social-preview.svg), [PNG](../../web/public/social-preview.png) |
 
 The canonical public address is **https://safetymp.github.io/Asclepius/**.
-The public referral study at `/` and its compact technical evidence at `/workspace/` are canonical. The case alias and historical technical bookmarks are excluded from indexing. Saved technical links render the evidence inspector.
+The shift exercise at `/` and its compact technical evidence at `/workspace/` are canonical. The separate letter comparison and historical technical bookmarks are excluded from indexing. Saved technical links render the evidence inspector.
 
 Metadata is present in the exported HTML. The main page content is pre-rendered;
 interactive journey state still requires JavaScript. The walkthrough provides
@@ -48,24 +48,24 @@ steps, not outcomes established by a successful deployment.
 
 - Keep the GitHub About description, homepage, and purpose-oriented topics aligned
   with the current scope. Avoid unrelated keywords or clinical capability claims.
-- Keep root and web dependency updates covered by [Dependabot](../.github/dependabot.yml).
+- Keep root and web dependency updates covered by [Dependabot](../../.github/dependabot.yml).
   Actions use pinned commit references and scoped permissions. Review automated PRs;
   dependency updates are not automatically merged.
 - Keep `main` protected by the root gates on Node 22/24/26, the Pages build,
   and CodeQL. Required checks must pass on an up-to-date branch; if workflow job
   names change, update the matching branch-protection check names.
-- Keep the private reporting route in [SECURITY.md](../SECURITY.md) enabled. Do not
+- Keep the private reporting route in [SECURITY.md](../../.github/SECURITY.md) enabled. Do not
   put vulnerability details or patient information in public feedback.
 - Run `npm run docs:check` for repository-local Markdown destinations. It does not
   check external URLs or heading fragments. Verify external links when changing them.
-- Run `npm run gate` and the web verification described in [web/README.md](../web/README.md).
+- Run `npm run gate` and the web verification described in [web/README.md](../../web/README.md).
   The discovery browser checks inspect raw HTML, canonical URLs, legacy exclusions,
   structured data, sitemap entries, reading maps, and share assets.
 - For publication, check the PR's CI and the deployed `main` commit. The Pages
   workflow tests the real `/Asclepius` path before publishing. Local success alone
   is not proof that a live page changed.
 - Retain architecture history and archived assets with their historical labels.
-  Records in [.harness](../.harness/README.md) are preserved evidence, not current
+  Records in [the harness archive](../archive/harness/README.md) are preserved evidence, not current
   runtime instructions. Optional `npm run oss:scorecard` reports local security
   checks; it does not measure usability, clinical safety, or monetary value.
 

@@ -4,7 +4,7 @@ import { AppShell } from '@/components/layout/app-shell';
 import './globals.css';
 
 export const metadata: Metadata = {
-  ...pageMetadata('', 'Referral review · Asclepius', siteDescription),
+  ...pageMetadata('', 'Referral shift practice · Asclepius', siteDescription),
   metadataBase: new URL(siteUrl),
   applicationName: 'Asclepius',
   icons: { icon: new URL('icon.svg', siteUrl).href },

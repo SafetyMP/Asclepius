@@ -6,19 +6,19 @@ no personal machine configuration or external agent runtime is required.
 ## Product intent and reading map
 
 Asclepius explains connected care through **synthetic workflows for healthcare
-stakeholders**. The public study asks coordinators and interface analysts to evaluate the same referral, then gives the education lead a training decision. Its compact technical trace reuses the underlying fixture, filing trials and validator. The local TypeScript FHIR teaching core remains separate.
+stakeholders**. The shift exercise asks a coordinator to evaluate three messages, then shows a coaching note. The separate letter comparison includes an educator worksheet. Its compact technical trace reuses the underlying fixture, filing trials and validator. The local TypeScript FHIR teaching core remains separate.
 
 Read only the context needed for the task:
 
 | Work | Start here |
 | --- | --- |
-| Product scope and limitations | [README.md](README.md), [design rationale](docs/DESIGN-PIVOT.md) |
-| Setup, contribution, and checks | [CONTRIBUTING.md](CONTRIBUTING.md), [web guide](web/README.md) |
+| Product scope and limitations | [README.md](README.md), [design rationale](docs/archive/DESIGN-PIVOT.md) |
+| Setup, contribution, and checks | [CONTRIBUTING.md](.github/CONTRIBUTING.md), [web guide](web/README.md) |
 | Source fixture content | `web/src/lib/journeys.ts`, `web/src/lib/examples.ts`, `web/src/lib/referral-examples.ts`, `web/src/components/workspace/` |
 | Earlier journey components | `web/src/lib/record-context.ts`, `web/src/components/workspace/resource-explorer.tsx` |
 | Shared validation and local API | `src/domain/fhir/`, `src/service/validation/`, [architecture decisions](docs/adr/) |
 | Documentation and discovery | [documentation map](docs/README.md) |
-| Security reports | [SECURITY.md](SECURITY.md) |
+| Security reports | [SECURITY.md](.github/SECURITY.md) |
 
 Copilot also reads [repository instructions](.github/copilot-instructions.md)
 and [path-specific instructions](.github/instructions/). Keep those summaries
@@ -96,6 +96,6 @@ Record new or reversed architectural decisions in `docs/adr/`, retaining history
 Never commit secrets, databases, dependency directories, or build output.
 
 For substantial changes, define acceptance checks and obtain independent review.
-Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the pull request template. Publishing
+Follow [CONTRIBUTING.md](.github/CONTRIBUTING.md) and the pull request template. Publishing
 requires task authorization; repository instructions do not themselves authorize
 external actions.

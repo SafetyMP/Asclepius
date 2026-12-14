@@ -30,5 +30,5 @@ Run `npm run gate` or `./scripts/verify.sh` for the core. For web changes also r
 [web/README.md](../web/README.md). Report actual output and checks not run. Local
 success, CI success, publication, and live verification are distinct evidence.
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for setup and
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and
 [the review skill](skills/code-review/SKILL.md) for review checks.

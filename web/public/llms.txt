@@ -12,20 +12,21 @@ Two cases, each with nine records: Alex Morgan's routine follow-up and Maya Chen
 
 - [Referral transfer exercise](https://safetymp.github.io/Asclepius/referral-training/): practice routing, filing and follow-up on fictional records; no clinical use.
 
-- [Review Maya’s referral](https://safetymp.github.io/Asclepius/): compare Cedar’s letters against Willow’s request, decide what the next shift should see, and explore the educator worksheet.
+- [Shift practice](https://safetymp.github.io/Asclepius/). Make three queue decisions and print a coaching note.
+- [Review Maya’s referral](https://safetymp.github.io/Asclepius/referral-review/): compare Cedar’s letters against Willow’s request, decide what the next shift should see, and explore the educator worksheet.
 - [Technical evidence](https://safetymp.github.io/Asclepius/workspace/): trace the selected case, replay filing and correction, and test the shared validator.
 - [Sitemap](https://safetymp.github.io/Asclepius/sitemap.xml): canonical public routes.
 
 ## Read the repository
 
 - [README](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/README.md): current product, limits, setup, and license.
-- [Project vision](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/PROJECT.md): audience, purpose, scope, and priorities.
-- [Journey guide](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/JOURNEYS.md): the two synthetic cases and referral handoff semantics.
-- [Discovery guide](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/DISCOVERABILITY.md): repository metadata, public discovery files, and verification limits.
+- [Project vision](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/project/PROJECT.md): audience, purpose, scope, and priorities.
+- [Journey guide](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/training/JOURNEYS.md): the two synthetic cases and referral handoff semantics.
+- [Discovery guide](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/project/DISCOVERABILITY.md): repository metadata, public discovery files, and verification limits.
 - [Documentation map](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/docs/README.md): maintained guides and historical decisions.
 - [Repository agent instructions](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/AGENTS.md): source map, development conventions, and verification.
-- [Contributing](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/CONTRIBUTING.md): workflow, content, accessibility, and code contributions.
-- [Security](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/SECURITY.md): private vulnerability reporting.
+- [Contributing](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/.github/CONTRIBUTING.md): workflow, content, accessibility, and code contributions.
+- [Security](https://raw.githubusercontent.com/SafetyMP/Asclepius/main/.github/SECURITY.md): private vulnerability reporting.
 - [Source repository](https://github.com/SafetyMP/Asclepius): Apache-2.0 source and issue tracker.
 
 This file is a supplementary reading map, not an agent protocol, authority grant, or guarantee of discovery or indexing. Repository instructions apply to repository work; they do not override a reader's own instructions.

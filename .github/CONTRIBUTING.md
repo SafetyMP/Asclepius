@@ -9,7 +9,7 @@ documentation, and the teaching implementation are welcome.
 **NOT_FOR_CLINICAL_USE.** Use synthetic data only. Never include real patient
 data or credentials, weaken the safety markers, imply the incomplete DDI
 knowledge base is comprehensive, or add real clinical-system connections.
-Read the [product rationale](docs/DESIGN-PIVOT.md) for scope and limitations.
+Read the [project guide](../docs/project/PROJECT.md) for scope and limitations.
 
 ## Contribute without writing code
 
@@ -40,11 +40,11 @@ npm run dev --prefix web          # browser workspace at http://localhost:3200
 
 The browser demo works without the API. To work on the separate local teaching
 API, run `npm run dev` from the repository root (port 8787). See
-[web/README.md](web/README.md) for static preview, routes, and Pages deployment.
+[web/README.md](../web/README.md) for static preview, routes, and Pages deployment.
 
 ## Architecture and product checks
 
-Follow [AGENTS.md](AGENTS.md), which applies to human and agent contributions:
+Follow [AGENTS.md](../AGENTS.md), which applies to human and agent contributions:
 
 - Keep the browser workspace stakeholder-first: clear context and ownership,
   calm visual hierarchy, keyboard access, responsive layout, and optional
@@ -71,7 +71,7 @@ npm run test:e2e --prefix web     # full browser suite against the built export
 
 `./scripts/verify.sh` is the root install-and-gate helper. For web changes, run
 both the root and web gates; the Pages workflow additionally checks the actual
-`/Asclepius` subpath. See the [web guide](web/README.md) for local parity commands.
+`/Asclepius` subpath. See the [web guide](../web/README.md) for local parity commands.
 For prose-only changes, check relative links and factual claims and include the
 root gate result required by this repository. State checks not run and why.
 
@@ -88,7 +88,7 @@ of improved engagement.
   Include before/after images for visual changes and use synthetic data only.
 - Use a conventional title, such as `fix(web): clarify referral ownership`.
   Keep diffs reviewable and avoid unrelated formatting or dependency changes.
-- Add or update an [ADR](docs/adr/) when introducing or reversing an architectural
+- Add or update an [ADR](../docs/adr/) when introducing or reversing an architectural
   decision. Preserve the historical decision and explain the change.
 - Never commit secrets, `*.db`, dependency directories, or generated builds.
 - Required CI must pass before merge. A successful local build is not proof of
@@ -96,12 +96,12 @@ of improved engagement.
 
 ## Supply-chain checks
 
-[CI](.github/workflows/ci.yml), [CodeQL](.github/workflows/codeql.yml),
-[OpenSSF Scorecard](.github/workflows/scorecard.yml), and
-[Dependabot](.github/dependabot.yml) are configured in the repository. Review
+[CI](workflows/ci.yml), [CodeQL](workflows/codeql.yml),
+[OpenSSF Scorecard](workflows/scorecard.yml), and
+[Dependabot](dependabot.yml) are configured in the repository. Review
 current Actions results rather than assuming configuration means checks passed.
 The optional `./scripts/oss-scorecard.sh` produces a local Scorecard report when
 the Scorecard tool is installed.
 
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Contributions are licensed
-under the [Apache License, Version 2.0](LICENSE).
+under the [Apache License, Version 2.0](../LICENSE).

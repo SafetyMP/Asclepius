@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { CalendarDays, ClipboardList, FileText } from 'lucide-react';
-import { currentRef, mail, queueOutcome, receiptSupported, useStudy, type Decision } from './shift';
+import { currentRef, mail, queueOutcome, receiptSupported, requestName, useStudy, type Decision } from './shift';
 import { EducatorWorksheet } from './educator-worksheet';
 import { recordKey } from '@/lib/journeys';
 import { referralExamples } from '@/lib/referral-examples';
@@ -33,10 +33,10 @@ function ReferralPath() {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path fill="#e4efe7" d="M12 105V56l33-18 33 18v49z" />
+          <path fill="#dceafe" d="M12 105V56l33-18 33 18v49z" />
           <path d="m9 58 36-22 36 22M22 65h12v12H22zm35 0h12v12H57zM39 105V85h13v20M6 106h79" />
           <path d="M39 52h12m-6-6v12" />
-          <path fill="#e4efe7" d="M279 105V59h15V38h37v21h16v46z" />
+          <path fill="#dceafe" d="M279 105V59h15V38h37v21h16v46z" />
           <path d="M273 106h79m-52-59h8v8h-8zm16 0h8v8h-8zm-29 22h11v10h-11zm36 0h12v10h-12zm-18 36V85h13v20" />
           <path d="M94 57h167m-9-6 10 6-10 6" />
           <path strokeDasharray="4 5" d="M263 88H96" />
@@ -91,7 +91,7 @@ function ReportLetter() {
       <dl>
         <dt>Request cited in this document</dt>
         <dd>
-          <code>{inbox.reference}</code>
+          <strong>{requestName(inbox.reference)}</strong>
         </dd>
       </dl>
     </details>
@@ -196,15 +196,15 @@ export default function ReferralReview() {
             <p>Maya Chen · November 13 · Sam Rivera</p>
             <p>Please review Maya and return your written report to Willow for this request.</p>
             <dl>
-              <dt>Open request identifier</dt>
+              <dt>Open request</dt>
               <dd>
-                <code>{currentRef}</code>
+                <strong>{requestName(currentRef)}</strong>
               </dd>
             </dl>
           </section>
           <section className={styles.document} aria-label="Selected inbox document">
             <p className={styles.documentLabel}>
-              Cedar · {inbox.label} · {inbox.id}
+              Cedar · {inbox.label}
             </p>
             <h3>{inbox.document}</h3>
             <p>
@@ -255,7 +255,7 @@ export default function ReferralReview() {
                 </dd>
                 <dt>Evidence</dt>
                 <dd>
-                  {inbox.id} cites <code>{inbox.reference}</code>. {result.rationale}
+                  {inbox.label} concerns <strong>{requestName(inbox.reference)}</strong>. {result.rationale}
                 </dd>
                 <dt>Next owner</dt>
                 <dd>{supportedQueue.next}</dd>
@@ -280,7 +280,7 @@ export default function ReferralReview() {
                   {[otherReview, { document: inbox, decision }].map((item) => (
                     <p key={item.document.id}>
                       <strong>{item.document.label}</strong> ·{' '}
-                      <code>{item.document.reference}</code> · You chose “
+                      <strong>{requestName(item.document.reference)}</strong> · You chose “
                       {actionLabel[item.decision]}”.
                     </p>
                   ))}

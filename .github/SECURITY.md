@@ -6,7 +6,7 @@ Asclepius is a browser-based **synthetic care journey demo** and a separate loca
 **FHIR R4 teaching implementation**. **NOT_FOR_CLINICAL_USE.** It is not a
 certified medical device or a HIPAA/HITRUST-compliant clinical system. Do not
 store, process, or make decisions about real patient data. See the
-[README](README.md) and [design rationale](docs/DESIGN-PIVOT.md).
+[README](../README.md) and [design rationale](../docs/archive/DESIGN-PIVOT.md).
 
 The public GitHub Pages demo is a static site with browser-local sample
 validation; it does not connect to the local API or a live EHR. The local API

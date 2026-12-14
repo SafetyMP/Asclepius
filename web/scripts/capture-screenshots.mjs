@@ -10,6 +10,10 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' });
   await page.goto(base + '/');
+  await expect(page.getByRole('heading', { name: 'When can you stop calling Cedar?' })).toBeVisible();
+  await mkdir(dir, { recursive: true });
+  await page.screenshot({ path: path.join(dir, 'shift-practice.jpg'), type: 'jpeg', quality: 87 });
+  await page.getByRole('link', { name: 'Compare letters' }).click();
   await expect(page.getByRole('heading', { name: 'Maya is waiting to hear from Willow' })).toBeVisible();
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: path.join(dir, 'referral-study.jpg'), type: 'jpeg', quality: 87 });

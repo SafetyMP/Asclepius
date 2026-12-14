@@ -16,10 +16,10 @@ clinical correctness. The drug-interaction knowledge base is incomplete.
 
 - [Referral transfer exercise](https://safetymp.github.io/Asclepius/referral-training/): practice routing, filing and follow-up on fictional records; no clinical use.
 
-- [Live demo](https://safetymp.github.io/Asclepius/): review a consultant report, choose a training pilot and inspect selected technical evidence
+- [Live demo](https://safetymp.github.io/Asclepius/): work three inbox decisions and review your coaching note
 - [README](README.md): audience, capabilities, setup, and limitations
-- [Project vision](docs/PROJECT.md): scope, status, and priorities
-- [Journey walkthroughs](docs/JOURNEYS.md): routine follow-up and referral handoff
+- [Project vision](docs/project/PROJECT.md): scope, status, and priorities
+- [Journey walkthroughs](docs/training/JOURNEYS.md): routine follow-up and referral handoff
 - [Documentation map](docs/README.md): progressive reading by audience
 - [Agent contributor instructions](AGENTS.md): source map, constraints, and verification
 
@@ -27,11 +27,11 @@ clinical correctness. The drug-interaction knowledge base is incomplete.
 
 - [Web guide](web/README.md): static browser experience and GitHub Pages checks
 - [Architecture decisions](docs/adr/README.md): retained local teaching-core rationale
-- [Design history](docs/DESIGN-PIVOT.md): historical narrowing and stakeholder redesign
-- [Contributing](CONTRIBUTING.md): report workflow friction or change the code
-- [Support](SUPPORT.md): help and feedback channels
-- [Security policy](SECURITY.md): private vulnerability reporting
-- [Discoverability](docs/DISCOVERABILITY.md): metadata, indexing limits, and upkeep
+- [Design history](docs/archive/DESIGN-PIVOT.md): historical narrowing and stakeholder redesign
+- [Contributing](.github/CONTRIBUTING.md): report workflow friction or change the code
+- [Support](.github/SUPPORT.md): help and feedback channels
+- [Security policy](.github/SECURITY.md): private vulnerability reporting
+- [Discoverability](docs/project/DISCOVERABILITY.md): metadata, indexing limits, and upkeep
 
 This file is a supplementary reading map, not an instruction hierarchy or a
 promise that a crawler or agent will use it. See AGENTS.md before editing.

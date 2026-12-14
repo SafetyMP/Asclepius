@@ -1,9 +1,9 @@
 # Asclepius web — Connected care, explained
 
-A browser-based referral review and training decision for a coordinator, interface analyst and education lead. A separate implementation trace carries the selected case and sponsor assumptions.
+A three-message shift for coordinators with a printable coaching note for the team lead. A separate implementation trace carries the selected case and sponsor assumptions.
 
 [Live demo](https://safetymp.github.io/Asclepius/) ·
-[Written journey guide](../docs/JOURNEYS.md) · [Project scope](../docs/PROJECT.md)
+[Written journey guide](../docs/training/JOURNEYS.md) · [Project scope](../docs/project/PROJECT.md)
 
 **NOT_FOR_CLINICAL_USE. Synthetic data only.** Do not enter real patient data.
 The intentionally incomplete DDI examples are not a basis for safety judgments.
@@ -39,12 +39,13 @@ repository root for local synthetic experiments on port 8787.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Maya’s referral handoff, two letters, queue decision and optional educator worksheet |
+| `/` | A three-message shift conversation, prior choices, coaching prompts and filing comparisons |
 | `/workspace/` | Selected-case trace, four filing replays and the shared validator with intact and missing-status trials |
-| `/referral-training/` | Seven synthetic intake cases and a [scoring rubric](../docs/REFERRAL_TRANSFER.md) |
-| `/referral-review/` | Alternate bookmark for the public case |
+| `/referral-training/` | Seven synthetic intake cases and a [scoring rubric](../docs/training/REFERRAL_TRANSFER.md) |
+| `/referral-review/` | Side-by-side letter exercise and staff time worksheet |
+| `/referral-training/compare/` | Matched group comparisons and aggregate export |
 
-Former technical bookmarks open the same compact implementation trace. The sitemap lists the case, technical trace and training exercise. Navigation between the two retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
+Former technical bookmarks open the same compact implementation trace. The sitemap lists the shift, technical trace, training exercise and group comparison. In-app navigation retains the current selections in memory. Refresh starts a new practice session unless using the technical evidence permalink, which restores the selected case and trials from its URL fragment. All actions use synthetic data and stay in the browser.
 
 ## Verification
 
@@ -91,14 +92,14 @@ screenshots.
 ## Discovery and documentation
 
 The public demo and repository share the same stakeholder-first description.
-See [discoverability guidance](../docs/DISCOVERABILITY.md) for canonical URLs,
+See [discoverability guidance](../docs/project/DISCOVERABILITY.md) for canonical URLs,
 search metadata, and machine-readable reading aids. Public metadata describes
 an educational application; it must not imply clinical capability or certification.
 
 Journey text and stage ordering live in `src/lib/journeys.ts`; synthetic records
 live in `src/lib/examples.ts` and `src/lib/referral-examples.ts`. The
-[documentation source map](../docs/README.md#source-map) links these to the shared
-validator and tests. Keep the [written walkthrough](../docs/JOURNEYS.md) aligned
+[documentation source map](../docs/development/source-map.md) links these to the shared
+validator and tests. Keep the [written walkthrough](../docs/training/JOURNEYS.md) aligned
 when changing either case.
 
 Use `npm run screenshots` against a running static preview to capture the referral study and its technical trace. See [the asset guide](../docs/assets/README.md#refresh-current-screenshots)

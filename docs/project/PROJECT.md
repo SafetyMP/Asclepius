@@ -11,9 +11,9 @@ Do not enter real patient data or use these examples to make clinical decisions.
 
 ## The experience we are building
 
-The [public study](https://safetymp.github.io/Asclepius/) asks whether Willow can record a returned report for Maya’s referral. The coordinator inspects the source reference on Cedar’s letter and chooses a queue entry. The technical guide explains how an interface analyst can trace that decision. The education lead can compare training approaches using paired accuracy measures, staff time and a delayed retest.
+The [public shift](https://safetymp.github.io/Asclepius/) asks whether Willow can record a returned report for Maya’s referral. Three messages arrive in order. A printable coaching note shows which choices risk dropping an unanswered item or chasing a report twice. The separate letter comparison lets the coordinator inspect two reports in either order. The technical guide explains how an interface analyst can trace that decision. The education lead can compare training approaches using paired accuracy measures, staff time and a delayed retest.
 
-The technical route carries the chosen document, queue decision, citation and pilot assumptions. It links the original request, coordination and receiving visit to the underlying fixture and checks a local copy with the shared teaching validator. Earlier public technical bookmarks resolve to that same compact evidence.
+From the letter comparison, the technical route carries the chosen document, queue decision, citation and pilot assumptions. It links the original request, coordination and receiving visit to the underlying fixture and checks a local copy with the shared teaching validator. Earlier public technical bookmarks resolve to that same compact evidence.
 
 The separate local TypeScript core provides the Zod schemas, Hono API, persistence, auth, search, audit and educational rule examples. Browser interactions stay in memory and do not call clinical systems.
 
@@ -54,7 +54,7 @@ These are areas for discussion, not promised releases:
 4. Extend synthetic journeys or the teaching subset only when the learning question,
    limitations, and verification approach are clear.
 
-Start a scoped proposal using the [contribution guide](../CONTRIBUTING.md). Include
+Start a scoped proposal using the [contribution guide](../../.github/CONTRIBUTING.md). Include
 who benefits, the question they need to answer, and how a reviewer can verify the
-result. The [design history](DESIGN-PIVOT.md) and [architecture records](adr/README.md)
+result. The [design history](../archive/DESIGN-PIVOT.md) and [architecture records](../adr/README.md)
 explain the decisions this scope preserves.

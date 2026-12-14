@@ -92,6 +92,8 @@ export const sponsors = [
   ],
 ] as const;
 function useStudyState() {
+  const [arrivalIndex, setArrivalIndex] = useState(0);
+  const [shiftChoices, setShiftChoices] = useState<Decision[]>([]);
   const [inbox, setInbox] = useState<(typeof mail)[number]>(mail[1]);
   const [decision, setDecision] = useState<Decision | null>(null);
   const [inspected, setInspected] = useState(false);
@@ -107,6 +109,10 @@ function useStudyState() {
     decision: Decision;
   } | null>(null);
   return {
+    arrivalIndex,
+    setArrivalIndex,
+    shiftChoices,
+    setShiftChoices,
     otherReview,
     setOtherReview,
     inbox,
@@ -139,4 +145,11 @@ export function useStudy() {
   const value = useContext(StudyContext);
   if (!value) throw new Error('The referral study requires a shared case.');
   return value;
+}
+
+/** Present the two authored requests in ordinary language. The rule still compares full references. */
+export function requestName(reference: string) {
+  if (reference === currentRef) return 'Maya’s November 13 referral';
+  if (reference === priorRef) return 'Maya’s earlier referral';
+  return 'Unknown referral';
 }

@@ -8,7 +8,7 @@ import styles from '@/app/referral-review/case.module.css';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname().replace(/\/$/, '');
-  const study = path === '' || path === '/referral-review';
+  const study = path === '/referral-review';
   return (
     <StudyProvider>
       <div className={styles.studyShell}>
@@ -17,8 +17,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Activity size={24} aria-hidden /> Asclepius
           </Link>
           <nav aria-label="Study navigation">
-            <Link href="/" aria-current={study ? 'page' : undefined}>
-              Referral study
+            <Link href="/referral-review" aria-current={study ? 'page' : undefined}>
+              Compare letters
             </Link>
             {study && <a href="#pilot-title">Educator worksheet</a>}
             <Link href="/workspace" aria-current={path === '/workspace' ? 'page' : undefined}>

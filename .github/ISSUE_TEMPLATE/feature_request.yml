@@ -9,7 +9,7 @@ body:
         Asclepius helps healthcare stakeholders explore synthetic care workflows, with
         a local FHIR teaching core for developers. **NOT FOR CLINICAL USE**.
         See the [project overview](https://github.com/SafetyMP/Asclepius#readme)
-        and [design rationale](https://github.com/SafetyMP/Asclepius/blob/main/docs/DESIGN-PIVOT.md).
+        and [design rationale](https://github.com/SafetyMP/Asclepius/blob/main/docs/archive/DESIGN-PIVOT.md).
         Use fictional examples only; do not include real patient data or credentials.
   - type: dropdown
     id: component

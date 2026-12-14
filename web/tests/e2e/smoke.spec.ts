@@ -26,7 +26,7 @@ for (const width of [390, 1280]) {
     page.on('request', (request) => {
       if (/\/api\//.test(new URL(request.url()).pathname)) apiCalls.push(request.url());
     });
-    await page.goto(`${base}/`);
+    await page.goto(`${base}/referral-review/`);
     const story = page.getByRole('heading', { name: 'Maya is waiting to hear from Willow' });
     const reportA = page.getByRole('radio', { name: 'Report A', exact: true });
     const reportB = page.getByRole('radio', { name: 'Report B', exact: true });
@@ -42,7 +42,7 @@ for (const width of [390, 1280]) {
     await expect(context).toContainText('consultant report');
     await expect(context).toContainText('work queue');
     const request = page.getByRole('region', { name: 'Open referral' });
-    await expect(request).toContainText('ServiceRequest/referral-request');
+    await expect(request).toContainText('Maya’s November 13 referral');
     await expect(reportA).toBeChecked();
     await expect(result).toHaveCount(0);
     await expect(received).toBeDisabled();
@@ -50,7 +50,7 @@ for (const width of [390, 1280]) {
     await expect(hint.locator('..')).toHaveAttribute('open', '');
     await activate(page, inspect);
     await expect(
-      letter.getByText('ServiceRequest/referral-request', { exact: true }),
+      letter.getByText('Maya’s November 13 referral', { exact: true }),
     ).toBeVisible();
     await expect(result).toHaveCount(0);
 
@@ -72,9 +72,9 @@ for (const width of [390, 1280]) {
     await expect(reportB).toBeChecked();
     await expect(result).toHaveCount(0);
     await expect(track).toBeDisabled();
-    await expect(request).toContainText('ServiceRequest/referral-request');
+    await expect(request).toContainText('Maya’s November 13 referral');
     await activate(page, inspect);
-    await expect(letter.getByText('ServiceRequest/earlier-request', { exact: true })).toBeVisible();
+    await expect(letter.getByText('Maya’s earlier referral', { exact: true })).toBeVisible();
     await activate(page, received);
     await expect(result).toBeVisible();
     await expect(received).toHaveAttribute('aria-pressed', 'true');

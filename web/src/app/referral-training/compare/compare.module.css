@@ -1,22 +1,22 @@
-.review { margin-inline:auto; max-width:55rem; color:#183e32; line-height:1.5; }
-.review h1, .review h2 { font: 500 clamp(1.9rem, 4vw, 3rem)/1.08 Georgia, serif; letter-spacing:-.025em; margin: .5rem 0 .75rem; }
+.review { margin-inline:auto; max-width:55rem; color:var(--foreground); line-height:1.5; }
+.review h1, .review h2 { font: 650 clamp(1.9rem, 4vw, 3rem)/1.08 var(--font-geist-sans); letter-spacing:-.025em; margin: .5rem 0 .75rem; }
 .review h2 { font-size:1.4rem; margin:0 0 .4rem; }
 .review p { max-width:75ch; }
 .controls { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0; }
-.review button { border:1px solid #245f4e; border-radius:.35rem; min-height:44px; padding:.45rem .75rem; cursor:pointer; font-weight:600; }
-.review button[aria-pressed='true'], .export { background:#245f4e; color:#fff; }
-.review a { color:#245f4e; font-weight:650; text-decoration:underline; }
+.review button { border:1px solid var(--clinic-blue); border-radius:.35rem; min-height:44px; padding:.45rem .75rem; cursor:pointer; font-weight:600; }
+.review button[aria-pressed='true'], .export { background:var(--clinic-blue); color:#fff; }
+.review a { color:var(--clinic-blue); font-weight:650; text-decoration:underline; }
 .review button:hover { text-decoration:underline; }
-.interpretation { background:#eff5ef; padding:1rem; border-left:4px solid #347362; }
+.interpretation { background:var(--clinic-sky); padding:1rem; border-left:4px solid var(--clinic-blue); }
 .review table { margin:1.1rem 0; width:100%; table-layout:fixed; font-variant-numeric: tabular-nums; }
 .review caption { text-align:left; padding-bottom:.5rem; font-weight:650; }
-.review td, .review th { border-bottom:1px solid #bccfc5; padding:.5rem; text-align:center; overflow-wrap:anywhere; }
+.review td, .review th { border-bottom:1px solid var(--clinic-line); padding:.5rem; text-align:center; overflow-wrap:anywhere; }
 .review th:first-child { width:44%; text-align:left; }
 .review tbody th { font-weight:450; }
 .review tr:has(strong) { background:#fff6e6; }
-.review thead { background:#e3ede9; }
+.review thead { background:#dceafe; }
 .export { margin-top:1rem; }
-.review footer { padding-top:1rem; margin-top:1rem; border-top:1px solid #bccfc5; }
+.review footer { padding-top:1rem; margin-top:1rem; border-top:1px solid var(--clinic-line); }
 .review footer p { margin-top:.7rem; }
 @media(max-width:480px){
   .review td, .review th { font-size:.89rem; padding:.55rem .15rem; }
